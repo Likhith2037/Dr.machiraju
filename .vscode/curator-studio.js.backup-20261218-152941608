@@ -1,0 +1,557 @@
+(() => {
+  'use strict';
+  if (window.__machirajuCuratorLoaded) return;
+  window.__machirajuCuratorLoaded = true;
+  const KEY = 'machiraju_curator_items_v1';
+  const AUTH_KEY = 'machiraju_admin_creds_v1';
+  const SESSION_KEY = 'machiraju_admin_session_v1';
+  const SSO_KEY = 'machiraju_admin_sso_v1';
+  const DEFAULT_USER = 'admin';
+  const DEFAULT_PASS = 'machiraju';
+  const MAX_BYTES = 3500000;
+
+  async function sha256(text) {
+    if (window.crypto && window.crypto.subtle) {
+      const data = new TextEncoder().encode(text);
+      const buf = await window.crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'fnv_' + (h >>> 0).toString(16);
+  }
+  async function getCreds() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+      if (raw && typeof raw.username === 'string' && typeof raw.hash === 'string') return raw;
+    } catch (_) {}
+    return { username: DEFAULT_USER, hash: await sha256(DEFAULT_PASS), isDefault: true };
+  }
+  function getSession() {
+    try {
+      const s = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
+      if (!s) return null;
+      const parsed = JSON.parse(s);
+      return parsed && parsed.username ? parsed : null;
+    } catch (_) { return null; }
+  }
+  function setSession(username, remember) {
+    const payload = JSON.stringify({ username, signedInAt: Date.now() });
+    sessionStorage.setItem(SESSION_KEY, payload);
+    if (remember) localStorage.setItem(SESSION_KEY, payload);
+    else localStorage.removeItem(SESSION_KEY);
+  }
+  function clearSession() {
+    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(SESSION_KEY);
+  }
+  function getSsoConfig() {
+    const globalCfg = window.MACHIRAJU_SSO_CONFIG && typeof window.MACHIRAJU_SSO_CONFIG === 'object' ? window.MACHIRAJU_SSO_CONFIG : null;
+    if (globalCfg && globalCfg.clientId) {
+      return {
+        clientId: String(globalCfg.clientId).trim(),
+        allowedEmails: Array.isArray(globalCfg.allowedEmails) ? globalCfg.allowedEmails.map(e => String(e).trim().toLowerCase()).filter(Boolean) : []
+      };
+    }
+    try {
+      const raw = JSON.parse(localStorage.getItem(SSO_KEY) || 'null');
+      if (raw && typeof raw.clientId === 'string') {
+        return {
+          clientId: raw.clientId.trim(),
+          allowedEmails: Array.isArray(raw.allowedEmails) ? raw.allowedEmails.map(e => String(e).trim().toLowerCase()).filter(Boolean) : []
+        };
+      }
+    } catch (_) {}
+    return { clientId: '', allowedEmails: [] };
+  }
+  function saveSsoConfig(clientId, allowedEmails) {
+    localStorage.setItem(SSO_KEY, JSON.stringify({
+      clientId: clientId.trim(),
+      allowedEmails: allowedEmails.map(e => e.trim().toLowerCase()).filter(Boolean)
+    }));
+  }
+  function decodeJwtPayload(token) {
+    const parts = String(token || '').split('.');
+    if (parts.length !== 3) throw new Error('Invalid SSO token.');
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const json = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+    return JSON.parse(json);
+  }
+  const collections = ['Melakarta Raagalu','Other Artworks','Spiritual','Ganapathi Paintings','Soundarya Lahari','Abstract','Colors','Culture','Nature','Feminine Expressions','Ragas','Pencil Sketch','Places','Ism','Endaro Mahanubhavulu','Dreams & Illusion','Brilliant Brushes','Architecture','Color Sketch'];
+  const make = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  function cleanText(value, max = 300) {
+    if (value == null) return '';
+    if (typeof value !== 'string' || value.length > max) throw new Error(`Text fields must be strings shorter than ${max + 1} characters.`);
+    return value.trim();
+  }
+  function imageURL(value) {
+    const text = cleanText(value, 1200000);
+    if (!text) return '';
+    if (/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=\r\n]+$/i.test(text)) return text;
+    const url = new URL(text, document.baseURI);
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) throw new Error('Use an HTTP(S) image URL, a site image path, or upload an image.');
+    return url.href;
+  }
+  function validate(value) {
+    if (!Array.isArray(value) || value.length > 1000) throw new Error('Import must contain an array of at most 1,000 items.');
+    const seen = new Set();
+    return value.map(item => {
+      if (!item || typeof item !== 'object' || !['artwork','news'].includes(item.kind)) throw new Error('Each item must have kind artwork or news.');
+      const id = cleanText(item.id, 100);
+      if (!/^[A-Za-z0-9_-]+$/.test(id) || seen.has(id)) throw new Error('Each item needs a unique ID containing letters, numbers, underscores or hyphens.');
+      seen.add(id);
+      const result = { id, kind: item.kind, custom: true, title: cleanText(item.title), image: imageURL(item.image) };
+      if (!result.title) throw new Error('Every item needs a title.');
+      const fields = item.kind === 'artwork'
+        ? ['collection','medium','year','dimensions','availability'] : ['type','date','summary'];
+      fields.forEach(key => result[key] = cleanText(item[key], key === 'summary' ? 5000 : 300));
+      if (item.kind === 'artwork' && !result.collection) throw new Error('Every artwork needs a collection.');
+      return result;
+    });
+  }
+  function start() {
+    if (document.getElementById('curator-drawer')) {
+      console.warn('Curator Studio markup already exists. Remove the older inline version before loading curator-studio.js.');
+      return;
+    }
+    let items = [], filter = 'all', query = '', blocked = false, uploading = 0;
+    let initialMessage = '';
+    try { items = validate(JSON.parse(localStorage.getItem(KEY) || '[]')); }
+    catch (error) { blocked = true; initialMessage = 'Existing local data could not be read. Export it for recovery, then import a valid backup or reset local additions.'; }
+    // Static interface template only. All imported/user text is rendered with textContent.
+    const host = make('div');
+    host.id = 'curator-studio-root';
+    host.innerHTML = `
+      <button class="curator-fab" id="curator-fab" type="button" aria-haspopup="dialog" aria-controls="curator-drawer">✦ Admin Studio</button>
+      <dialog class="curator-drawer" id="curator-drawer" aria-labelledby="curator-title">
+        <header class="curator-header"><div><p class="curator-eyebrow">Admin &amp; Archive Manager</p><h2 class="curator-title" id="curator-title">Curator Studio</h2></div><button class="curator-close" id="curator-close" type="button" aria-label="Close Curator Studio">×</button></header>
+        <p class="curator-status" id="curator-status" role="status" aria-live="polite"></p>
+        <section class="curator-auth" id="curator-auth-view">
+          <p class="curator-note">Sign in as administrator to add, edit, or update articles and artworks.</p>
+          <div class="curator-sso-box" id="curator-sso-section">
+            <div id="curator-google-btn"></div>
+            <button class="curator-btn curator-sso-fallback" id="curator-sso-setup-btn" type="button" hidden>Continue with Google SSO</button>
+            <p class="curator-auth-hint" id="curator-sso-setup-note" hidden>Google SSO is not configured yet. Sign in with your admin password below, then click <strong>SSO</strong> to add your Google OAuth Client ID.</p>
+          </div>
+          <div class="curator-divider"><span>or sign in with password</span></div>
+          <form class="curator-form" id="form-admin-login">
+            <label>Username<input class="curator-input" id="admin-user" autocomplete="username" required maxlength="100"></label>
+            <label>Password<input class="curator-input" id="admin-pass" type="password" autocomplete="current-password" required maxlength="200"></label>
+            <label class="curator-remember"><input type="checkbox" id="admin-remember"> Keep me signed in on this device</label>
+            <button class="curator-btn curator-btn--primary" type="submit">Sign In to Admin</button>
+          </form>
+          <p class="curator-auth-hint" id="curator-auth-hint" hidden>Default login: <code>admin</code> / <code>machiraju</code> (change it after signing in).</p>
+        </section>
+        <div id="curator-workspace" hidden>
+          <div class="curator-admin-bar">
+            <span class="curator-admin-user">Signed in as <strong id="curator-signed-user">admin</strong></span>
+            <div class="curator-admin-actions">
+              <button class="curator-btn" id="curator-toggle-sso" type="button">SSO</button>
+              <button class="curator-btn" id="curator-toggle-pass" type="button">Password</button>
+              <button class="curator-btn curator-btn--danger" id="curator-signout" type="button">Sign Out</button>
+            </div>
+          </div>
+          <form class="curator-form curator-password-box" id="form-admin-sso" hidden>
+            <label>Google OAuth Client ID<input class="curator-input" id="admin-sso-client-id" placeholder="1234567890-abc.apps.googleusercontent.com" maxlength="300"></label>
+            <label>Allowed Admin Emails (comma-separated, optional)<input class="curator-input" id="admin-sso-emails" placeholder="admin@example.com, editor@example.com" maxlength="1000"></label>
+            <div class="curator-row"><button class="curator-btn curator-btn--primary" type="submit">Save SSO</button><button class="curator-btn" id="curator-cancel-sso" type="button">Cancel</button></div>
+          </form>
+          <form class="curator-form curator-password-box" id="form-admin-password" hidden>
+            <label>New Username<input class="curator-input" id="admin-new-user" required maxlength="100"></label>
+            <label>New Password (min 6 chars)<input class="curator-input" id="admin-new-pass" type="password" required minlength="6" maxlength="200"></label>
+            <div class="curator-row"><button class="curator-btn curator-btn--primary" type="submit">Update Login</button><button class="curator-btn" id="curator-cancel-pass" type="button">Cancel</button></div>
+          </form>
+          <p class="curator-note">Additions stay in this browser and site address. Export a JSON backup before clearing browser data.</p>
+          <nav class="curator-tabs" role="tablist" aria-label="Curator tools">
+            <button class="curator-tab is-active" id="curator-tab-manage" data-tab="manage" role="tab" aria-controls="tab-manage" aria-selected="true">Manage Items</button>
+            <button class="curator-tab" id="curator-tab-artwork" data-tab="artwork" role="tab" aria-controls="tab-artwork" aria-selected="false" tabindex="-1">+ Artwork</button>
+            <button class="curator-tab" id="curator-tab-news" data-tab="news" role="tab" aria-controls="tab-news" aria-selected="false" tabindex="-1">+ News / Article</button>
+          </nav>
+        <section class="curator-panel" id="tab-manage" role="tabpanel" aria-labelledby="curator-tab-manage">
+          <label for="curator-search">Search local additions</label><input class="curator-input" id="curator-search" type="search" placeholder="Title, collection, source or year…">
+          <div class="curator-filters" id="curator-filters"><button class="curator-pill is-active" data-filter="all" type="button" aria-pressed="true">All</button><button class="curator-pill" data-filter="custom" type="button" aria-pressed="false">Custom Additions</button><button class="curator-pill" data-filter="artwork" type="button" aria-pressed="false">Artworks</button><button class="curator-pill" data-filter="news" type="button" aria-pressed="false">News / Press</button></div>
+          <div class="curator-list" id="curator-list"></div>
+          <div class="curator-backup"><button class="curator-btn" id="curator-export" type="button">Export JSON</button><label class="curator-btn" for="curator-import">Import JSON</label><input id="curator-import" type="file" accept="application/json,.json"><button class="curator-btn curator-btn--danger" id="curator-reset" type="button">Reset Local Additions</button></div>
+        </section>
+        <section class="curator-panel" id="tab-artwork" role="tabpanel" aria-labelledby="curator-tab-artwork" hidden><form class="curator-form" id="form-artwork">
+          <input type="hidden" id="art-edit-id"><label>Title<input class="curator-input" id="art-title" required maxlength="300"></label>
+          <label>Collection<input class="curator-input" id="art-collection" list="curator-collections" required maxlength="300"><datalist id="curator-collections"></datalist></label>
+          <div class="curator-row"><label>Medium<input class="curator-input" id="art-medium" maxlength="300"></label><label>Year<input class="curator-input" id="art-year" maxlength="300"></label></div>
+          <div class="curator-row"><label>Dimensions<input class="curator-input" id="art-dims" placeholder="24 × 30 in" maxlength="300"></label><label>Availability<input class="curator-input" id="art-avail" maxlength="300"></label></div>
+          <label>Image URL or site image path<input class="curator-input" id="art-url"></label><label>Or upload image (PNG, JPEG, WebP; up to 5 MB)<input class="curator-input" id="art-file" type="file" accept="image/png,image/jpeg,image/webp"></label><img class="curator-preview" id="art-preview" alt="Artwork preview" hidden>
+          <div class="curator-row"><button class="curator-btn curator-btn--primary" type="submit">Save Artwork</button><button class="curator-btn" data-cancel="art" type="button">Cancel / Clear</button></div>
+        </form></section>
+        <section class="curator-panel" id="tab-news" role="tabpanel" aria-labelledby="curator-tab-news" hidden><form class="curator-form" id="form-news">
+          <input type="hidden" id="news-edit-id"><label>Headline / Title<input class="curator-input" id="news-title" required maxlength="300"></label>
+          <div class="curator-row"><label>Source / Type<input class="curator-input" id="news-type" maxlength="300"></label><label>Year / Date<input class="curator-input" id="news-date" maxlength="300"></label></div>
+          <label>Summary<textarea class="curator-input" id="news-summary" rows="3" maxlength="5000"></textarea></label>
+          <label>Image URL or site image path<input class="curator-input" id="news-url"></label><label>Or upload clipping (PNG, JPEG, WebP; up to 5 MB)<input class="curator-input" id="news-file" type="file" accept="image/png,image/jpeg,image/webp"></label><img class="curator-preview" id="news-preview" alt="Press clipping preview" hidden>
+          <div class="curator-row"><button class="curator-btn curator-btn--primary" type="submit">Save News Item</button><button class="curator-btn" data-cancel="news" type="button">Cancel / Clear</button></div>
+        </form></section>
+        </div>
+      </dialog>
+      <dialog class="curator-detail" id="curator-detail" aria-labelledby="curator-detail-title"><header class="curator-header"><h2 id="curator-detail-title" class="curator-title"></h2><button class="curator-close" id="curator-detail-close" aria-label="Close artwork details" type="button">×</button></header><div id="curator-detail-body"></div></dialog>`;
+    document.body.append(host);
+    const byId = id => host.querySelector('#' + id);
+    const drawer = byId('curator-drawer'), list = byId('curator-list');
+    collections.forEach(name => { const option = make('option'); option.value = name; byId('curator-collections').append(option); });
+    function message(text, error = false) { const node = byId('curator-status'); node.textContent = text; node.dataset.error = String(error); }
+    function picture(src, className, alt = '') {
+      const img = make('img', className); img.alt = alt; img.loading = 'lazy';
+      if (src) img.src = src; else img.hidden = true;
+      img.addEventListener('error', () => { img.hidden = true; });
+      return img;
+    }
+    function tab(name, focus = false) {
+      host.querySelectorAll('[data-tab]').forEach(button => {
+        const active = button.dataset.tab === name;
+        button.classList.toggle('is-active', active); button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1;
+        if (active && focus) button.focus();
+      });
+      host.querySelectorAll('.curator-panel').forEach(panel => panel.hidden = panel.id !== `tab-${name}`);
+      if (name === 'manage') renderList();
+    }
+    let ssoInitializedFor = '';
+    function initGoogleSSO() {
+      const cfg = getSsoConfig();
+      const btnWrap = byId('curator-google-btn');
+      const fallbackBtn = byId('curator-sso-setup-btn');
+      const setupNote = byId('curator-sso-setup-note');
+      if (!cfg.clientId) {
+        btnWrap.innerHTML = '';
+        fallbackBtn.hidden = false;
+        return;
+      }
+      fallbackBtn.hidden = true;
+      setupNote.hidden = true;
+      const renderBtn = () => {
+        if (!window.google || !window.google.accounts || !window.google.accounts.id) return;
+        if (ssoInitializedFor !== cfg.clientId) {
+          window.google.accounts.id.initialize({
+            client_id: cfg.clientId,
+            callback: async response => {
+              try {
+                const payload = decodeJwtPayload(response.credential);
+                const email = String(payload.email || '').trim().toLowerCase();
+                if (!email || payload.email_verified === false) {
+                  message('Google account email is not verified.', true);
+                  return;
+                }
+                const latestCfg = getSsoConfig();
+                if (latestCfg.allowedEmails.length && !latestCfg.allowedEmails.includes(email)) {
+                  message('This Google account (' + email + ') is not on the admin allowlist.', true);
+                  return;
+                }
+                setSession(email, byId('admin-remember').checked);
+                await syncAuthUI();
+                tab('manage');
+                message('Signed in via Google SSO as ' + email + '.');
+              } catch (err) {
+                message('SSO sign-in failed: ' + err.message, true);
+              }
+            }
+          });
+          ssoInitializedFor = cfg.clientId;
+        }
+        btnWrap.innerHTML = '';
+        window.google.accounts.id.renderButton(btnWrap, { theme: 'outline', size: 'large', width: 320, text: 'signin_with' });
+      };
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        renderBtn();
+      } else if (!document.getElementById('google-gsi-client')) {
+        const script = document.createElement('script');
+        script.id = 'google-gsi-client';
+        script.src = 'https://accounts.google.com/gsi/client';
+        script.async = true;
+        script.defer = true;
+        script.onload = renderBtn;
+        script.onerror = () => { fallbackBtn.hidden = false; message('Could not load Google SSO script.', true); };
+        document.head.appendChild(script);
+      }
+    }
+    byId('curator-sso-setup-btn').addEventListener('click', () => {
+      const note = byId('curator-sso-setup-note');
+      note.hidden = !note.hidden;
+    });
+    async function syncAuthUI() {
+      const session = getSession();
+      const signedIn = Boolean(session);
+      byId('curator-auth-view').hidden = signedIn;
+      byId('curator-workspace').hidden = !signedIn;
+      byId('curator-fab').textContent = signedIn ? '✦ Admin Studio' : '✦ Admin Sign On';
+      if (signedIn) {
+        byId('curator-signed-user').textContent = session.username;
+      } else {
+        const creds = await getCreds();
+        byId('curator-auth-hint').hidden = !creds.isDefault;
+        initGoogleSSO();
+      }
+      return signedIn;
+    }
+    async function open() {
+      if (!drawer.open) drawer.showModal();
+      const signedIn = await syncAuthUI();
+      if (signedIn) tab('manage');
+      else byId('admin-user').focus();
+    }
+    window.machirajuAdmin = { open };
+    byId('form-admin-login').addEventListener('submit', async event => {
+      event.preventDefault();
+      const user = byId('admin-user').value.trim();
+      const pass = byId('admin-pass').value;
+      const remember = byId('admin-remember').checked;
+      const creds = await getCreds();
+      const hash = await sha256(pass);
+      if (user !== creds.username || hash !== creds.hash) {
+        message('Invalid username or password.', true);
+        byId('admin-pass').value = '';
+        byId('admin-pass').focus();
+        return;
+      }
+      setSession(creds.username, remember);
+      byId('admin-pass').value = '';
+      await syncAuthUI();
+      tab('manage');
+      message('Signed in as ' + creds.username + '.');
+    });
+    byId('curator-signout').addEventListener('click', async () => {
+      clearSession();
+      byId('form-admin-password').hidden = true;
+      await syncAuthUI();
+      message('Signed out.');
+      byId('admin-user').focus();
+    });
+    byId('curator-toggle-sso').addEventListener('click', () => {
+      const box = byId('form-admin-sso');
+      byId('form-admin-password').hidden = true;
+      box.hidden = !box.hidden;
+      if (!box.hidden) {
+        const cfg = getSsoConfig();
+        byId('admin-sso-client-id').value = cfg.clientId;
+        byId('admin-sso-emails').value = cfg.allowedEmails.join(', ');
+        byId('admin-sso-client-id').focus();
+      }
+    });
+    byId('curator-cancel-sso').addEventListener('click', () => { byId('form-admin-sso').hidden = true; });
+    byId('form-admin-sso').addEventListener('submit', event => {
+      event.preventDefault();
+      const clientId = byId('admin-sso-client-id').value.trim();
+      const emails = byId('admin-sso-emails').value.split(',').map(s => s.trim()).filter(Boolean);
+      saveSsoConfig(clientId, emails);
+      ssoInitializedFor = '';
+      byId('form-admin-sso').hidden = true;
+      message(clientId ? 'Google SSO configuration saved.' : 'Google SSO disabled (Client ID cleared).');
+    });
+    byId('curator-toggle-pass').addEventListener('click', () => {
+      byId('form-admin-sso').hidden = true;
+      const box = byId('form-admin-password');
+      box.hidden = !box.hidden;
+      if (!box.hidden) {
+        const session = getSession();
+        byId('admin-new-user').value = session ? session.username : DEFAULT_USER;
+        byId('admin-new-pass').value = '';
+        byId('admin-new-pass').focus();
+      }
+    });
+    byId('curator-cancel-pass').addEventListener('click', () => { byId('form-admin-password').hidden = true; });
+    byId('form-admin-password').addEventListener('submit', async event => {
+      event.preventDefault();
+      const newUser = byId('admin-new-user').value.trim();
+      const newPass = byId('admin-new-pass').value;
+      if (!newUser || newPass.length < 6) { message('Username required and password must be at least 6 characters.', true); return; }
+      const hash = await sha256(newPass);
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ username: newUser, hash, isDefault: false }));
+      setSession(newUser, Boolean(localStorage.getItem(SESSION_KEY)));
+      byId('form-admin-password').hidden = true;
+      byId('admin-new-pass').value = '';
+      await syncAuthUI();
+      message('Admin credentials updated.');
+    });
+    document.addEventListener('keydown', event => {
+      if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'a') {
+        event.preventDefault();
+        open();
+      }
+    });
+    byId('curator-fab').addEventListener('click', open);
+    byId('curator-close').addEventListener('click', () => drawer.close());
+    drawer.addEventListener('close', () => byId('curator-fab').focus());
+    [drawer, byId('curator-detail')].forEach(dialog => dialog.addEventListener('click', event => {
+      const rect = dialog.getBoundingClientRect();
+      if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+    }));
+    host.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => tab(button.dataset.tab)));
+    host.querySelector('.curator-tabs').addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      const buttons = Array.from(host.querySelectorAll('[data-tab]'));
+      let index = buttons.indexOf(document.activeElement);
+      if (index < 0) return;
+      event.preventDefault();
+      index = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (index + (event.key === 'ArrowRight' ? 1 : -1) + 3) % 3;
+      tab(buttons[index].dataset.tab, true);
+    });
+    function renderList() {
+      list.replaceChildren();
+      const q = query.toLowerCase().trim();
+      const found = items.filter(item => (['all','custom'].includes(filter) || item.kind === filter) &&
+        [item.title,item.collection,item.type,item.date,item.year].join(' ').toLowerCase().includes(q));
+      if (!found.length) { list.append(make('p','curator-note',items.length ? 'No local additions match these filters.' : 'No local additions yet. Add an artwork or news item. The original website catalogue is unchanged.')); return; }
+      found.forEach(item => {
+        const row = make('div','curator-item');
+        row.append(picture(item.image,'curator-thumb'));
+        const copy = make('div'); copy.append(make('p','curator-item-title',item.title),make('p','curator-item-meta',[item.kind === 'artwork' ? item.collection : item.type,item.year || item.date].filter(Boolean).join(' · ')));
+        const actions = make('div','curator-item-actions');
+        ['Edit','Delete'].forEach(action => { const button = make('button','curator-btn' + (action === 'Delete' ? ' curator-btn--danger' : ''),action); button.type = 'button'; button.dataset[action === 'Edit' ? 'edit' : 'del'] = item.id; actions.append(button); });
+        row.append(copy,actions); list.append(row);
+      });
+    }
+    const page = location.pathname.split('/').pop().toLowerCase();
+    const kind = ['gallery.html','artworks.html'].includes(page) ? 'artwork' : page === 'recognition.html' ? 'news' : null;
+    let localSection;
+    function renderPublic() {
+      if (!kind) return;
+      const main = document.querySelector('main'); if (!main) return;
+      if (!localSection) { localSection = make('section','curator-local-section'); localSection.id = 'curator-local-additions'; main.append(localSection); }
+      localSection.replaceChildren();
+      const records = items.filter(item => item.kind === kind);
+      localSection.hidden = !records.length;
+      if (!records.length) return;
+      localSection.append(make('h2','',kind === 'artwork' ? 'Local artwork additions' : 'Local news / press additions'),make('p','curator-note','Saved through Curator Studio in this browser. These are separate from the published archive.'));
+      const grid = make('div','curator-local-grid');
+      records.forEach(item => {
+        const button = make('button','curator-local-card'); button.type = 'button'; button.setAttribute('aria-label','View ' + item.title); button.dataset.reveal = '';
+        const media = make('span','art-card-media'); media.append(picture(item.image,'',item.title));
+        if (!item.image) media.append(make('span','curator-note','No image supplied'));
+        button.append(media,make('h3','',item.title),make('p','', [kind === 'artwork' ? item.collection : item.type,item.year || item.date].filter(Boolean).join(' · ')));
+        button.addEventListener('click', () => showDetail(item)); grid.append(button);
+      });
+      localSection.append(grid);
+    }
+    function showDetail(item) {
+      byId('curator-detail-title').textContent = item.title;
+      const body = byId('curator-detail-body'); body.replaceChildren();
+      if (item.image) body.append(picture(item.image,'',item.title));
+      const fields = item.kind === 'artwork' ? [['Collection','collection'],['Medium','medium'],['Year','year'],['Dimensions','dimensions'],['Availability','availability']] : [['Source / Type','type'],['Date','date']];
+      const dl = make('dl'); fields.forEach(([label,key]) => { if (item[key]) dl.append(make('dt','',label),make('dd','',item[key])); }); body.append(dl);
+      if (item.summary) body.append(make('p','',item.summary));
+      body.append(make('p','curator-note','Local addition · Reference: ' + item.id));
+      byId('curator-detail').showModal();
+    }
+    byId('curator-detail-close').addEventListener('click', () => byId('curator-detail').close());
+    function commit(next, recover = false) {
+      if (blocked && !recover) throw new Error('Recover existing data by importing a valid backup, or reset local additions first.');
+      const validated = validate(next), json = JSON.stringify(validated);
+      if (new Blob([json]).size > MAX_BYTES) throw new Error('Local storage budget exceeded. Export a backup, use image URLs, or remove some local additions.');
+      try { localStorage.setItem(KEY,json); } catch (_) { throw new Error('Could not save: browser storage is full or unavailable. Export a backup and use smaller images or URLs.'); }
+      items = validated; blocked = false; renderList(); renderPublic();
+      window.dispatchEvent(new CustomEvent('curator:updated',{detail:JSON.parse(json)}));
+    }
+    function clearForm(prefix) {
+      byId(prefix === 'art' ? 'form-artwork' : 'form-news').reset();
+      byId(prefix + '-edit-id').value = ''; byId(prefix + '-preview').hidden = true;
+      byId(prefix + '-preview').removeAttribute('src');
+    }
+    function field(prefix,name) { return byId(prefix + '-' + name).value.trim(); }
+    ['art','news'].forEach(prefix => {
+      const form = byId(prefix === 'art' ? 'form-artwork' : 'form-news');
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        try {
+          if (uploading) throw new Error('Please wait for the image upload to finish.');
+          const editId = field(prefix,'edit-id');
+          if (editId && !items.some(item => item.id === editId)) throw new Error('This local item was removed in another tab. Clear the form and try again.');
+          const record = { id: editId || prefix + '-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2)), kind: prefix === 'art' ? 'artwork' : 'news', custom:true, title:field(prefix,'title'), image:field(prefix,'url') };
+          if (prefix === 'art') Object.assign(record,{collection:field(prefix,'collection'),medium:field(prefix,'medium'),year:field(prefix,'year'),dimensions:field(prefix,'dims'),availability:field(prefix,'avail')});
+          else Object.assign(record,{type:field(prefix,'type'),date:field(prefix,'date'),summary:field(prefix,'summary')});
+          const next = editId ? items.map(item => item.id === editId ? record : item) : [record,...items];
+          commit(next); clearForm(prefix); tab('manage'); message('Saved in this browser. Export JSON to keep a backup.');
+        } catch(error) { message(error.message,true); }
+      });
+      byId(prefix + '-url').addEventListener('input', () => {
+        const preview = byId(prefix + '-preview');
+        try { const url = imageURL(field(prefix,'url')); preview.hidden = !url; if (url) preview.src = url; else preview.removeAttribute('src'); }
+        catch(error) { preview.hidden = true; message(error.message,true); }
+      });
+      byId(prefix + '-file').addEventListener('change', async event => {
+        const file = event.target.files[0]; if (!file) return;
+        if (uploading) { event.target.value = ''; message('Wait for the current image upload to finish.',true); return; }
+        uploading++;
+        try {
+          if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) throw new Error('Choose a PNG, JPEG or WebP image up to 5 MB.');
+          const bitmap = await createImageBitmap(file);
+          if (bitmap.width * bitmap.height > 40000000) { bitmap.close(); throw new Error('Image dimensions are too large. Resize it before uploading.'); }
+          const factor = Math.min(1,1200 / Math.max(bitmap.width,bitmap.height));
+          const canvas = document.createElement('canvas'); canvas.width = Math.max(1,Math.round(bitmap.width * factor)); canvas.height = Math.max(1,Math.round(bitmap.height * factor));
+          const context = canvas.getContext('2d'); context.fillStyle = '#fffdf9'; context.fillRect(0,0,canvas.width,canvas.height); context.drawImage(bitmap,0,0,canvas.width,canvas.height); bitmap.close();
+          const url = canvas.toDataURL('image/jpeg',0.82);
+          if (url.length > 1200000) throw new Error('Image is still too large. Use a smaller image or an image URL.');
+          byId(prefix + '-url').value = url; byId(prefix + '-preview').src = url; byId(prefix + '-preview').hidden = false;
+          message('Preview ready. Press Save to store this item.');
+        } catch(error) { message(error.message || 'Could not read that image.',true); }
+        finally { uploading--; event.target.value = ''; }
+      });
+    });
+    host.querySelectorAll('[data-cancel]').forEach(button => button.addEventListener('click', () => { if (uploading) { message('Wait for the image upload to finish before clearing.',true); return; } clearForm(button.dataset.cancel); tab('manage'); message('Form cleared.'); }));
+    list.addEventListener('click', event => {
+      const button = event.target.closest('button'); if (!button) return;
+      if (uploading) { message('Wait for the image upload to finish.',true); return; }
+      const id = button.dataset.del || button.dataset.edit, item = items.find(item => item.id === id); if (!item) return;
+      if (button.dataset.del) {
+        if (!confirm('Delete this local addition? ' + item.title)) return;
+        try { commit(items.filter(item => item.id !== id)); message('Local addition deleted.'); } catch(error) { message(error.message,true); }
+        return;
+      }
+      const prefix = item.kind === 'artwork' ? 'art' : 'news';
+      clearForm(prefix); byId(prefix + '-edit-id').value = item.id;
+      const mapping = prefix === 'art' ? { title:'title',collection:'collection',medium:'medium',year:'year',dims:'dimensions',avail:'availability',url:'image' } : {title:'title',type:'type',date:'date',summary:'summary',url:'image'};
+      Object.entries(mapping).forEach(([input,key]) => byId(prefix + '-' + input).value = item[key] || '');
+      const preview = byId(prefix + '-preview'); if (item.image) preview.src = item.image; preview.hidden = !item.image;
+      tab(item.kind === 'artwork' ? 'artwork' : 'news'); byId(prefix + '-title').focus(); message('Editing local addition.');
+    });
+    byId('curator-search').addEventListener('input', event => { query = event.target.value; renderList(); });
+    byId('curator-filters').addEventListener('click', event => {
+      const button = event.target.closest('[data-filter]'); if (!button) return; filter = button.dataset.filter;
+      host.querySelectorAll('[data-filter]').forEach(node => { const active = node.dataset.filter === filter; node.classList.toggle('is-active',active); node.setAttribute('aria-pressed',String(active)); }); renderList();
+    });
+    byId('curator-export').addEventListener('click', () => {
+      try {
+        const content = blocked ? localStorage.getItem(KEY) || '[]' : JSON.stringify(items,null,2);
+        const url = URL.createObjectURL(new Blob([content],{type:'application/json'}));
+        const anchor = make('a'); anchor.href = url; anchor.download = 'machiraju-curator-data.json'; host.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(url),1000);
+        message(blocked ? 'Exported raw stored data for recovery.' : 'Exported local additions.');
+      } catch(error) { message('Could not export local data: ' + error.message,true); }
+    });
+    byId('curator-import').addEventListener('change', async event => {
+      const file = event.target.files[0]; if (!file) return;
+      try {
+        if (uploading) throw new Error('Wait for the image upload to finish.');
+        if (file.size > MAX_BYTES) throw new Error('JSON file is too large (maximum 3.5 MB).');
+        const next = validate(JSON.parse(await file.text()));
+        if (!confirm(`Replace local additions in this browser with ${next.length} imported items? Export your current additions first if needed.`)) return;
+        commit(next,true); clearForm('art'); clearForm('news'); message('Imported local additions. Original catalogue unchanged.');
+      } catch(error) { message('Import failed. Existing data was kept. ' + error.message,true); }
+      finally { event.target.value = ''; }
+    });
+    byId('curator-reset').addEventListener('click', () => {
+      if (uploading) { message('Wait for the image upload to finish.',true); return; }
+      if (!confirm('Clear all Curator Studio additions in this browser? The original website catalogue will remain unchanged.')) return;
+      try { commit([],true); clearForm('art'); clearForm('news'); message('Local additions cleared.'); } catch(error) { message(error.message,true); }
+    });
+    window.addEventListener('storage', event => {
+      if (event.key !== KEY && event.key !== null) return;
+      try { items = validate(JSON.parse(event.newValue || '[]')); blocked = false; renderList(); renderPublic(); message('Local additions updated in another tab.'); }
+      catch(error) { blocked = true; message('Local data changed in another tab but could not be read. Export it for recovery.',true); }
+    });
+    renderList(); renderPublic(); syncAuthUI(); if (initialMessage) message(initialMessage,true);
+    if (location.hash === '#admin' || new URLSearchParams(location.search).get('admin') === '1') open();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A detailed view of a press clipping, photograph or certificate from Dr. Machiraju's archive.">
+  <title>Recognition Archive | Dr. Machiraju</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    .article-page { padding: 118px 0 80px; }
+    .article-topline { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:28px; }
+    .article-back { color:var(--accent-dark); font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+    .article-back:hover { text-decoration:underline; }
+    .article-kicker { color:var(--ink-muted); font-size:12px; letter-spacing:.16em; text-transform:uppercase; }
+    .article-title { max-width:900px; margin:0 0 18px; font:500 clamp(2.5rem,6vw,5.2rem)/1.05 Georgia,serif; }
+    .article-meta { display:flex; flex-wrap:wrap; gap:10px 22px; color:var(--ink-muted); font-size:14px; margin-bottom:34px; }
+    .article-meta span { padding-right:22px; border-right:1px solid var(--line); }
+    .article-meta span:last-child { border-right:0; }
+    .article-image-panel { background:#ebe6de; border:1px solid var(--line); padding:18px; box-shadow:0 20px 60px rgba(36,23,52,.09); }
+    .article-image-link { display:block; }
+    .article-image { width:100%; max-height:78vh; object-fit:contain; background:#f7f4ef; }
+    .article-image-actions { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:14px; color:var(--ink-muted); font-size:13px; }
+    .article-full-link { color:var(--accent-dark); font-weight:600; }
+    .article-full-link:hover { text-decoration:underline; }
+    .article-summary { max-width:820px; margin:48px auto 0; padding:0 10px; }
+    .article-summary h2 { font:500 clamp(2rem,4vw,3.2rem)/1.15 Georgia,serif; margin:0 0 22px; }
+    .article-summary p { font-size:18px; line-height:1.9; color:var(--ink-muted); }
+    .article-summary p + p { margin-top:18px; }
+    .article-note { margin-top:30px; padding:22px 24px; background:var(--accent-pale); border-left:4px solid var(--accent); color:var(--ink-muted); line-height:1.8; }
+    .article-not-found { padding:120px 0; text-align:center; }
+    .article-not-found h1 { font:500 clamp(2.4rem,6vw,4.5rem)/1.1 Georgia,serif; margin-bottom:16px; }
+    @media (max-width:700px) {
+      .article-page { padding-top:104px; }
+      .article-topline { align-items:flex-start; flex-direction:column; }
+      .article-image-panel { padding:8px; }
+      .article-summary { margin-top:36px; }
+      .article-summary p { font-size:16px; }
+      .article-image-actions { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+<link rel="stylesheet" href="curator-studio.css">
+<link rel="stylesheet" href="luxury-layout.css">
+<script src="artwork-numbers.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <a class="brand" href="home.html" aria-label="Dr. Machiraju home">
+      <img class="brand-mark" src="https://i0.wp.com/drmachiraju.com/wp-content/uploads/2022/01/Machiraju-Logo-Medium.png?fit=500%2C350&ssl=1" alt="Dr. Machiraju logo">
+      <span class="brand-name">Dr. Machiraju</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="artworks.html">Artworks</a>
+      <a class="nav-link" href="collect.html">Collect</a>
+      <a class="nav-link is-active" href="recognition.html" aria-current="page">Recognition</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link nav-link--cta" href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-page" id="main">
+    <div class="container" id="article-content">
+      <div class="article-topline">
+        <a class="article-back" href="recognition.html">← Back to recognition</a>
+        <span class="article-kicker">From the recognition archive</span>
+      </div>
+      <h1 class="article-title" id="article-title">Recognition archive</h1>
+      <div class="article-meta" id="article-meta"></div>
+      <div class="article-image-panel">
+        <a class="article-image-link" id="article-image-link" href="#" target="_blank" rel="noopener">
+          <img class="article-image" id="article-image" src="" alt="">
+        </a>
+        <div class="article-image-actions">
+          <span>Click the image to open the original clipping at full size.</span>
+          <a class="article-full-link" id="article-full-link" href="#" target="_blank" rel="noopener">Open full-size original →</a>
+        </div>
+      </div>
+      <section class="article-summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">About this article</h2>
+        <p id="article-summary"></p>
+        <p id="article-detail"></p>
+        <div class="article-note" id="article-note"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="home.html">
+          <span class="brand__mark" aria-hidden="true">M</span>
+          <span class="brand__text">
+            <span class="brand__name">Dr. Machiraju</span>
+            <span class="brand__sub">Digital Art Archive</span>
+          </span>
+        </a>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="artworks.html">Artworks</a></li>
+          <li><a href="recognition.html">Recognition</a></li>
+          <li><a href="about.html">About Me</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:doctormachiraju@gmail.com">doctormachiraju@gmail.com</a></li>
+          <li><a href="tel:+918592232318">08592-232318</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Dr. Machiraju Paintings · Design preview</span>
+      <span class="footer-review">Approval required before publication</span>
+    </div>
+  </footer>
+
+  <script>
+    const articles = {
+      "05-92": {
+        title: "Andhra Bhoomi Art Exhibition — 1992",
+        image: "assets/img/recognition/05-92.jpg",
+        type: "Newspaper exhibition report",
+        date: "1992",
+        summary: "This 1992 Andhra Bhoomi clipping reports on an art exhibition featuring Dr. Machiraju’s paintings. The page presents a group of works in a gallery setting and describes the response to the exhibition.",
+        detail: "The visible photographs show the exhibition display and viewers looking at the paintings. The article places the works in the context of a public art event, highlighting the role of exhibitions in bringing Dr. Machiraju’s paintings to a wider audience.",
+        note: "The original newspaper page is shown exactly as preserved. Because the clipping is in Telugu, the summary above provides the essential context in English."
+      },
+      "12-96": {
+        title: "A Telugu Press Portrait of Dr. Machiraju",
+        image: "assets/img/recognition/12-96.jpg",
+        type: "Telugu newspaper feature",
+        date: "1996",
+        summary: "This large Telugu press page presents Dr. Machiraju as an artist, physician and creative thinker. It combines a portrait, several paintings and an extended profile.",
+        detail: "The page is designed as a broad newspaper feature rather than a short notice. It brings together images of the artist at work, examples of his paintings and biographical text, giving readers a visual introduction to his practice.",
+        note: "The page is preserved as an original archive clipping; the English summary explains the main themes visible in the feature."
+      },
+      "13": {
+        title: "Dr. Machiraju: Artist and Doctor",
+        image: "assets/img/recognition/13.jpeg",
+        type: "Press profile",
+        date: "2006",
+        summary: "This press profile explores Dr. Machiraju’s life as both a medical professional and a painter. A portrait sits alongside examples of his work and a detailed Telugu account.",
+        detail: "The layout brings together a personal portrait, painted figures and explanatory text. It presents the artist’s dual identity as a central theme: disciplined medical service alongside a sustained commitment to art.",
+        note: "The original clipping is shown at full size so the Telugu text and artwork can be read directly."
+      },
+      "14": {
+        title: "Medical Camp and Felicitation",
+        image: "assets/img/recognition/14.jpeg",
+        type: "Photographic record",
+        date: "Archive photograph",
+        summary: "This photographic record documents a medical camp and a felicitation programme associated with Dr. Machiraju. It shows a gathering, a formal presentation and a seated audience.",
+        detail: "The photographs capture both the community-service setting and the honour given during the programme. Together they show how Dr. Machiraju’s medical work and public recognition were presented as part of the same story.",
+        note: "This item is a photograph rather than a newspaper article, but it is included in the recognition archive for its documentary value."
+      },
+      "15-2004": {
+        title: "Art, Colour and the Creative Journey",
+        image: "assets/img/recognition/15-2004.jpg",
+        type: "Newspaper feature",
+        date: "2004",
+        summary: "This 2004 newspaper feature discusses Dr. Machiraju’s approach to art, colour and creative practice. The page combines a long article with portraits and examples of his paintings.",
+        detail: "The article presents art as a lifelong journey shaped by observation, discipline and imagination. Supporting images show the artist and the visual language of his work, making the page both a profile and a gallery.",
+        note: "The original Telugu article is available through the full-size image link."
+      },
+      "15-89": {
+        title: "Figures and Landscapes in Machiraju’s Paintings",
+        image: "assets/img/recognition/15-89.jpg",
+        type: "Telugu newspaper feature",
+        date: "1989",
+        summary: "This 1989 feature examines Dr. Machiraju’s paintings through figures, landscapes and expressive forms. It includes a portrait of the artist and several reproductions of his work.",
+        detail: "The article focuses on the way human figures and natural forms are transformed into visual expression. The reproduced paintings allow readers to compare the discussion with the actual images.",
+        note: "The original page is preserved as a newspaper clipping and can be opened at full size."
+      },
+      "23-91": {
+        title: "Figures in Motion — A 1991 Feature",
+        image: "assets/img/recognition/23-91.jpg",
+        type: "Newspaper feature",
+        date: "1991",
+        summary: "This 1991 clipping focuses on movement, gesture and the human figure in Dr. Machiraju’s paintings. A large reproduced work dominates the page.",
+        detail: "The article discusses how energetic poses and expressive marks create a sense of motion. The central painting shows several figures arranged in a crowded, dramatic composition.",
+        note: "The full-size image preserves the original Telugu text and the artwork details."
+      },
+      "23-97": {
+        title: "Colour, Form and the Human Figure",
+        image: "assets/img/recognition/23-97.jpg",
+        type: "Telugu arts feature",
+        date: "1997",
+        summary: "This 1997 arts page explores colour, form and the human figure in Dr. Machiraju’s work. It includes several paintings, a portrait and an explanatory article.",
+        detail: "The page presents a variety of visual subjects, including abstracted figures and landscape-like forms. The accompanying text explains how colour and composition help create mood and movement.",
+        note: "The article is preserved as a complete newspaper page with its original layout."
+      },
+      "24-01": {
+        title: "Congress Leaders Welcome Rajiv Gandhi",
+        image: "assets/img/recognition/24-01.jpg",
+        type: "Press report",
+        date: "January 2001",
+        summary: "This English press report records the welcome given to Rajiv Gandhi by Congress leaders in Ongole. It also mentions Dr. Machiraju presenting a painting to the visiting leader.",
+        detail: "The report describes the visit, the public reception and the people involved. Dr. Machiraju appears in the account as an artist presenting a painting during the programme.",
+        note: "This clipping is in English and is shown in full for direct reading."
+      },
+      "24-98": {
+        title: "Three Paintings in a Telugu Press Feature",
+        image: "assets/img/recognition/24-98.jpg",
+        type: "Telugu newspaper feature",
+        date: "1998",
+        summary: "This 1998 Telugu feature presents three paintings alongside a portrait of Dr. Machiraju. The article describes his artistic practice and the themes visible in the reproduced works.",
+        detail: "The page combines an artist profile with a compact gallery. The paintings are shown as distinct examples of his visual language, while the text gives readers a wider account of his work.",
+        note: "The original clipping can be opened at full size for close viewing."
+      },
+      "25-90": {
+        title: "A Telugu Essay on Life and Art",
+        image: "assets/img/recognition/25-90.jpg",
+        type: "Telugu essay",
+        date: "1990",
+        summary: "This handwritten Telugu essay reflects on life, art and the creative process. The page is an intimate archival document with a personal signature and a dated note.",
+        detail: "Unlike a standard newspaper layout, this item reads like a written essay or personal reflection. Its handwritten form gives it a direct, personal character within the recognition archive.",
+        note: "The original handwritten page is preserved here as an archival image."
+      },
+      "25-98": {
+        title: "Prakasam Press Feature — 1998",
+        image: "assets/img/recognition/25-98.jpg",
+        type: "Press feature",
+        date: "1998",
+        summary: "This 1998 feature is a personal account from the Prakasam press. It describes Dr. Machiraju’s work and includes a handwritten signature on the original page.",
+        detail: "The article is presented in a simple newspaper format, with a longer written account and a visible date. It reflects the continuing coverage of Dr. Machiraju’s work in the regional press.",
+        note: "The original Telugu page is available in full size."
+      },
+      "26-98": {
+        title: "Visitors in Conversation at an Exhibition",
+        image: "assets/img/recognition/26-98.jpg",
+        type: "Exhibition report",
+        date: "1998",
+        summary: "This 1998 exhibition report shows visitors in conversation around a display of Dr. Machiraju’s paintings. The page combines photographs with a detailed Telugu account.",
+        detail: "The image records an exhibition as a social and cultural event. Visitors can be seen discussing the works, while the article provides context about the exhibition and the artist.",
+        note: "The original newspaper page is preserved with the photographs and text in their complete layout."
+      },
+      "27-98": {
+        title: "A Profile Illustrated with Two Paintings",
+        image: "assets/img/recognition/27-98.jpg",
+        type: "Telugu profile",
+        date: "1998",
+        summary: "This profile combines a portrait of Dr. Machiraju with two reproduced paintings. The article presents his artistic journey and the themes of his work.",
+        detail: "The layout is built around a strong central portrait, with paintings placed on either side. This gives readers a direct visual comparison between the artist and the work he creates.",
+        note: "The full-size original can be opened to read the Telugu profile and examine the paintings."
+      },
+      "28-96": {
+        title: "The Artist’s Portrait and a Painted Figure",
+        image: "assets/img/recognition/28-96.jpg",
+        type: "Telugu newspaper feature",
+        date: "1996",
+        summary: "This 1996 newspaper feature places a portrait of Dr. Machiraju beside a large painted figure. The page combines biographical text with a visual introduction to his work.",
+        detail: "The central artwork and the artist’s portrait are the strongest elements of the layout. The surrounding article gives context to his career and creative interests.",
+        note: "The original page is shown as preserved, including the Telugu text."
+      },
+      "3": {
+        title: "Rangaraya Medical College Alumni Felicitation",
+        image: "assets/img/recognition/3.jpeg",
+        type: "Felicitation certificate",
+        date: "Archive certificate",
+        summary: "This certificate records a felicitation by the Rangaraya Medical College Old Students’ Association. It honours Dr. Machiraju for his work and contribution to the medical community.",
+        detail: "The document includes the association’s name, the formal wording of the honour and signatures from its office bearers. It represents recognition from a professional and alumni community.",
+        note: "This is a certificate rather than a newspaper article, and it is included because it forms an important part of the recognition archive."
+      },
+      "PXL_20261211_052126650": {
+        title: "Dr. Machiraju at His Desk",
+        image: "assets/img/recognition/PXL_20261211_052126650.jpg",
+        type: "Archival photograph",
+        date: "Archive photograph",
+        summary: "This archival photograph shows Dr. Machiraju seated at his desk, surrounded by his work and visual references. It captures the quiet, practical setting of his creative practice.",
+        detail: "The image shows drawings, reference material and a desk workspace. It gives viewers a personal view of the environment in which ideas and paintings were developed.",
+        note: "The photograph is presented in full size to preserve the details of the workspace."
+      },
+      "AP_Certificate": {
+        title: "Certificate of Merit for Medical Service",
+        image: "assets/img/recognition/AP_Certificate.jpg",
+        type: "Certificate",
+        date: "1990",
+        summary: "This certificate honours Dr. Machiraju for outstanding service during an orthopaedically handicapped medical camp conducted in Ongole in 1990.",
+        detail: "The document identifies the issuing organisation, the medical camp and the period of service. It is signed by district and government officials, showing formal recognition of his contribution.",
+        note: "This certificate is included as a record of Dr. Machiraju’s service outside his art practice."
+      },
+      "PXL_20261211_052214922": {
+        title: "Four Illustrations on a Telugu Arts Page",
+        image: "assets/img/recognition/PXL_20261211_052214922.jpg",
+        type: "Telugu newspaper feature",
+        date: "1996",
+        summary: "This Telugu arts page presents four illustrated works alongside a profile and explanatory text. The page gives a broad view of Dr. Machiraju’s visual themes.",
+        detail: "The layout uses a grid of paintings and text, making it easy to compare several works at once. The article discusses the artist and the ideas represented in the images.",
+        note: "The original page is shown at full size for close reading."
+      },
+      "A_painting_takes_shape": {
+        title: "A Painting Takes Shape",
+        image: "assets/img/recognition/A_painting_takes_shape.jpg",
+        type: "Newspaper feature",
+        date: "1996",
+        summary: "This feature documents a painting in progress and explains the creative process behind it. A large photograph shows Dr. Machiraju working on a canvas.",
+        detail: "The article connects the visible stages of the painting with the artist’s approach to form, colour and composition. It offers viewers a rare look at the process rather than only the finished work.",
+        note: "The original clipping is preserved with the process photograph and accompanying Telugu text."
+      },
+      "PXL_20261211_052327864": {
+        title: "Two Figures in Silhouette",
+        image: "assets/img/recognition/PXL_20261211_052327864.jpg",
+        type: "Newspaper clipping",
+        date: "1994",
+        summary: "This clipping presents a dark, expressive painting of two figures in silhouette. The surrounding text discusses the image and its visual effect.",
+        detail: "The composition relies on contrast, overlapping forms and strong tonal shapes. The article presents the work as an example of Dr. Machiraju’s expressive approach to the human figure.",
+        note: "The full-size image allows the artwork and its Telugu text to be viewed clearly."
+      },
+      "Dr.Machiraju_seva": {
+        title: "Dr. Machiraju’s Service to the Community",
+        image: "assets/img/recognition/Dr.Machiraju_seva.jpg",
+        type: "Press article",
+        date: "1994",
+        summary: "This press article describes Dr. Machiraju’s service to the community and his work as a medical professional. The text presents his personal commitment and public role.",
+        detail: "The article uses a simple newspaper layout to explain his service, the people he helped and the respect he earned. It adds a community-service dimension to the recognition archive.",
+        note: "The original Telugu article is shown as preserved."
+      },
+      "PXL_20261211_052357627": {
+        title: "Exhibition and Conference in Prakasam",
+        image: "assets/img/recognition/PXL_20261211_052357627.jpg",
+        type: "Newspaper feature",
+        date: "1992",
+        summary: "This clipping records an exhibition and conference in Prakasam. It includes photographs of the display, the audience and an event venue.",
+        detail: "The page presents the event as both a cultural exhibition and a public gathering. The photographs show paintings on display and people attending the programme.",
+        note: "The original page is preserved in full size for direct reading."
+      },
+      "anubuthi": {
+        title: "Anubhuti: A Study of Human Figures",
+        image: "assets/img/recognition/anubuthi.jpg",
+        type: "Telugu arts feature",
+        date: "1981",
+        summary: "This 1981 arts feature presents a study of human figures under the title Anubhuti. The page combines a portrait, a large painting and explanatory text.",
+        detail: "The feature highlights expressive poses and the emotional quality of the figures. It presents the artwork as an example of Dr. Machiraju’s continuing exploration of human form.",
+        note: "The article is preserved in its original newspaper layout."
+      },
+      "artish_doc_26-98": {
+        title: "The Artist and the Doctor",
+        image: "assets/img/recognition/artish_doc_26-98.jpg",
+        type: "Telugu newspaper feature",
+        date: "1998",
+        summary: "This feature presents Dr. Machiraju as both an artist and a doctor. It combines a portrait, paintings and a detailed account of his two paths.",
+        detail: "The page makes the dual identity central to the story. One section discusses his medical career, while the accompanying images show his visual work and creative practice.",
+        note: "The full-size original preserves the complete Telugu article."
+      },
+      "kanche_raju_manchiraju": {
+        title: "Kanche Raju and Machiraju in the Prakasam Press",
+        image: "assets/img/recognition/kanche_raju_manchiraju.jpg",
+        type: "Regional press feature",
+        date: "Archive feature",
+        summary: "This regional press page brings together a profile of Dr. Machiraju with several paintings and other local news items. It reflects his visibility in the Prakasam press.",
+        detail: "The page uses a dense newspaper layout, with multiple columns, portraits and reproductions. It presents Dr. Machiraju within a wider local media context.",
+        note: "The original newspaper page is available at full size."
+      },
+      "machiraju_rathalu": {
+        title: "Machiraju’s Chariot: A Telugu Feature",
+        image: "assets/img/recognition/machiraju_rathalu.jpg",
+        type: "Telugu newspaper feature",
+        date: "Archive feature",
+        summary: "This Telugu feature uses a striking headline and a figure drawing to introduce Dr. Machiraju’s work. The article discusses his paintings and creative outlook.",
+        detail: "The page combines a bold title, a long written section and a reproduced drawing. It is designed to give readers both a visual and literary introduction to the artist.",
+        note: "The original clipping is preserved for direct reading."
+      },
+      "rajiv_gandhi": {
+        title: "Presenting a Painting to Rajiv Gandhi",
+        image: "assets/img/recognition/rajiv_gandhi.jpg",
+        type: "Press feature",
+        date: "Archive feature",
+        summary: "This feature records Dr. Machiraju presenting a painting to Rajiv Gandhi. It includes photographs of the presentation and a Telugu account of the event.",
+        detail: "The page shows the painting being held during the presentation and includes a portrait of Dr. Machiraju. The accompanying text explains the occasion and the significance of the gift.",
+        note: "The original page is shown at full size to preserve the photographs and article text."
+      },
+      "PXL_20261211_052246171": {
+        title: "Andhra Jyothi Profile — 1994",
+        image: "assets/img/recognition/PXL_20261211_052246171.jpg",
+        type: "Andhra Jyothi profile",
+        date: "1994",
+        summary: "This Andhra Jyothi profile presents Dr. Machiraju’s life and work through a portrait, a large painting and a detailed article.",
+        detail: "The page places the artist’s personal portrait beside an expressive figure painting. The article explains his background, career and place within the art world.",
+        note: "The original Telugu profile is preserved and can be opened at full size."
+      },
+      "PXL_20261211_052315555": {
+        title: "Paintings, Colour and Creative Expression",
+        image: "assets/img/recognition/PXL_20261211_052315555.jpg",
+        type: "Telugu arts feature",
+        date: "1994",
+        summary: "This 1994 feature discusses paintings, colour and creative expression. It includes a portrait of Dr. Machiraju and several reproduced works.",
+        detail: "The article uses the paintings to explain how form, colour and subject matter combine in his practice. It presents his work as a deliberate exploration of visual expression.",
+        note: "The original Telugu page is available at full size."
+      },
+      "swa": {
+        title: "Swa: A Telugu Arts Feature",
+        image: "assets/img/recognition/swa.jpg",
+        type: "Telugu arts feature",
+        date: "Archive feature",
+        summary: "This Telugu arts feature presents a broad account of Dr. Machiraju’s work, with a portrait, paintings and an extended article.",
+        detail: "The page is composed as a full arts feature rather than a short notice. It combines visual examples with text to show the range of his subjects and style.",
+        note: "The original article is preserved as a complete newspaper page."
+      },
+      "vibhavamga_prakasham": {
+        title: "Vibhavamga Prakasam: Life and Art",
+        image: "assets/img/recognition/vibhavamga_prakasham.jpg",
+        type: "Regional press feature",
+        date: "Archive feature",
+        summary: "This regional press feature presents Dr. Machiraju’s life and art through a portrait, paintings and a detailed article.",
+        detail: "The page highlights the relationship between his medical career and his artistic practice. It also includes several examples of his paintings to show the visual range of his work.",
+        note: "The full-size original is available for readers who want to examine the Telugu text and artwork."
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const articleId = params.get("id");
+    const article = articleId ? articles[articleId] : null;
+    const content = document.getElementById("article-content");
+
+    if (!article) {
+      content.innerHTML = '<section class="article-not-found"><h1>Article not found</h1><p>The selected recognition item does not exist in this archive.</p><p><a class="article-back" href="recognition.html">← Return to recognition</a></p></section>';
+    } else {
+      document.title = article.title + " | Dr. Machiraju";
+      document.getElementById("article-title").textContent = article.title;
+      document.getElementById("article-image").src = article.image;
+      document.getElementById("article-image").alt = article.title;
+      document.getElementById("article-image-link").href = article.image;
+      document.getElementById("article-full-link").href = article.image;
+      document.getElementById("article-summary").textContent = article.summary;
+      document.getElementById("article-detail").textContent = article.detail;
+      document.getElementById("article-note").textContent = article.note;
+      document.getElementById("article-meta").innerHTML =
+        '<span>' + article.type + '</span><span>' + article.date + '</span><span>Dr. Machiraju archive</span>';
+    }
+  </script>
+  <script src="app.js"></script>
+  <script src="site-search.js"></script>
+  <script src="curator-studio.js"></script>
+<script src="luxury-layout.js"></script>
+<script src="navigation-repair.js"></script>
+</body>
+</html>

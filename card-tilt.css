@@ -1,0 +1,36 @@
+@media (hover: hover) and (pointer: fine) {
+  .dm-tilt-surface {
+    position: relative;
+    transform: perspective(900px)
+      rotateX(var(--dm-rx, 0deg))
+      rotateY(var(--dm-ry, 0deg))
+      translateY(var(--dm-lift, 0px));
+    transition: transform 250ms cubic-bezier(.22,1,.36,1);
+  }
+
+  .dm-tilt-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: var(--dm-glow, 0);
+    transition: opacity 250ms ease;
+    background: radial-gradient(
+      260px circle at var(--dm-mx, 50%) var(--dm-my, 50%),
+      rgba(255,255,255,.18),
+      transparent 65%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-tilt-surface {
+    transform: none;
+    transition: none;
+  }
+
+  .dm-tilt-surface::after {
+    display: none;
+  }
+}

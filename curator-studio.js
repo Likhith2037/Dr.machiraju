@@ -1,0 +1,1 @@
+// Curator Studio disabled to stop automatic admin popups.

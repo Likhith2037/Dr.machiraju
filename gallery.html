@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Explore Dr. Machiraju Rama Chandra Rao’s paintings grouped by collection."
+  >
+  <title>Artwork Gallery by Collection | Dr. Machiraju</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    .gallery-page {
+      padding-top: 110px;
+      padding-bottom: 72px;
+    }
+    
+
+    .gallery-page h1 {
+      margin: 8px 0 12px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.75rem, 6vw, 5rem);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .gallery-intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(560px, 720px);
+      gap: 32px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .gallery-intro-copy p {
+      max-width: 58ch;
+      line-height: 1.8;
+    }
+
+    .gallery-slider {
+      position: relative;
+      min-width: 0;
+      width: 100%;
+      max-width: 720px;
+      justify-self: end;
+      padding: 10px;
+      background: #efe7da;
+      border: 1px solid #d9d3cc;
+    }
+
+    .gallery-slider-frame {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      overflow: hidden;
+      background: #fffdf9;
+    }
+
+    .gallery-slider-link {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #fffdf9;
+    }
+
+    .gallery-slider-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .gallery-slider-image.is-changing {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+
+    .gallery-slider-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 10px;
+      background: rgba(255, 253, 249, 0.94);
+      border-top: 1px solid #d9d3cc;
+      color: #574c43;
+      font-size: 0.68rem;
+    }
+
+    .gallery-slider-caption strong {
+      color: #211b17;
+      font-weight: 600;
+    }
+
+    .gallery-slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .gallery-slider-controls button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #211b17;
+      background: transparent;
+      color: #211b17;
+      font-size: 1rem;
+    }
+
+    .gallery-slider-controls button:hover,
+    .gallery-slider-controls button:focus-visible {
+      background: #211b17;
+      color: #fffdf9;
+    }
+
+    .gallery-slider-status {
+      color: #574c43;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .gallery-category {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid #d9d3cc;
+    }
+
+    .collection-switcher {
+      margin: 48px 0 32px;
+      padding: 32px 0 24px;
+      border-top: 1px solid #d9d3cc;
+      border-bottom: 1px solid #d9d3cc;
+    }
+
+    .collection-switcher-heading {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .collection-switcher-count {
+      margin: 0 0 24px;
+      color: #5e5955;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+    }
+
+    .collection-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 22px;
+      align-items: center;
+    }
+
+    .collection-button {
+      min-height: 44px;
+      padding: 8px 0 7px;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      color: #1e1b19;
+      font: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .collection-button:hover,
+    .collection-button:focus-visible {
+      color: #7a2d3a;
+      border-bottom-color: #7a2d3a;
+    }
+
+    .collection-button[aria-pressed="true"] {
+      padding-inline: 10px;
+      background: #f3dde1;
+      border-bottom-color: #7a2d3a;
+      color: #7a2d3a;
+    }
+
+    .collection-selection {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #d9d3cc;
+    }
+
+    .collection-selection-name {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 500;
+    }
+
+    .collection-selection-count {
+      margin: 0;
+      color: #5e5955;
+      font-size: 0.78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .collection-picker {
+      display: none;
+    }
+
+    .gallery-category:first-of-type {
+      margin-top: 40px;
+    }
+
+    .gallery-category.is-selected-view {
+      margin-top: 24px;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .gallery-category.is-selected-view .gallery-category-head {
+      display: none;
+    }
+
+    .gallery-category-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .gallery-category h2 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .gallery-category-count {
+      margin: 0;
+      color: #5e5955;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .painting-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+      gap: 32px 24px;
+      margin-top: 32px;
+    }
+
+    .painting-grid .art-card {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    body main.gallery-page .painting-grid .art-card-media {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #f2ede7;
+      border: 1px solid #d9d3cc;
+    }
+
+    body main.gallery-page .painting-grid .art-card-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: contain;
+      background: #f2ede7;
+      border: 0;
+    }
+
+    .painting-grid .art-card-tag {
+      margin: 12px 0 4px;
+      color: #5e5955;
+      font-size: 0.8rem;
+    }
+
+    .painting-grid h3 {
+      margin: 0 0 4px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+    }
+
+    .painting-grid .art-card-sub {
+      margin: 0;
+      color: #5e5955;
+    }
+
+    .painting-grid .art-card:hover h3,
+    .painting-grid .art-card:focus-visible h3 {
+      text-decoration: underline;
+    }
+
+    .gallery-status {
+      margin: 16px 0 0;
+      color: #5e5955;
+      font-size: 0.85rem;
+    }
+
+    .gallery-status:empty,
+    .gallery-status[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-slider {
+        max-width: 720px;
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-slider {
+        max-width: 100%;
+        padding: 8px;
+      }
+
+      .gallery-slider-caption {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .collection-tabs {
+        display: none;
+      }
+
+      .collection-picker {
+        display: block;
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 44px 10px 14px;
+        border: 1px solid #d9d3cc;
+        background: #fffdf9;
+        color: #1e1b19;
+        font: inherit;
+      }
+
+      .collection-selection {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+<!-- gallery-collection-preview -->
+<style>
+  .gallery-page #collection-switcher {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .gallery-page .collection-category-start {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+  }
+  .gallery-page .collection-tab-slider #collection-tabs {
+    scrollbar-width: thin;
+    scrollbar-color: #a7928d transparent;
+  }
+  .gallery-page .collection-tab-slider > button {
+    border-radius: 50%;
+    background: transparent;
+  }
+  .gallery-page .collection-tab-slider > button:hover:not(:disabled) {
+    background: #f3dde1;
+  }
+  .collection-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    margin: 1.25rem 0 0;
+    background: #f2ebe0;
+    border: 1px solid #d9d3cc;
+  }
+  .collection-preview[hidden] { display: none; }
+  .collection-preview img {
+    display: block;
+    width: 100%;
+    height: clamp(12rem, 24vw, 22rem);
+    object-fit: cover;
+  }
+  .collection-preview-copy {
+    align-self: center;
+    padding: clamp(1.25rem, 4vw, 3rem);
+  }
+  .collection-preview h3 {
+    margin: 0 0 .5rem;
+    font: 500 clamp(1.8rem, 3.5vw, 3rem)/1.05 "Cormorant Garamond", Georgia, serif;
+  }
+  .collection-preview p { margin: 0 0 1rem; }
+  .collection-preview a {
+    color: #7a2d3a;
+    text-underline-offset: .25em;
+  }
+  @media (max-width: 700px) {
+    .collection-preview { grid-template-columns: 1fr; }
+    .collection-preview img { height: clamp(10rem, 55vw, 17rem); }
+  }
+</style>
+<!-- gallery-motion -->
+<style>
+  #collection-tabs { position: relative; }
+
+  #collection-tabs.has-sliding-underline .collection-button[aria-pressed="true"] {
+    border-bottom-color: transparent;
+  }
+
+  #collection-tabs .collection-underline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: #7a2d3a;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #collection-tabs .collection-underline.is-ready {
+      transition: transform 250ms ease, width 250ms ease;
+    }
+  }
+</style>
+<link rel="stylesheet" href="card-tilt.css">
+<link rel="stylesheet" href="curator-studio.css">
+<link rel="stylesheet" href="luxury-layout.css">
+<script src="artwork-numbers.js"></script>
+<link rel="stylesheet" href="gallery-tiles.css">
+<script src="gallery-tiles.js"></script>
+<link rel="stylesheet" href="ganapathi-layout.css">
+<link rel="stylesheet" href="culture-layout.css">
+<link rel="stylesheet" href="spiritual-layout.css">
+<link rel="stylesheet" href="collection-layout-pencil-sketch.css">
+<link rel="stylesheet" href="collection-layout-color-sketch.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="home.html" aria-label="Dr. Machiraju home">
+      <img
+        class="brand-mark"
+        src="https://i0.wp.com/drmachiraju.com/wp-content/uploads/2022/01/Machiraju-Logo-Medium.png?fit=500%2C350&amp;ssl=1"
+        alt="Dr. Machiraju logo"
+      >
+      <span class="brand-name">Dr. Machiraju</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      id="nav-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link is-active" href="gallery.html" aria-current="page">
+        Gallery
+      </a>
+      <a class="nav-link" href="artworks.html">Artworks</a>
+      <a class="nav-link" href="collect.html">Collect</a>
+      <a class="nav-link" href="recognition.html">Recognition</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link nav-link--cta" href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container gallery-page" id="main">
+    <p class="eyebrow">Gallery</p>
+    <div class="gallery-intro-grid">
+      <div class="gallery-intro-copy">
+        <h1>Artworks by collection</h1>
+        <p>Browse every painting grouped by collection. Paintings are ordered by the number printed on each artwork.</p>
+      </div>
+
+      <div class="gallery-slider" id="gallery-slider" aria-label="Artwork sliding viewer">
+        <div class="gallery-slider-frame">
+          <a class="gallery-slider-link" data-slider-slot="0" href="work.html?collection=melakarta&work=0">
+            <img class="gallery-slider-image" data-slider-image="0" alt="">
+          </a>
+          <a class="gallery-slider-link" data-slider-slot="1" href="work.html?collection=melakarta&work=0">
+            <img class="gallery-slider-image" data-slider-image="1" alt="">
+          </a>
+          <a class="gallery-slider-link" data-slider-slot="2" href="work.html?collection=melakarta&work=0">
+            <img class="gallery-slider-image" data-slider-image="2" alt="">
+          </a>
+        </div>
+        <div class="gallery-slider-caption">
+          <span><strong id="gallery-slider-title">Loading artwork</strong></span>
+          <span id="gallery-slider-details"></span>
+        </div>
+        <div class="gallery-slider-controls">
+          <button type="button" id="gallery-slider-prev" aria-label="Previous artwork">←</button>
+          <span class="gallery-slider-status" id="gallery-slider-status">Loading…</span>
+          <button type="button" id="gallery-slider-next" aria-label="Next artwork">→</button>
+        </div>
+      </div>
+    </div>
+
+    <p id="gallery-status" class="gallery-status" role="status"></p>
+
+    <div class="collection-switcher" id="collection-switcher" role="group" aria-label="Switch artwork collection">
+      <h2 class="collection-switcher-heading">Explore the Collections</h2>
+      <p class="collection-switcher-count" id="collection-switcher-count">Browse paintings grouped by collection</p>
+      <div class="collection-tabs" id="collection-tabs"></div>
+      <label class="sr-only" for="collection-picker">Choose a collection</label>
+      <select class="collection-picker" id="collection-picker"></select>
+      <div class="collection-selection">
+        <p class="collection-selection-name" id="collection-selection-name">All collections</p>
+        <p class="collection-selection-count" id="collection-selection-count">307 paintings</p>
+      </div>
+    </div>
+
+    <div id="painting-grid"></div>
+
+    <p>
+      <a class="text-link" href="artworks.html">Browse all artworks →</a>
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="site-search.js"></script>
+  <script>
+    async function loadPaintings() {
+      const grid = document.getElementById("painting-grid");
+      const status = document.getElementById("gallery-status");
+
+      status.textContent = "Loading paintings…";
+
+      try {
+        const response = await fetch("artworks.html");
+
+        if (!response.ok) {
+          throw new Error(`Catalogue request failed (${response.status})`);
+        }
+
+        const html = await response.text();
+        const catalogue = new DOMParser().parseFromString(html, "text/html");
+        const paintings = Array.from(catalogue.querySelectorAll(".art-card"));
+
+        if (paintings.length === 0) {
+          throw new Error("The catalogue contains no artwork cards.");
+        }
+
+        const categoryNames = {
+          melakarta: "Melakarta Raagalu",
+          spiritual: "Spiritual",
+          ganapathi: "Ganapathi",
+          "soundarya-lahari": "Soundarya Lahari",
+          abstract: "Abstract",
+          colors: "Colors",
+          culture: "Culture",
+          nature: "Nature",
+          feminine: "Feminine",
+          ragas: "Ragas",
+          "pencil-sketch": "Pencil Sketch",
+          places: "Places",
+          ism: "ISM",
+          endaro: "Endaro Mahanubhavulu",
+          dreams: "Dreams",
+          "brilliant-brushes": "Brilliant Brushes",
+          architecture: "Architecture",
+          "color-sketch": "Color Sketch"
+        };
+
+        const visibleArtworkNumbers = window.MachirajuArtworkNumbers.byFilename;
+
+        const categories = new Map();
+        const getArtworkNumber = (painting) => {
+          const image = painting.querySelector("img");
+          const source = image ? image.getAttribute("src") : "";
+          const filename = source.split("/").pop();
+          const visibleNumber = visibleArtworkNumbers[filename];
+          return Number.isInteger(visibleNumber)
+            ? visibleNumber
+            : Number.POSITIVE_INFINITY;
+        };
+
+        for (const painting of paintings) {
+          const category = painting.dataset.category || painting.dataset.collection;
+          if (!categories.has(category)) categories.set(category, []);
+          categories.get(category).push(painting);
+        }
+
+        const orderedCategories = Array.from(categories.entries()).sort(
+          ([, firstPaintings], [, secondPaintings]) =>
+            getArtworkNumber(firstPaintings[0]) -
+            getArtworkNumber(secondPaintings[0])
+        );
+
+        const categorySections = [];
+        const collectionButtons = [];
+        const sliderItems = [];
+        const slider = document.getElementById("gallery-slider");
+        const sliderSlots = Array.from(
+          slider.querySelectorAll("[data-slider-slot]")
+        );
+        const sliderImages = Array.from(
+          slider.querySelectorAll("[data-slider-image]")
+        );
+        const sliderTitle = document.getElementById("gallery-slider-title");
+        const sliderDetails = document.getElementById("gallery-slider-details");
+        const sliderStatus = document.getElementById("gallery-slider-status");
+        const sliderPrevious = document.getElementById("gallery-slider-prev");
+        const sliderNext = document.getElementById("gallery-slider-next");
+        let selectedCollection = "all";
+        let sliderIndex = 0;
+        let sliderTimer;
+
+        const getSliderItems = () =>
+          selectedCollection === "all"
+            ? sliderItems
+            : sliderItems.filter((item) => item.collection === selectedCollection);
+
+        const showSliderItem = (index, animate = true) => {
+          const items = getSliderItems();
+          if (!items.length) return;
+          sliderIndex = (index + items.length) % items.length;
+          const visibleItems = [0, 1, 2].map(
+            (offset) => items[(sliderIndex + offset) % items.length]
+          );
+          const item = visibleItems[0];
+
+          const update = () => {
+            visibleItems.forEach((visibleItem, slotIndex) => {
+              sliderSlots[slotIndex].href = visibleItem.href;
+              sliderSlots[slotIndex].setAttribute(
+                "aria-label",
+                `Open ${visibleItem.title} details`
+              );
+              sliderImages[slotIndex].src = visibleItem.image;
+              sliderImages[slotIndex].alt = visibleItem.title;
+              sliderImages[slotIndex].classList.remove("is-changing");
+            });
+            sliderTitle.textContent = item.title;
+            sliderDetails.textContent = item.tag;
+            sliderStatus.textContent = `${sliderIndex + 1} / ${items.length}`;
+          };
+
+          if (animate) {
+            sliderImages.forEach((sliderImage) =>
+              sliderImage.classList.add("is-changing")
+            );
+            window.setTimeout(update, 220);
+          } else {
+            update();
+          }
+        };
+
+        const restartSlider = () => { window.clearInterval(sliderTimer); }; /* gallery-tiles-no-autoplay */
+
+        const allButton = document.createElement("button");
+        allButton.type = "button";
+        allButton.className = "collection-button";
+        allButton.dataset.collection = "all";
+        allButton.textContent = "All collections";
+        allButton.setAttribute("aria-pressed", "true");
+        collectionButtons.push(allButton);
+
+        for (const [category, categoryPaintings] of orderedCategories) {
+          categoryPaintings.sort(
+            (first, second) =>
+              getArtworkNumber(first) - getArtworkNumber(second)
+          );
+
+          const section = document.createElement("section");
+          section.className = "gallery-category";
+          section.dataset.collection = category;
+          section.setAttribute("aria-labelledby", `category-${category}`);
+
+          const headingRow = document.createElement("div");
+          headingRow.className = "gallery-category-head";
+
+          const heading = document.createElement("h2");
+          heading.id = `category-${category}`;
+          heading.textContent = categoryNames[category] || category;
+
+          const count = document.createElement("p");
+          count.className = "gallery-category-count";
+          count.textContent = `${categoryPaintings.length} ${
+            categoryPaintings.length === 1 ? "painting" : "paintings"
+          }`;
+
+          headingRow.append(heading, count);
+
+          const grid = document.createElement("div");
+          grid.className = "painting-grid";
+
+          for (const painting of categoryPaintings) {
+            const title = painting.querySelector("h3");
+
+            if (title) {
+              const cardHeading = document.createElement("h2");
+              cardHeading.textContent = title.textContent;
+              title.replaceWith(cardHeading);
+            }
+
+            const image = painting.querySelector("img");
+            const filename = image
+              ? image.getAttribute("src").split("/").pop()
+              : "";
+            const visibleNumber = visibleArtworkNumbers[filename];
+            const tag = painting.querySelector(".art-card-tag");
+
+            if (tag && category === "melakarta") {
+              tag.textContent = Number.isInteger(visibleNumber)
+                ? `Melakarta Raagalu · Artwork no. ${visibleNumber}`
+                : "Melakarta Raagalu · Number not visible";
+            }
+
+            const item = {
+              collection: category,
+              href: painting.getAttribute("href"),
+              image: image ? image.getAttribute("src") : "",
+              title: title ? title.textContent.trim() : "",
+              tag: tag ? tag.textContent.trim() : ""
+            };
+            sliderItems.push(item);
+
+
+            grid.append(painting);
+          }
+
+          section.append(headingRow, grid);
+          categorySections.push(section);
+
+          const collectionButton = document.createElement("button");
+          collectionButton.type = "button";
+          collectionButton.className = "collection-button";
+          collectionButton.dataset.collection = category;
+          collectionButton.textContent = categoryNames[category] || category;
+          collectionButton.setAttribute("aria-pressed", "false");
+          collectionButtons.push(collectionButton);
+        }
+
+        const switcher = document.getElementById("collection-switcher");
+        const tabs = document.getElementById("collection-tabs");
+        const picker = document.getElementById("collection-picker");
+        const selectionName = document.getElementById("collection-selection-name");
+        const selectionCount = document.getElementById("collection-selection-count");
+
+        const showCollection = (collectionName) => {
+          selectedCollection = collectionName;
+          collectionButtons.forEach((button) => {
+            button.setAttribute(
+              "aria-pressed",
+              String(button.dataset.collection === collectionName)
+            );
+          });
+
+          categorySections.forEach((section) => {
+            section.hidden =
+              collectionName !== "all" &&
+              section.dataset.collection !== collectionName;
+            section.classList.toggle(
+              "is-selected-view",
+              collectionName !== "all"
+            );
+          });
+
+          sliderIndex = 0;
+          showSliderItem(0);
+          restartSlider();
+
+          const selectedButton = collectionButtons.find(
+            (button) => button.dataset.collection === selectedCollection
+          );
+          const selectedName = selectedButton
+            ? selectedButton.textContent
+            : "All collections";
+          status.textContent =
+            selectedCollection === "all"
+              ? `${paintings.length} paintings in ${categorySections.length} collections`
+              : `${selectedName} collection selected`;
+
+          const selectedPaintings = collectionName === "all"
+            ? paintings
+            : categories.get(collectionName) || [];
+          selectionName.textContent = selectedName;
+          selectionCount.textContent =
+            `${selectedPaintings.length} ${
+              selectedPaintings.length === 1 ? "painting" : "paintings"
+            }`;
+          picker.value = collectionName;
+        };
+
+        collectionButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            showCollection(button.dataset.collection);
+          });
+        });
+
+        tabs.append(...collectionButtons);
+        collectionButtons.forEach((button) => {
+          const option = document.createElement("option");
+          option.value = button.dataset.collection;
+          option.textContent = button.textContent;
+          picker.append(option);
+        });
+        picker.addEventListener("change", () => {
+          showCollection(picker.value);
+        });
+        grid.replaceChildren(...categorySections);
+        /* gallery-tiles-initial-collection */
+        const requestedCollectionForTiles = new URLSearchParams(location.search).get('collection');
+        if (requestedCollectionForTiles && requestedCollectionForTiles !== 'all' && !categories.has(requestedCollectionForTiles)) {
+          grid.replaceChildren();
+          window.MachirajuGalleryTiles.notify({valid:false});
+          return;
+        }
+        const initialCollectionForTiles = requestedCollectionForTiles && categories.has(requestedCollectionForTiles) ? requestedCollectionForTiles : 'all';
+        showCollection(initialCollectionForTiles);
+        window.MachirajuGalleryTiles.notify({
+          valid:true,
+          name:selectionName.textContent,
+          count:initialCollectionForTiles === 'all' ? paintings.length : (categories.get(initialCollectionForTiles) || []).length
+        });
+        showSliderItem(0, false);
+        restartSlider();
+
+        sliderPrevious.addEventListener("click", () => {
+          showSliderItem(sliderIndex - 1);
+          restartSlider();
+        });
+        sliderNext.addEventListener("click", () => {
+          showSliderItem(sliderIndex + 1);
+          restartSlider();
+        });
+        slider.addEventListener("mouseenter", () => window.clearInterval(sliderTimer));
+        slider.addEventListener("mouseleave", restartSlider);
+        slider.addEventListener("focusin", () => window.clearInterval(sliderTimer));
+        slider.addEventListener("focusout", restartSlider);
+      } catch (error) {
+        console.error(error);
+        status.textContent =
+          "The gallery could not load. Use “Browse all artworks” below to open the catalogue.";
+      }
+    }
+
+    if (!window.MachirajuGalleryTiles.isLanding) loadPaintings(); /* gallery-tiles-routing */
+  </script>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="home.html">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">
+          <span class="brand__name">Dr. Machiraju</span>
+          <span class="brand__sub">Digital Art Archive</span>
+        </span>
+      </a>
+      <p>
+        Design concept based on the public content of drmachiraju.com.
+        Images and text are used here for review only.
+      </p>
+    </div>
+
+    <div>
+      <h3>Design review</h3>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="artworks.html">Artworks</a></li>
+        <li><a href="collect.html">Collect</a></li>
+        <li><a href="recognition.html">Recognition</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Source</h3>
+      <ul>
+        <li>
+          <a href="https://drmachiraju.com/about-me/"
+             target="_blank" rel="noopener">Original About Me</a>
+        </li>
+        <li>18 collections</li>
+        <li>Ongole, Andhra Pradesh</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>
+          <a href="mailto:doctormachiraju@gmail.com">doctormachiraju@gmail.com</a>
+        </li>
+        <li><a href="tel:+918592232318">08592-232318</a></li>
+        <li><a href="tel:+919440676554">9440676554</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 Dr. Machiraju Paintings · Design preview</span>
+    <span class="footer-review">Approval required before publication</span>
+  </div>
+</footer>
+<!-- collection-tab-slider -->
+<style>
+  .collection-tab-slider {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .5rem;
+  }
+  .collection-tab-slider #collection-tabs {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: .35rem;
+  }
+  .collection-tab-slider #collection-tabs > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .collection-tab-slider > button {
+    grid-row: 1;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ded4c7;
+    background: #fffdf7;
+    color: #7a2d3a;
+    font: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  .collection-tab-slider > button:first-child { grid-column: 1; }
+  .collection-tab-slider > button:last-child { grid-column: 3; }
+  .collection-tab-slider > button:disabled { opacity: .35; cursor: default; }
+</style>
+<script>
+(() => {
+  const tabs = document.getElementById('collection-tabs');
+  if (!tabs) return;
+
+  const slider = document.createElement('div');
+  slider.className = 'collection-tab-slider';
+
+  function arrow(label, symbol, direction) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = symbol;
+    button.setAttribute('aria-label', label);
+    button.setAttribute('aria-controls', tabs.id);
+    button.addEventListener('click', () => {
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      tabs.scrollBy({
+        left: direction * tabs.clientWidth * 0.75,
+        behavior: reducedMotion ? 'auto' : 'smooth'
+      });
+    });
+    return button;
+  }
+
+  const previous = arrow('Scroll collections left', '‹', -1);
+  const next = arrow('Scroll collections right', '›', 1);
+  tabs.before(slider);
+  slider.append(previous, tabs, next);
+
+  function updateArrows() {
+    const maxScroll = tabs.scrollWidth - tabs.clientWidth;
+    const overflow = tabs.clientWidth > 0 && maxScroll > 1;
+    previous.hidden = next.hidden = !overflow;
+    previous.disabled = tabs.scrollLeft <= 1;
+    next.disabled = tabs.scrollLeft >= maxScroll - 1;
+  }
+
+  tabs.addEventListener('scroll', updateArrows, { passive: true });
+  new ResizeObserver(updateArrows).observe(tabs);
+  new MutationObserver(updateArrows).observe(tabs, { childList: true });
+  updateArrows();
+})();
+</script>
+<script>
+(() => {
+  const switcher = document.getElementById('collection-switcher');
+  const grid = document.getElementById('painting-grid');
+
+  const preview = document.createElement('section');
+  preview.className = 'collection-preview';
+  preview.hidden = true;
+  preview.innerHTML = `
+    <img alt="">
+    <div class="collection-preview-copy">
+      <h3></h3>
+      <p></p>
+      <a></a>
+    </div>`;
+  switcher.append(preview);
+
+  const image = preview.querySelector('img');
+  const title = preview.querySelector('h3');
+  const caption = preview.querySelector('p');
+  const link = preview.querySelector('a');
+  let previousSection;
+
+  function updatePreview() {
+    const section = grid.querySelector('.gallery-category:not([hidden])');
+    if (section === previousSection) return;
+    previousSection = section;
+
+    grid.querySelector('.collection-category-start')
+      ?.classList.remove('collection-category-start');
+    section?.classList.add('collection-category-start');
+
+    const heading = section?.querySelector('.gallery-category-head h2');
+    const count = section?.querySelector('.gallery-category-count');
+    const painting = section?.querySelector('.painting-grid img');
+    const source = painting?.getAttribute('src');
+
+    preview.hidden = !(heading?.id && count && source);
+    if (preview.hidden) return;
+
+    image.src = source;
+    image.alt = painting.getAttribute('alt') || '';
+    title.textContent = heading.textContent.trim();
+    caption.textContent = painting.closest('.art-card')?.querySelector('h2')
+      ?.textContent.trim() || '';
+    caption.hidden = !caption.textContent;
+    link.href = '#' + encodeURIComponent(heading.id);
+    link.textContent = 'View ' + count.textContent.trim();
+  }
+
+  new MutationObserver(updatePreview).observe(grid, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['hidden']
+  });
+
+  updatePreview();
+})();
+</script>
+<script>
+(() => {
+  const tabs = document.getElementById('collection-tabs');
+  const switcher = document.getElementById('collection-switcher');
+  if (!tabs || !switcher) return;
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const underline = document.createElement('span');
+  underline.className = 'collection-underline';
+  underline.setAttribute('aria-hidden', 'true');
+  underline.hidden = true;
+  tabs.append(underline);
+
+  function positionUnderline() {
+    const active = tabs.querySelector('.collection-button[aria-pressed="true"]');
+    const visible = Boolean(active && tabs.clientWidth && active.offsetWidth);
+    tabs.classList.toggle('has-sliding-underline', visible);
+    underline.hidden = !visible;
+
+    if (!visible) {
+      underline.classList.remove('is-ready');
+      return;
+    }
+
+    underline.style.width = `${active.offsetWidth}px`;
+    underline.style.transform =
+      `translate(${active.offsetLeft}px, ${active.offsetTop + active.offsetHeight - 2}px)`;
+  }
+
+  let previousImageSource;
+  let fade;
+
+  function refresh() {
+    positionUnderline();
+    if (!underline.hidden) {
+      requestAnimationFrame(() => underline.classList.add('is-ready'));
+    }
+
+    const image = switcher.querySelector('.collection-preview img');
+    const source = image?.getAttribute('src');
+    if (!source || source === previousImageSource) return;
+
+    previousImageSource = source;
+    fade?.cancel();
+    if (!motion.matches) {
+      fade = image.animate(
+        [{ opacity: 0.35 }, { opacity: 1 }],
+        { duration: 250, easing: 'ease-out' }
+      );
+    }
+  }
+
+  new MutationObserver(refresh).observe(switcher, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ['aria-pressed', 'src']
+  });
+
+  new ResizeObserver(positionUnderline).observe(tabs);
+  document.fonts?.ready.then(positionUnderline);
+  motion.addEventListener('change', () => fade?.cancel());
+  refresh();
+})();
+</script>
+<script src="card-tilt.js"></script>
+<!-- Curator Studio disabled -->
+<script src="luxury-layout.js"></script>
+<script src="navigation-repair.js"></script>
+<script src="ganapathi-layout.js"></script>
+<script src="culture-counts.js"></script>
+<script src="spiritual-counts.js"></script>
+<script src="collection-counts.js"></script>
+<script src="endaro-folder-gallery.js"></script>
+<script src="gallery-deduplicate.js"></script>
+</body>
+</html>

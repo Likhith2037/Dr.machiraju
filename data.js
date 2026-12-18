@@ -1,0 +1,886 @@
+/* Shared data + utilities for Dr. Machiraju site */
+(function (window) {
+  'use strict';
+
+  /* ---------- Utilities ---------- */
+  function qs(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function qsa(sel, ctx) { return Array.from((ctx || document).querySelectorAll(sel)); }
+
+  function getFilename(url) {
+    try {
+      var path = new URL(url).pathname;
+      return decodeURIComponent(path.split('/').pop() || '');
+    } catch (e) {
+      var clean = url.split('?')[0];
+      return decodeURIComponent(clean.split('/').pop() || '');
+    }
+  }
+
+  function titleFromFilename(filename) {
+    var name = filename.replace(/\.[^.]+$/, '');
+    // remove common trailing copy markers
+    name = name.replace(/-copy$/i, '');
+    // replace underscores and multiple dashes with spaces
+    name = name.replace(/[_]+/g, ' ').replace(/-+/g, ' ').replace(/\s+/g, ' ').trim();
+    // If it's an IMG number, make it nicer
+    var imgMatch = name.match(/^IMG\s*(\d+)$/i);
+    if (imgMatch) return 'Untitled (IMG ' + imgMatch[1] + ')';
+    var dscMatch = name.match(/^DSC\s*(\d+)(?: copy)?$/i);
+    if (dscMatch) return 'Untitled (DSC ' + dscMatch[1] + ')';
+    // handle names like "THE_BREAK" that became "THE BREAK"
+    // keep as-is but normalize spacing/case a bit
+    return name;
+  }
+
+  function parseSizeFromUrl(url) {
+    // look for w= and h= or fit=WxH
+    var w = null, h = null;
+    try {
+      var u = new URL(url);
+      if (u.searchParams.get('w') && u.searchParams.get('h')) {
+        w = parseInt(u.searchParams.get('w'), 10);
+        h = parseInt(u.searchParams.get('h'), 10);
+      } else if (u.searchParams.get('fit')) {
+        var fit = u.searchParams.get('fit').split(',');
+        if (fit.length === 2) { w = parseInt(fit[0], 10); h = parseInt(fit[1], 10); }
+      }
+    } catch (e) { /* ignore */ }
+    if (!w || !h || isNaN(w) || isNaN(h)) return null;
+    return { w: w, h: h };
+  }
+
+  function orientationFromSize(size) {
+    if (!size) return 'Unknown';
+    var ratio = size.w / size.h;
+    if (Math.abs(ratio - 1) < 0.08) return 'Square';
+    return ratio > 1 ? 'Landscape' : 'Portrait';
+  }
+
+  function aspectLabel(size) {
+    if (!size) return null;
+    var w = size.w;
+    var h = size.h;
+    var ratio = w / h;
+    // common ratios
+    var ratios = [
+      { name: '1:1', v: 1 },
+      { name: '4:5', v: 4/5 },
+      { name: '3:4', v: 3/4 },
+      { name: '2:3', v: 2/3 },
+      { name: '5:4', v: 5/4 },
+      { name: '4:3', v: 4/3 },
+      { name: '3:2', v: 3/2 },
+      { name: '16:9', v: 16/9 }
+    ];
+    var best = ratios[0];
+    var bestDiff = Math.abs(ratio - ratios[0].v);
+    for (var i = 1; i < ratios.length; i++) {
+      var diff = Math.abs(ratio - ratios[i].v);
+      if (diff < bestDiff) { bestDiff = diff; best = ratios[i]; }
+    }
+    if (bestDiff < 0.06) return best.name;
+    // fallback to simplified ratio
+    function gcd(a,b){ return b ? gcd(b, a%b) : a; }
+    var g = gcd(w, h);
+    var sw = Math.round(w / g);
+    var sh = Math.round(h / g);
+    // simplify large numbers
+    if (sw > 30 || sh > 30) return ratio.toFixed(2) + ':1';
+    return sw + ':' + sh;
+  }
+
+  function formatDims(size) {
+    if (!size) return null;
+    return size.w + ' × ' + size.h + ' px';
+  }
+
+  function escapeHtml(value) {
+    if (value === undefined || value === null) return '';
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function parseMetaFromTitle(rawTitle) {
+    // Some titles contain "Name; Medium: ...; Size: ...; Year: ...; Avilable..."
+    // Also handle "Name: description, 3-2ft ,not framed, abstract, 2011"
+    var meta = { title: rawTitle || '', medium: null, size: null, year: null, availability: null, notes: null };
+    if (!rawTitle) return meta;
+
+    var parts = rawTitle.split(';').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (parts.length > 1) {
+      meta.title = parts[0];
+      for (var i = 1; i < parts.length; i++) {
+        var p = parts[i];
+        var lower = p.toLowerCase();
+        if (lower.indexOf('medium:') === 0) meta.medium = p.replace(/^medium:\s*/i, '').trim();
+        else if (lower.indexOf('size:') === 0) meta.size = p.replace(/^size:\s*/i, '').trim();
+        else if (lower.indexOf('year:') === 0) meta.year = p.replace(/^year:\s*/i, '').trim();
+        else if (lower.indexOf('avilable') === 0 || lower.indexOf('available') === 0) meta.availability = p.trim();
+        else if (lower.indexOf('note:') === 0) meta.notes = p.replace(/^note:\s*/i, '').trim();
+        else {
+          // unknown extra, append to notes
+          meta.notes = meta.notes ? (meta.notes + ' ' + p) : p;
+        }
+      }
+      return meta;
+    }
+
+    // pattern: "Name: details, 2011" (like THE_SHIP_WRECK)
+    var colonIdx = rawTitle.indexOf(':');
+    if (colonIdx > 0 && colonIdx < 40) {
+      var maybeName = rawTitle.slice(0, colonIdx).trim();
+      var rest = rawTitle.slice(colonIdx + 1).trim();
+      // Heuristic: if rest contains medium/size/year-like info
+      if (/oil|canvas|framed|abstract|cm|ft|inch|\b19\d{2}\b|\b20\d{2}\b/i.test(rest)) {
+        meta.title = maybeName;
+        // try to extract year
+        //var yearMatch = rest.match(/\b(19\d{2}|20\d{2})\b/);
+        //if (yearMatch) meta.year = yearMatch[1];
+        // medium guess
+        var medMatch = rest.match(/(oil on canvas|oil on art paper|pastels on art paper|oil on board|watercolor|acrylic[^,]*)/i);
+        if (medMatch) meta.medium = medMatch[1].trim();
+        // size guess
+        var sizeMatch = rest.match(/(\d+\s*[-x×*]\s*\d+\s*(?:ft|cm|in|inch|inches)?)/i);
+        if (sizeMatch) meta.size = sizeMatch[1].replace(/-/g, '×').trim();
+        // availability
+        if (/not framed/i.test(rest)) meta.availability = 'Unframed';
+        else if (/framed/i.test(rest)) meta.availability = 'Framed';
+        // keep the rest as notes (cleaned)
+        meta.notes = rest;
+        return meta;
+      }
+    }
+
+    return meta;
+  }
+
+  function normalizeWork(raw, collectionName) {
+    var full = raw.full || raw.thumb || raw.src;
+    var thumb = raw.thumb || raw.full || raw.src;
+    var filename = getFilename(full);
+    var parsed = parseMetaFromTitle(raw.title || '');
+    var title = parsed.title && parsed.title !== filename ? parsed.title : titleFromFilename(filename);
+    // if raw.title was just a filename-like IMG_..., titleFromFilename handles it
+    if (raw.title && !raw.title.match(/^IMG_|^DSC_/i) && raw.title.indexOf(';') === -1 && raw.title.indexOf(':') === -1) {
+      title = raw.title.trim();
+    }
+    // If parsed extracted a real title from metadata string, use it
+    if (raw.title && raw.title.indexOf(';') > -1) {
+      title = parsed.title;
+    }
+    if (raw.title && raw.title.indexOf(':') > -1 && parsed.notes) {
+      title = parsed.title || title;
+    }
+
+    var size = (raw.size || null) || parseSizeFromUrl(thumb) || parseSizeFromUrl(full);
+
+    return {
+      title: title,
+      full: full,
+      thumb: thumb,
+      collection: collectionName,
+      filename: filename,
+      size: size,
+      orientation: orientationFromSize(size),
+      aspect: aspectLabel(size),
+      medium: raw.medium || parsed.medium || null,
+      dimensions: raw.dimensions || parsed.size || null,
+      year: raw.year || parsed.year || null,
+      availability: raw.availability || parsed.availability || null,
+      notes: raw.notes || parsed.notes || null,
+      recognition: raw.recognition || null,
+      explicitId: raw.explicitId || null,
+      catalogueId: raw.catalogueId || null,
+      displayArtworkId: raw.displayArtworkId || null,
+      recordStatus: raw.recordStatus || null,
+      numberOnArtwork: window.MachirajuArtworkNumbers.resolve({ /* shared-printed-artwork-number */
+        collection: collectionName, filename: filename, full: full,
+        numberOnArtwork: raw.numberOnArtwork
+      })
+    };
+  }
+
+  /* ---------- Data ---------- */
+  var COLLECTIONS = [
+    {
+      id: 'melakarta',
+      name: 'Melakarta Raagalu',
+      category: 'music',
+      description: 'A visual interpretation of the 72 Melakarta ragas — where each painting gives a melodic framework its own colour, mood, and form.',
+      cover: 'assets/img/melakarta/Viswambhari.png'
+    },
+    {
+      id: 'spiritual',
+      name: 'Spiritual',
+      category: 'spiritual',
+      description: 'Devotional works that contemplate the sacred — faith, surrender, and the quiet radiance of inner life.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7775.jpg?fit=690%2C491&ssl=1'
+    },
+    {
+      id: 'ganapathi',
+      name: 'Ganapathi Paintings',
+      category: 'spiritual',
+      description: 'Many forms of Lord Ganesha, rendered with affection and symbolism — from playful to profound.',
+      cover: 'assets/img/ganapathi/other/Nathhya_Hela.jpg'
+    },
+    {
+      id: 'soundarya-lahari',
+      name: 'Soundarya Lahari',
+      category: 'spiritual',
+      description: 'Inspired by the sacred hymn, these works explore divine beauty, grace, and the cosmic feminine.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8295.jpg?fit=690%2C543&ssl=1'
+    },
+    {
+      id: 'abstract',
+      name: 'Abstract',
+      category: 'abstract',
+      description: 'Pure emotion and movement in colour and form — where feeling takes precedence over figure.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7776.jpg?fit=690%2C517&ssl=1'
+    },
+    {
+      id: 'colors',
+      name: 'Colors',
+      category: 'abstract',
+      description: 'Studies in hue and intensity — paintings that let colour itself become the subject.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7770.jpg?fit=690%2C543&ssl=1'
+    },
+    {
+      id: 'culture',
+      name: 'Culture',
+      category: 'figurative',
+      description: 'Scenes rooted in tradition and everyday ritual — a painterly record of lived culture.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7785.jpg?fit=690%2C484&ssl=1'
+    },
+    {
+      id: 'nature',
+      name: 'Nature',
+      category: 'nature',
+      description: 'Landscapes, waters, and natural moods — the world observed with tenderness and wonder.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7815.jpg?fit=690%2C557&ssl=1'
+    },
+    {
+      id: 'feminine',
+      name: 'Feminine Expressions',
+      category: 'figurative',
+      description: 'Portraits of grace, strength, and interior life — the feminine spirit in many forms.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7819.jpg?fit=690%2C523&ssl=1'
+    },
+    {
+      id: 'ragas',
+      name: 'Ragas',
+      category: 'music',
+      description: 'Visual meditations on musical ragas — where melody becomes gesture, and rhythm becomes colour.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7996.jpg?fit=690%2C841&ssl=1'
+    },
+    {
+      id: 'pencil-sketch',
+      name: 'Pencil Sketch',
+      category: 'figurative',
+      description: 'Intimate line drawings that reveal the artist\'s hand — immediate, honest, and unadorned.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7653.jpg?fit=690%2C439&ssl=1'
+    },
+    {
+      id: 'places',
+      name: 'Places',
+      category: 'nature',
+      description: 'Painted journeys through places remembered and imagined — architecture, streets, and horizons.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/ELDORADO.jpg?fit=690%2C658&ssl=1'
+    },
+    {
+      id: 'ism',
+      name: 'Ism',
+      category: 'abstract',
+      description: 'Explorations of style and philosophy — where "-isms" become a personal visual language.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_RALISAM.jpg?fit=690%2C479&ssl=1'
+    },
+    {
+      id: 'endaro',
+      name: 'Endaro Mahanubhavulu',
+      category: 'spiritual',
+      description: 'A tribute to the greats — paintings honouring revered composers, saints, and masters.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7846.jpg?fit=690%2C977&ssl=1'
+    },
+    {
+      id: 'dreams',
+      name: 'Dreams & Illusion',
+      category: 'abstract',
+      description: 'Surreal, dreamlike compositions that blur the boundary between the real and the imagined.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7799.jpg?fit=690%2C527&ssl=1'
+    },
+    {
+      id: 'brilliant-brushes',
+      name: 'Brilliant Brushes',
+      category: 'figurative',
+      description: 'Confident, expressive brushwork across subjects — a showcase of craft and spontaneity.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7732.jpg?w=690&ssl=1'
+    },
+    {
+      id: 'architecture',
+      name: 'Architecture',
+      category: 'nature',
+      description: 'Structures and spaces rendered with character — the poetry of built form.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7431.jpg?fit=690%2C379&ssl=1'
+    },
+    {
+      id: 'color-sketch',
+      name: 'Color Sketch',
+      category: 'figurative',
+      description: 'Quick, vivid studies in colour — capturing moments with immediacy and warmth.',
+      cover: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7494.jpg?fit=690%2C460&ssl=1'
+    }
+  ];
+
+  var WORKS = {
+    'melakarta': [
+      { title: 'Yaagapriya', full: 'assets/img/melakarta/Yaagapriya.png', thumb: 'assets/img/melakarta/Yaagapriya.png', explicitId: 'melakarta-yaagapriya', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Viswambhari', full: 'assets/img/melakarta/Viswambhari.png', thumb: 'assets/img/melakarta/Viswambhari.png', explicitId: 'melakarta-54-viswambhari', medium: 'Oil on canvas', dimensions: '24 × 30 in', numberOnArtwork: '54' },
+      { title: 'Varunapriya', full: 'assets/img/melakarta/Varunapriya.png', thumb: 'assets/img/melakarta/Varunapriya.png', explicitId: 'melakarta-varunapriya', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Vanaspathi', full: 'assets/img/melakarta/Vanaspathi.png', thumb: 'assets/img/melakarta/Vanaspathi.png', explicitId: 'melakarta-vanaspathi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Vakulaabharanamu', full: 'assets/img/melakarta/Vakulaabharanamu.png', thumb: 'assets/img/melakarta/Vakulaabharanamu.png', explicitId: 'melakarta-vakulaabharanamu', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Vaagadheeswari', full: 'assets/img/melakarta/Vaagadheeswari.png', thumb: 'assets/img/melakarta/Vaagadheeswari.png', explicitId: 'melakarta-vaagadheeswari', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Vaachaspathi', full: 'assets/img/melakarta/Vaachaspathi.png', thumb: 'assets/img/melakarta/Vaachaspathi.png', explicitId: 'melakarta-vaachaspathi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Taanaroopi', full: 'assets/img/melakarta/Taanaroopi.png', thumb: 'assets/img/melakarta/Taanaroopi.png', explicitId: 'melakarta-taanaroopi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Suryakaatam', full: 'assets/img/melakarta/Suryakaatam.png', thumb: 'assets/img/melakarta/Suryakaatam.png', explicitId: 'melakarta-suryakaatam', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Sucharitra', full: 'assets/img/melakarta/Sucharitra.png', thumb: 'assets/img/melakarta/Sucharitra.png', explicitId: 'melakarta-sucharitra', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Subha Pantuvarali', full: 'assets/img/melakarta/Subha-Pantuvaraali.png', thumb: 'assets/img/melakarta/Subha-Pantuvaraali.png', explicitId: 'melakarta-subha-pantuvarali', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Soolini', full: 'assets/img/melakarta/Soolini.png', thumb: 'assets/img/melakarta/Soolini.png', explicitId: 'melakarta-soolini', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Simhendramadhyamam', full: 'assets/img/melakarta/Simhendramadham.png', thumb: 'assets/img/melakarta/Simhendramadham.png', explicitId: 'melakarta-simhendramadhyamam', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Shanmukhapriya', full: 'assets/img/melakarta/Shanmukhapriya.png', thumb: 'assets/img/melakarta/Shanmukhapriya.png', explicitId: 'melakarta-shanmukhapriya', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Sarasangi', full: 'assets/img/melakarta/Sarasaangi.png', thumb: 'assets/img/melakarta/Sarasaangi.png', explicitId: 'melakarta-sarasangi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Mechakalyani', full: 'assets/img/melakarta/Mechakalyani.png', thumb: 'assets/img/melakarta/Mechakalyani.png', explicitId: 'melakarta-mechakalyani', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Kharaharapriya', full: 'assets/img/melakarta/Kharaharapriya.png', thumb: 'assets/img/melakarta/Kharaharapriya.png', explicitId: 'melakarta-kharaharapriya', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Keeravani', full: 'assets/img/melakarta/Keeravaaani.png', thumb: 'assets/img/melakarta/Keeravaaani.png', explicitId: 'melakarta-keeravani', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Hanumatodi', full: 'assets/img/melakarta/Hanumatodi.png', thumb: 'assets/img/melakarta/Hanumatodi.png', explicitId: 'melakarta-hanumatodi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Dheerasankarabharanam', full: 'assets/img/melakarta/Dheerasankaraabharanam.png', thumb: 'assets/img/melakarta/Dheerasankaraabharanam.png', explicitId: 'melakarta-dheerasankarabharanam', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Charukeshi', full: 'assets/img/melakarta/Charukeshi.png', thumb: 'assets/img/melakarta/Charukeshi.png', explicitId: 'melakarta-charukeshi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Kanakangi', full: 'assets/img/melakarta/Kanakaangi.png', thumb: 'assets/img/melakarta/Kanakaangi.png', explicitId: 'melakarta-kanakangi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Chitrambari', full: 'assets/img/melakarta/Chitrambari.png', thumb: 'assets/img/melakarta/Chitrambari.png', explicitId: 'melakarta-chitrambari', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Dhenuka', full: 'assets/img/melakarta/Dhenuka.png', thumb: 'assets/img/melakarta/Dhenuka.png', explicitId: 'melakarta-dhenuka', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Charkravaakamu', full: 'assets/img/melakarta/Charkravaakamu.png', thumb: 'assets/img/melakarta/Charkravaakamu.png', explicitId: 'melakarta-16-charkravaakamu', medium: 'Oil on canvas', dimensions: '24 × 30 in', availability: 'To be confirmed by the studio', notes: 'Archive DM-000001 · Artwork No. 16 / 72 · source image 866 × 748 px', numberOnArtwork: '16' },
+      { title: 'Dharmavati', full: 'assets/img/melakarta/Dharmavati.png', thumb: 'assets/img/melakarta/Dharmavati.png', explicitId: 'melakarta-dharmavati', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Dhatuvrdhani', full: 'assets/img/melakarta/Dhatuvrdhani.png', thumb: 'assets/img/melakarta/Dhatuvrdhani.png', explicitId: 'melakarta-dhatuvrdhani', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Dhavalaambari', full: 'assets/img/melakarta/Dhavalaambari.png', thumb: 'assets/img/melakarta/Dhavalaambari.png', explicitId: 'melakarta-dhavalaambari', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Dhramavathi', full: 'assets/img/melakarta/Dhramavathi.png', thumb: 'assets/img/melakarta/Dhramavathi.png', explicitId: 'melakarta-dhramavathi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Gaanamoorthy', full: 'assets/img/melakarta/Gaanamoorthy.png', thumb: 'assets/img/melakarta/Gaanamoorthy.png', explicitId: 'melakarta-gaanamoorthy', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Gagana-Priya', full: 'assets/img/melakarta/Gagana-Priya.png', thumb: 'assets/img/melakarta/Gagana-Priya.png', explicitId: 'melakarta-gagana-priya', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Gamanasrama', full: 'assets/img/melakarta/Gamanasrama.png', thumb: 'assets/img/melakarta/Gamanasrama.png', explicitId: 'melakarta-gamanasrama', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Gangeyabhushini', full: 'assets/img/melakarta/Gangeyabhushini.png', thumb: 'assets/img/melakarta/Gangeyabhushini.png', explicitId: 'melakarta-gangeyabhushini', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Gavaambodhi', full: 'assets/img/melakarta/Gavaambodhi.png', thumb: 'assets/img/melakarta/Gavaambodhi.png', explicitId: 'melakarta-gavaambodhi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Harilaambhoji', full: 'assets/img/melakarta/Harilaambhoji.png', thumb: 'assets/img/melakarta/Harilaambhoji.png', explicitId: 'melakarta-harilaambhoji', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Hatakambari', full: 'assets/img/melakarta/Hatakambari.png', thumb: 'assets/img/melakarta/Hatakambari.png', explicitId: 'melakarta-hatakambari', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Hemavathi', full: 'assets/img/melakarta/Hemavathi.png', thumb: 'assets/img/melakarta/Hemavathi.png', explicitId: 'melakarta-hemavathi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Hhankaaradwhni', full: 'assets/img/melakarta/Hhankaaradwhni.png', thumb: 'assets/img/melakarta/Hhankaaradwhni.png', explicitId: 'melakarta-hhankaaradwhni', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Img-1', full: 'assets/img/melakarta/Img-1.png', thumb: 'assets/img/melakarta/Img-1.png', explicitId: 'melakarta-img-1', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Img-2', full: 'assets/img/melakarta/Img-2.png', thumb: 'assets/img/melakarta/Img-2.png', explicitId: 'melakarta-img-2', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Jalaarnavamu', full: 'assets/img/melakarta/Jalaarnavamu.png', thumb: 'assets/img/melakarta/Jalaarnavamu.png', explicitId: 'melakarta-jalaarnavamu', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Jeevantini', full: 'assets/img/melakarta/Jeevantini.png', thumb: 'assets/img/melakarta/Jeevantini.png', explicitId: 'melakarta-jeevantini', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Jhoolaraasi', full: 'assets/img/melakarta/Jhoolaraasi.png', thumb: 'assets/img/melakarta/Jhoolaraasi.png', explicitId: 'melakarta-jhoolaraasi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Jyotiswaroopini', full: 'assets/img/melakarta/Jyotiswaroopini.png', thumb: 'assets/img/melakarta/Jyotiswaroopini.png', explicitId: 'melakarta-jyotiswaroopini', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Kaamavardhini', full: 'assets/img/melakarta/Kaamavardhini.png', thumb: 'assets/img/melakarta/Kaamavardhini.png', explicitId: 'melakarta-kaamavardhini', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Kantimani', full: 'assets/img/melakarta/Kantimani.png', thumb: 'assets/img/melakarta/Kantimani.png', explicitId: 'melakarta-kantimani', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'KoKilapriya', full: 'assets/img/melakarta/KoKilapriya.png', thumb: 'assets/img/melakarta/KoKilapriya.png', explicitId: 'melakarta-kokilapriya', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Kosalamu', full: 'assets/img/melakarta/Kosalamu.png', thumb: 'assets/img/melakarta/Kosalamu.png', explicitId: 'melakarta-kosalamu', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Lataangi', full: 'assets/img/melakarta/Lataangi.png', thumb: 'assets/img/melakarta/Lataangi.png', explicitId: 'melakarta-lataangi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Maanavathi', full: 'assets/img/melakarta/Maanavathi.png', thumb: 'assets/img/melakarta/Maanavathi.png', explicitId: 'melakarta-maanavathi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Maararanjani', full: 'assets/img/melakarta/Maararanjani.png', thumb: 'assets/img/melakarta/Maararanjani.png', explicitId: 'melakarta-maararanjani', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Maya-Malavavagoularaagamu', full: 'assets/img/melakarta/Maya-Malavavagoularaagamu.png', thumb: 'assets/img/melakarta/Maya-Malavavagoularaagamu.png', explicitId: 'melakarta-maya-malavavagoularaagamu', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Naasika-Bhushini', full: 'assets/img/melakarta/Naasika-Bhushini.png', thumb: 'assets/img/melakarta/Naasika-Bhushini.png', explicitId: 'melakarta-naasika-bhushini', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Naatakapriya', full: 'assets/img/melakarta/Naatakapriya.png', thumb: 'assets/img/melakarta/Naatakapriya.png', explicitId: 'melakarta-naatakapriya', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Nagaanandini', full: 'assets/img/melakarta/Nagaanandini.png', thumb: 'assets/img/melakarta/Nagaanandini.png', explicitId: 'melakarta-nagaanandini', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Nama-Narayana', full: 'assets/img/melakarta/Nama-Narayana.png', thumb: 'assets/img/melakarta/Nama-Narayana.png', explicitId: 'melakarta-nama-narayana', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Natabhiravi', full: 'assets/img/melakarta/Natabhiravi.png', thumb: 'assets/img/melakarta/Natabhiravi.png', explicitId: 'melakarta-natabhiravi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Navaneetam', full: 'assets/img/melakarta/Navaneetam.png', thumb: 'assets/img/melakarta/Navaneetam.png', explicitId: 'melakarta-navaneetam', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Neetimati', full: 'assets/img/melakarta/Neetimati.png', thumb: 'assets/img/melakarta/Neetimati.png', explicitId: 'melakarta-neetimati', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Paavani', full: 'assets/img/melakarta/Paavani.png', thumb: 'assets/img/melakarta/Paavani.png', explicitId: 'melakarta-paavani', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Raagavaradhini', full: 'assets/img/melakarta/Raagavaradhini.png', thumb: 'assets/img/melakarta/Raagavaradhini.png', explicitId: 'melakarta-raagavaradhini', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Ramapriya', full: 'assets/img/melakarta/Ramapriya.png', thumb: 'assets/img/melakarta/Ramapriya.png', explicitId: 'melakarta-ramapriya', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Rasikapaiya', full: 'assets/img/melakarta/Rasikapaiya.png', thumb: 'assets/img/melakarta/Rasikapaiya.png', explicitId: 'melakarta-rasikapaiya', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Rishabhapriya', full: 'assets/img/melakarta/Rishabhapriya.png', thumb: 'assets/img/melakarta/Rishabhapriya.png', explicitId: 'melakarta-rishabhapriya', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Roopavathi', full: 'assets/img/melakarta/Roopavathi.png', thumb: 'assets/img/melakarta/Roopavathi.png', explicitId: 'melakarta-roopavathi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Senaapati', full: 'assets/img/melakarta/Senaapati.png', thumb: 'assets/img/melakarta/Senaapati.png', explicitId: 'melakarta-senaapati', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Senapathi', full: 'assets/img/melakarta/Senapathi.png', thumb: 'assets/img/melakarta/Senapathi.png', explicitId: 'melakarta-senapathi', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Shadvidhamaargini', full: 'assets/img/melakarta/Shadvidhamaargini.png', thumb: 'assets/img/melakarta/Shadvidhamaargini.png', explicitId: 'melakarta-shadvidhamaargini', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Sougandhini', full: 'assets/img/melakarta/Sougandhini.png', thumb: 'assets/img/melakarta/Sougandhini.png', explicitId: 'melakarta-sougandhini', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Souveeramu', full: 'assets/img/melakarta/Souveeramu.png', thumb: 'assets/img/melakarta/Souveeramu.png', explicitId: 'melakarta-souveeramu', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Sucharita', full: 'assets/img/melakarta/Sucharita.png', thumb: 'assets/img/melakarta/Sucharita.png', explicitId: 'melakarta-sucharita', medium: 'Oil on canvas', dimensions: '24 × 30 in' },
+      { title: 'Suchartra', full: 'assets/img/melakarta/Suchartra.png', thumb: 'assets/img/melakarta/Suchartra.png', explicitId: 'melakarta-suchartra', medium: 'Oil on canvas', dimensions: '24 × 30 in' }
+    ],
+    'spiritual': [
+      { title: 'IMG_7775', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7775.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7775.jpg?fit=690%2C491&ssl=1', size: { w: 690, h: 491 }, explicitId: 'img-7775' },
+      { title: 'Devotion', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/DEVOTION.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/DEVOTION.jpg?fit=690%2C1000&ssl=1', size: { w: 690, h: 1000 }, explicitId: 'devotion' },
+      { title: 'The Delusion', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_DELEUSON.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_DELEUSON.jpg?fit=690%2C1038&ssl=1', size: { w: 690, h: 1038 }, explicitId: 'the-delusion' },
+      { title: 'The Deity', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_DIETY.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_DIETY.jpg?fit=690%2C996&ssl=1', size: { w: 690, h: 996 }, explicitId: 'the-deity' },
+      { title: 'The Heaven', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_HEVEN.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_HEVEN.jpg?fit=690%2C571&ssl=1', size: { w: 690, h: 571 }, explicitId: 'the-heaven' },
+      { title: 'The Millennium', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_MILINIOM.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_MILINIOM.jpg?fit=690%2C561&ssl=1', size: { w: 690, h: 561 }, explicitId: 'the-millennium' },
+      { title: 'The Purity', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_PURITY.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_PURITY.jpg?fit=690%2C527&ssl=1', size: { w: 690, h: 527 }, explicitId: 'the-purity' },
+      { title: 'Mother & Child', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/MOTHER__CHILD.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/MOTHER__CHILD.jpg?fit=690%2C837&ssl=1', size: { w: 690, h: 837 }, explicitId: 'mother-child' },
+      { title: 'The Break', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_BREAK.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_BREAK.jpg?fit=690%2C955&ssl=1', size: { w: 690, h: 955 }, explicitId: 'the-break' },
+      { title: 'anjaneyulu@3x', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/anjaneyulu@3x-1.png', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/anjaneyulu%403x-1.png?fit=690%2C876&ssl=1', notes: 'Spiritual · source image 731 × 928 px', size: { w: 690, h: 876 }, explicitId: 'anjaneyulu', catalogueId: 'DM-000002', recordStatus: 'verified' },
+      { title: 'IMG_7418', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7418.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7418.jpg?fit=690%2C959&ssl=1', size: { w: 690, h: 959 }, explicitId: 'img-7418' },
+      { title: 'IMG_7712', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7712.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7712.jpg?fit=690%2C969&ssl=1', size: { w: 690, h: 969 }, explicitId: 'img-7712' }
+    ],
+    'ganapathi': [
+      { title: 'Abhayam', full: 'assets/img/ganapathi/other/Abhayam.jpg', thumb: 'assets/img/ganapathi/other/Abhayam.jpg', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.', size: { w: 3241, h: 4818 }, explicitId: 'abhayam', catalogueId: 'DM-000012', recordStatus: 'verified' },
+      { title: 'Varna Hela', full: 'assets/img/ganapathi/ganesha/Abhayam-2.jpg', thumb: 'assets/img/ganapathi/ganesha/Abhayam-2.jpg', medium: 'Pastels on Art Paper', dimensions: '12*14 inches', year: '1987', availability: 'Available for Sale Unframed', notes: 'Ganapathi Paintings · Pastels on Art Paper · 12×14 in · 1987 (per live caption). Availability to be confirmed by the studio.', size: { w: 2384, h: 3369 }, explicitId: 'varna-hela', catalogueId: 'GP-52', recordStatus: 'verified' },
+      { title: 'Abhaya Ganapthi', full: 'assets/img/ganapathi/ganesha/Abhya_Ganapathi.jpg', thumb: 'assets/img/ganapathi/ganesha/Abhya_Ganapathi.jpg', notes: 'Ganapathi Paintings · Oil paint on cardboard · 11×15 in · 1998. Availability to be confirmed by the studio.', size: { w: 11, h: 15 }, explicitId: 'abhya-ganapathi', catalogueId: '27', recordStatus: 'verified' },
+      { title: 'Lakshmi Ganapathi', full: 'assets/img/ganapathi/other/Lakshmi_Ganapathi.jpg', thumb: 'assets/img/ganapathi/other/Lakshmi_Ganapathi.jpg', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.', size: { w: 2154, h: 2998 }, explicitId: 'lakshmi-ganapathi', catalogueId: 'GP-43', recordStatus: 'verified' },
+      { title: 'Nathhya Hela', full: 'assets/img/ganapathi/other/Nathhya_Hela.jpg', thumb: 'assets/img/ganapathi/other/Nathhya_Hela.jpg', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.', size: { w: 4902, h: 3465 }, explicitId: 'nathhya-hela', catalogueId: 'GP-01', recordStatus: 'verified' },
+      { title: 'Natya Ganapati', full: 'assets/img/ganapathi/ganesha/Dancing-Force-1.jpg', thumb: 'assets/img/ganapathi/ganesha/Dancing-Force-1.jpg', medium: 'Oil on art paper', dimensions: '22*27 inches', year: '1987', availability: 'Available for Sale Unframed', notes: 'Ganapathi Paintings · Oil on art paper · 22×27 in · 1987 (per live caption). Availability to be confirmed by the studio.', size: { w: 3465, h: 5202 }, explicitId: 'natya-ganapati', catalogueId: '8', recordStatus: 'verified' },
+      { title: 'Sindhuram Lambotaram', full: 'assets/img/ganapathi/other/Sindhuram_Lambotaram.jpg', thumb: 'assets/img/ganapathi/other/Sindhuram_Lambotaram.jpg', medium: 'Oil on Art Paper', dimensions: '12*14 inches', year: '1986', availability: 'Available for Sale Unframed', notes: 'Ganapathi Paintings · Oil on Art Paper · 12×14 in · 1986 (per live caption). Availability to be confirmed by the studio.', size: { w: 3145, h: 4706 }, explicitId: 'sindhuram-lambotaram', catalogueId: 'GP-SL', recordStatus: 'verified' },
+      { title: 'VILASA GANAPATHI', full: 'assets/img/ganapathi/other/VILASA_GANAPATHI.jpg', thumb: 'assets/img/ganapathi/other/VILASA_GANAPATHI.jpg', medium: 'Oil on Art Paper', dimensions: '22*28 inches', year: '1988', availability: 'Available for Sale Unframed', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.', size: { w: 2938, h: 4068 }, explicitId: 'vilasa-ganapathi', catalogueId: 'GP-53', recordStatus: 'verified' },
+      { title: 'Yoga Ganapathi', full: 'assets/img/ganapathi/other/Yoga_Ganapathi.jpg', thumb: 'assets/img/ganapathi/other/Yoga_Ganapathi.jpg', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.', size: { w: 3465, h: 5202 }, explicitId: 'yoga-ganapathi', catalogueId: 'GP-54', recordStatus: 'verified' },
+      { title: 'The Mystic Force', full: 'assets/img/ganapathi/other/The-Mystic-Force.jpg', thumb: 'assets/img/ganapathi/other/The-Mystic-Force.jpg', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.', size: { w: 3337, h: 4770 }, explicitId: 'the-mystic-force', catalogueId: 'GP-50', recordStatus: 'verified' },
+      { title: 'Krishna Ganapathi', full: 'assets/img/ganapathi/other/Krishna_Ganapathi.jpg', thumb: 'assets/img/ganapathi/other/Krishna_Ganapathi.jpg', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.', size: { w: 4613, h: 3084 }, explicitId: 'krishna-ganapathi', catalogueId: 'GP-42', recordStatus: 'verified' },
+      { title: 'Sasya Ganapathi', full: 'assets/img/ganapathi/other/Sasya_Ganapathi.jpg', thumb: 'assets/img/ganapathi/other/Sasya_Ganapathi.jpg', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.', size: { w: 2757, h: 4040 }, explicitId: 'sasya-ganapathi', catalogueId: 'GP-46', recordStatus: 'verified' },
+      { title: 'Abhya Varna Ganapathi', full: 'assets/img/ganapathi/other/Abhya_Varna_Ganapathi.jpg', thumb: 'assets/img/ganapathi/other/Abhya_Varna_Ganapathi.jpg', explicitId: 'abhya-varna-ganapathi', catalogueId: 'GP-05', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'ANALIZED GOLD', full: 'assets/img/ganapathi/other/ANALIZED_GOLD.jpg', thumb: 'assets/img/ganapathi/other/ANALIZED_GOLD.jpg', explicitId: 'analized-gold', catalogueId: 'GP-06', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'Bala Ganapathi', full: 'assets/img/ganapathi/ganesha/Bala_Ganapathi.jpg', thumb: 'assets/img/ganapathi/ganesha/Bala_Ganapathi.jpg', explicitId: 'bala-ganapathi', catalogueId: '6', recordStatus: 'verified', medium: 'Oil on art paper', dimensions: '22 × 27 in', notes: 'Ganapathi Paintings · details provided by the owner. Availability to be confirmed by the studio.' }, 
+           { title: 'BALA SAREEA', full: 'assets/img/ganapathi/other/BALA_SAREEA.jpg', thumb: 'assets/img/ganapathi/other/BALA_SAREEA.jpg', explicitId: 'bala-sareea', catalogueId: 'GP-08', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'Divinity in greens', full: 'assets/img/ganapathi/other/Divinity-in-greens.jpg', thumb: 'assets/img/ganapathi/other/Divinity-in-greens.jpg', explicitId: 'divinity-in-greens', catalogueId: 'GP-10', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'Ganesha', full: 'assets/img/ganapathi/ganesha/DSC03865-copy.jpg', thumb: 'assets/img/ganapathi/ganesha/DSC03865-copy.jpg', explicitId: 'ganesha-dsc03865-copy', catalogueId: '33', recordStatus: 'verified', notes: 'Ganapathi Paintings · 6×4 ft · 2020 · Pastels on Canvas. Availability to be confirmed by the studio.' },
+      { title: 'DUNDHI GANAPATHI', full: 'assets/img/ganapathi/other/DUNDHI_GANAPATHI.jpg', thumb: 'assets/img/ganapathi/other/DUNDHI_GANAPATHI.jpg', explicitId: 'dundhi-ganapathi', catalogueId: 'GP-12', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'Ganapathi In Baboles', full: 'assets/img/ganapathi/other/Ganapathi_In_Baboles.jpg', thumb: 'assets/img/ganapathi/other/Ganapathi_In_Baboles.jpg', explicitId: 'ganapathi-in-baboles', catalogueId: 'GP-13', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'Ganapathi in Scarlet', full: 'assets/img/ganapathi/other/Ganapathi_In_Scarlet.jpg', thumb: 'assets/img/ganapathi/other/Ganapathi_In_Scarlet.jpg', explicitId: 'ganapathi-in-scarlet', catalogueId: 'GP-16', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'Ganapathi In Yellows', full: 'assets/img/ganapathi/other/Ganapathi_In_Yellows.jpg', thumb: 'assets/img/ganapathi/other/Ganapathi_In_Yellows.jpg', explicitId: 'ganapathi-in-yellows', catalogueId: 'GP-15', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_6890', full: 'assets/img/ganapathi/other/IMG_6890.jpg', thumb: 'assets/img/ganapathi/other/IMG_6890.jpg', explicitId: 'img-6890', catalogueId: 'GP-17', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_6918', full: 'assets/img/ganapathi/other/IMG_6918.jpg', thumb: 'assets/img/ganapathi/other/IMG_6918.jpg', explicitId: 'img-6918', catalogueId: 'GP-19', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_6919', full: 'assets/img/ganapathi/other/IMG_6919.jpg', thumb: 'assets/img/ganapathi/other/IMG_6919.jpg', explicitId: 'img-6919', catalogueId: 'GP-20', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_6923', full: 'assets/img/ganapathi/other/IMG_6923.jpg', thumb: 'assets/img/ganapathi/other/IMG_6923.jpg', explicitId: 'img-6923', catalogueId: 'GP-21', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_6998', full: 'assets/img/ganapathi/other/IMG_6998.jpg', thumb: 'assets/img/ganapathi/other/IMG_6998.jpg', explicitId: 'img-6998', catalogueId: 'GP-22', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7005', full: 'assets/img/ganapathi/other/IMG_7005.jpg', thumb: 'assets/img/ganapathi/other/IMG_7005.jpg', explicitId: 'img-7005', catalogueId: 'GP-23', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7089', full: 'assets/img/ganapathi/other/IMG_7089.jpg', thumb: 'assets/img/ganapathi/other/IMG_7089.jpg', explicitId: 'img-7089', catalogueId: 'GP-24', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7198', full: 'assets/img/ganapathi/other/IMG_7198.jpg', thumb: 'assets/img/ganapathi/other/IMG_7198.jpg', explicitId: 'img-7198', catalogueId: 'GP-25', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7226', full: 'assets/img/ganapathi/other/IMG_7226.jpg', thumb: 'assets/img/ganapathi/other/IMG_7226.jpg', explicitId: 'img-7226', catalogueId: 'GP-26', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7228', full: 'assets/img/ganapathi/other/IMG_7228.jpg', thumb: 'assets/img/ganapathi/other/IMG_7228.jpg', explicitId: 'img-7228', catalogueId: 'GP-27', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7501', full: 'assets/img/ganapathi/other/IMG_7501.jpg', thumb: 'assets/img/ganapathi/other/IMG_7501.jpg', explicitId: 'img-7501', catalogueId: 'GP-28', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7541', full: 'assets/img/ganapathi/other/IMG_7541.jpg', thumb: 'assets/img/ganapathi/other/IMG_7541.jpg', explicitId: 'img-7541', catalogueId: 'GP-30', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7549', full: 'assets/img/ganapathi/other/IMG_7549.jpg', thumb: 'assets/img/ganapathi/other/IMG_7549.jpg', explicitId: 'img-7549', catalogueId: 'GP-32', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7575', full: 'assets/img/ganapathi/other/IMG_7575.jpg', thumb: 'assets/img/ganapathi/other/IMG_7575.jpg', explicitId: 'img-7575', catalogueId: 'GP-33', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7590', full: 'assets/img/ganapathi/other/IMG_7590.jpg', thumb: 'assets/img/ganapathi/other/IMG_7590.jpg', explicitId: 'img-7590', catalogueId: 'GP-35', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7668', full: 'assets/img/ganapathi/other/IMG_7668.jpg', thumb: 'assets/img/ganapathi/other/IMG_7668.jpg', explicitId: 'img-7668', catalogueId: 'GP-36', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7685', full: 'assets/img/ganapathi/other/IMG_7685.jpg', thumb: 'assets/img/ganapathi/other/IMG_7685.jpg', explicitId: 'img-7685', catalogueId: 'GP-37', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7740', full: 'assets/img/ganapathi/other/IMG_7740.jpg', thumb: 'assets/img/ganapathi/other/IMG_7740.jpg', explicitId: 'img-7740', catalogueId: 'GP-38', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7747', full: 'assets/img/ganapathi/other/IMG_7747.jpg', thumb: 'assets/img/ganapathi/other/IMG_7747.jpg', explicitId: 'img-7747', catalogueId: 'GP-39', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_8759', full: 'assets/img/ganapathi/other/IMG_8759.jpg', thumb: 'assets/img/ganapathi/other/IMG_8759.jpg', explicitId: 'img-8759', catalogueId: 'GP-40', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_9620', full: 'assets/img/ganapathi/other/IMG_9620.jpg', thumb: 'assets/img/ganapathi/other/IMG_9620.jpg', explicitId: 'img-9620', catalogueId: 'GP-41', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'LakshmiGanapathi', full: 'assets/img/ganapathi/other/LakshmiGanapathi.jpg', thumb: 'assets/img/ganapathi/other/LakshmiGanapathi.jpg', explicitId: 'lakshmiganapathi', catalogueId: 'GP-44', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'Nruthya Ganapathi', full: 'assets/img/ganapathi/ganesha/Nathya_Ganapathi.jpg', thumb: 'assets/img/ganapathi/ganesha/Nathya_Ganapathi.jpg', explicitId: 'nruthya-ganapathi', catalogueId: '35', recordStatus: 'verified', notes: 'Ganapathi Paintings · Oil paints on canvas · 1992 · 4×2.5 ft. Availability to be confirmed by the studio.' },
+      { title: 'Tanu Nanu', full: 'assets/img/ganapathi/other/Tanu_Nanu.jpg', thumb: 'assets/img/ganapathi/other/Tanu_Nanu.jpg', explicitId: 'tanu-nanu', catalogueId: 'GP-48', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'The doubt', full: 'assets/img/ganapathi/other/The-doubt.jpg', thumb: 'assets/img/ganapathi/other/The-doubt.jpg', explicitId: 'the-doubt', catalogueId: 'GP-49', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'Ganapathi in Scarlet', full: 'assets/img/ganapathi/other/Ganapathi-in-Scarlet.jpg', thumb: 'assets/img/ganapathi/other/Ganapathi-in-Scarlet.jpg', explicitId: 'ganapathi-in-scarlet-2', catalogueId: 'GP-14', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_6895', full: 'assets/img/ganapathi/other/IMG_6895.jpg', thumb: 'assets/img/ganapathi/other/IMG_6895.jpg', explicitId: 'img-6895', catalogueId: 'GP-18', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7505', full: 'assets/img/ganapathi/other/IMG_7505.jpg', thumb: 'assets/img/ganapathi/other/IMG_7505.jpg', explicitId: 'img-7505', catalogueId: 'GP-29', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7546', full: 'assets/img/ganapathi/other/IMG_7546.jpg', thumb: 'assets/img/ganapathi/other/IMG_7546.jpg', explicitId: 'img-7546', catalogueId: 'GP-31', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'IMG_7587', full: 'assets/img/ganapathi/other/IMG_7587.jpg', thumb: 'assets/img/ganapathi/other/IMG_7587.jpg', explicitId: 'img-7587', catalogueId: 'GP-34', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'Varna Hela', full: 'assets/img/ganapathi/other/Varna_Hela.jpg', thumb: 'assets/img/ganapathi/other/Varna_Hela.jpg', explicitId: 'varna-hela-2', catalogueId: 'GP-52B', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' },
+      { title: 'Uchishita Ganapathi', full: 'assets/img/ganapathi/other/Uchishita_Ganapathi.jpg', thumb: 'assets/img/ganapathi/other/Uchishita_Ganapathi.jpg', explicitId: 'uchishita-ganapathi', catalogueId: 'GP-51', recordStatus: 'verified', notes: 'Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.' }
+    ],
+    'soundarya-lahari': [
+      { title: 'Soundarya Lahari 01', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8295.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8295.jpg?fit=690%2C543&ssl=1', size: { w: 690, h: 543 }, explicitId: 'soundarya-lahari-01' },
+      { title: 'Soundarya Lahari 02', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8256.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8256.jpg?fit=690%2C890&ssl=1', size: { w: 690, h: 890 }, explicitId: 'soundarya-lahari-02' },
+      { title: 'Soundarya Lahari 03', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8260.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8260.jpg?fit=690%2C903&ssl=1', size: { w: 690, h: 903 }, explicitId: 'soundarya-lahari-03' },
+      { title: 'Soundarya Lahari 04', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8271.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8271.jpg?fit=690%2C885&ssl=1', size: { w: 690, h: 885 }, explicitId: 'soundarya-lahari-04' },
+      { title: 'Soundarya Lahari 05', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8285.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8285.jpg?fit=690%2C880&ssl=1', size: { w: 690, h: 880 }, explicitId: 'soundarya-lahari-05' },
+      { title: 'Soundarya Lahari 06', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8300.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8300.jpg?fit=690%2C875&ssl=1', size: { w: 690, h: 875 }, explicitId: 'soundarya-lahari-06' },
+      { title: 'Soundarya Lahari 07', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8311.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8311.jpg?fit=690%2C874&ssl=1', size: { w: 690, h: 874 }, explicitId: 'soundarya-lahari-07' },
+      { title: 'Soundarya Lahari 08', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8341.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8341.jpg?fit=690%2C877&ssl=1', size: { w: 690, h: 877 }, explicitId: 'soundarya-lahari-08' },
+      { title: 'Soundarya Lahari 09', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8351.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8351.jpg?fit=690%2C878&ssl=1', size: { w: 690, h: 878 }, explicitId: 'soundarya-lahari-09' },
+      { title: 'Soundarya Lahari 10', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8764.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8764.jpg?fit=690%2C891&ssl=1', size: { w: 690, h: 891 }, explicitId: 'soundarya-lahari-10' },
+      { title: 'Soundarya Lahari 11', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8766.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8766.jpg?fit=690%2C904&ssl=1', size: { w: 690, h: 904 }, explicitId: 'soundarya-lahari-11' },
+      { title: 'Soundarya Lahari 12', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_8807.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_8807.jpg?fit=690%2C1056&ssl=1', size: { w: 690, h: 1056 }, explicitId: 'soundarya-lahari-12' },
+      { title: 'IMG_7017', full: 'assets/img/works/soundhrya-lahari-1.jpg', thumb: 'assets/img/works/soundhrya-lahari-1.jpg', explicitId: 'dm-000003', catalogueId: 'DM-000003', recordStatus: 'pending', notes: 'Soundhrya Lahari · source image 3321 × 4514 px' }
+    ],
+    'abstract': [
+      { title: 'IMG_7776', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7776.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7776.jpg?fit=690%2C517&ssl=1', size: { w: 690, h: 517 }, explicitId: 'img-7776' },
+      { title: 'Dhythm', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/DHYTHAM.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/DHYTHAM.jpg?fit=690%2C486&ssl=1', size: { w: 690, h: 486 }, explicitId: 'dhythm' },
+      { title: 'DSC03801-copy', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/DSC03801-copy.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/DSC03801-copy.jpg?fit=690%2C530&ssl=1', size: { w: 690, h: 530 }, explicitId: 'dsc03801-copy' },
+      { title: 'IMG_7030', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7030.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7030.jpg?fit=690%2C532&ssl=1', size: { w: 690, h: 532 }, explicitId: 'img-7030' },
+      { title: 'IMG_7140', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7140.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7140.jpg?fit=690%2C916&ssl=1', size: { w: 690, h: 916 }, explicitId: 'img-7140' },
+      { title: 'IMG_7720', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7720.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7720.jpg?fit=690%2C624&ssl=1', size: { w: 690, h: 624 }, explicitId: 'img-7720' },
+      { title: 'IMG_7727', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7727.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7727.jpg?fit=690%2C493&ssl=1', size: { w: 690, h: 493 }, explicitId: 'img-7727' },
+      { title: 'IMG_7893', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7893.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7893.jpg?fit=690%2C475&ssl=1', size: { w: 690, h: 475 }, explicitId: 'img-7893' },
+      { title: 'In the Depths', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IN_THE_DEPTHS.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IN_THE_DEPTHS.jpg?fit=690%2C524&ssl=1', size: { w: 690, h: 524 }, explicitId: 'in-the-depths' },
+      { title: 'Primery', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/PRIMERY.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/PRIMERY.jpg?fit=690%2C517&ssl=1', size: { w: 690, h: 517 }, explicitId: 'primery' },
+      { title: 'The Third Eye', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_THIRD_EYE.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_THIRD_EYE.jpg?fit=690%2C329&ssl=1', size: { w: 690, h: 329 }, explicitId: 'the-third-eye' },
+      { title: 'The Visitor', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_VISITOR.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_VISITOR.jpg?fit=690%2C954&ssl=1', size: { w: 690, h: 954 }, explicitId: 'the-visitor' },
+      { title: 'Untitled (Abstract) — 2022', full: 'assets/img/works/abstract-2022-cubist.jpg', thumb: 'assets/img/works/abstract-2022-cubist.jpg', year: '2022', explicitId: 'dm-000021', catalogueId: 'DM-000021', recordStatus: 'verified', notes: 'Abstract · signed Machiraju 2022' },
+      { title: 'Untitled (Abstract) — 2021', full: 'assets/img/works/abstract-2021-figure.jpg', thumb: 'assets/img/works/abstract-2021-figure.jpg', year: '2021', explicitId: 'dm-000022', catalogueId: 'DM-000022', recordStatus: 'verified', notes: 'Abstract · signed Machiraju 2021' },
+      { title: 'DHYTHAM', full: 'assets/img/works/abstract-3.jpg', thumb: 'assets/img/works/abstract-3.jpg', explicitId: 'dm-000004', catalogueId: 'DM-000004', recordStatus: 'verified', notes: 'Abstract · source image 3606 × 2542 px' },
+      { title: 'Untitled — 2022', full: 'assets/img/works/abstract-untitled-2022.jpeg', thumb: 'assets/img/works/abstract-untitled-2022.jpeg', explicitId: 'dm-000019', catalogueId: 'DM-000019', recordStatus: 'verified', notes: 'Abstract · acrylic on canvas · not framed · 4–5 ft' },
+      { title: 'Revolt', full: 'assets/img/works/revolt-1970.jpeg', thumb: 'assets/img/works/revolt-1970.jpeg', explicitId: 'dm-000020', catalogueId: 'DM-000020', recordStatus: 'verified', notes: 'Abstract · oil on canvas · framed · 1970 · 2-212 as supplied' },
+      { title: 'Untitled (Abstract) — 2022', full: 'assets/img/works/abstract-2022-cubist.jpg', thumb: 'assets/img/works/abstract-2022-cubist.jpg', year: '2022', explicitId: 'dm-000021', catalogueId: 'DM-000021', recordStatus: 'verified', notes: 'Abstract · signed Machiraju 2022' },
+      { title: 'Untitled (Abstract) — 2021', full: 'assets/img/works/abstract-2021-figure.jpg', thumb: 'assets/img/works/abstract-2021-figure.jpg', year: '2021', explicitId: 'dm-000022', catalogueId: 'DM-000022', recordStatus: 'verified', notes: 'Abstract · signed Machiraju 2021' }
+    ],
+    'colors': [
+      { title: 'IMG_7770', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7770.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7770.jpg?fit=690%2C543&ssl=1', size: { w: 690, h: 543 }, explicitId: 'img-7770' },
+      { title: 'BLUE_GODDESS', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/BLUE_GODDESS.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/BLUE_GODDESS.jpg?fit=690%2C604&ssl=1', notes: 'Colors · source image 3354 × 2937 px', size: { w: 690, h: 604 }, explicitId: 'blue-goddess', catalogueId: 'DM-000017', recordStatus: 'verified' },
+      { title: 'Blue in Blue', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/BLUE_IN_BLUE.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/BLUE_IN_BLUE.jpg?fit=690%2C243&ssl=1', size: { w: 690, h: 243 }, explicitId: 'blue-in-blue' },
+      { title: 'Colour Nude', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/COLOUR_NUDE.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/COLOUR_NUDE.jpg?fit=690%2C983&ssl=1', size: { w: 690, h: 983 }, explicitId: 'colour-nude' },
+      { title: 'Dejection', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/DEJECTION.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/DEJECTION.jpg?fit=690%2C454&ssl=1', size: { w: 690, h: 454 }, explicitId: 'dejection' },
+      { title: 'He in the Yellows', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/HE_IN_THE_YELLOWS.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/HE_IN_THE_YELLOWS.jpg?fit=690%2C473&ssl=1', size: { w: 690, h: 473 }, explicitId: 'he-in-the-yellows' },
+      { title: 'The Blue Way', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_BLUE_WAY.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_BLUE_WAY.jpg?fit=690%2C728&ssl=1', size: { w: 690, h: 728 }, explicitId: 'the-blue-way' },
+      { title: 'The Delve', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_DELVE.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_DELVE.jpg?fit=690%2C388&ssl=1', size: { w: 690, h: 388 }, explicitId: 'the-delve' },
+      { title: 'The Window Pane', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_WINDOW_PANE.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_WINDOW_PANE.jpg?fit=690%2C539&ssl=1', size: { w: 690, h: 539 }, explicitId: 'the-window-pane' },
+      { title: 'Those Blues', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THOSE_BLUES.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THOSE_BLUES.jpg?fit=690%2C456&ssl=1', size: { w: 690, h: 456 }, explicitId: 'those-blues' },
+      { title: 'IMG_7769', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7769.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7769.jpg?fit=690%2C547&ssl=1', size: { w: 690, h: 547 }, explicitId: 'img-7769' },
+      { title: 'IMG_7791', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7791.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7791.jpg?fit=690%2C951&ssl=1', size: { w: 690, h: 951 }, explicitId: 'img-7791' }
+    ],
+    'culture': [
+      { title: 'IMG_7785', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7785.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7785.jpg?fit=690%2C484&ssl=1', size: { w: 690, h: 484 }, explicitId: 'img-7785' },
+      { title: 'FOLK_DANCE', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/FOLK_DANCE.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/FOLK_DANCE.jpg?fit=690%2C484&ssl=1', notes: 'Culture · source image 3978 × 2793 px', size: { w: 690, h: 484 }, explicitId: 'folk-dance', catalogueId: 'DM-000008', recordStatus: 'pending' },
+      { title: 'Sankanthi', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/SANKANTHI.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/SANKANTHI.jpg?fit=690%2C538&ssl=1', size: { w: 690, h: 538 }, explicitId: 'sankanthi' },
+      { title: 'The Devotion', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/WhatsApp-Image-2026-10-09-at-12.44.51-PM.jpeg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/WhatsApp-Image-2026-10-09-at-12.44.51-PM.jpeg?fit=690%2C497&ssl=1', notes: 'Oil Work On Art Paper 36*28 cm Unframed', size: { w: 690, h: 497 }, explicitId: 'the-devotion' },
+      { title: 'IMG_7031', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7031.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7031.jpg?fit=690%2C491&ssl=1', size: { w: 690, h: 491 }, explicitId: 'img-7031' },
+      { title: 'IMG_7037', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7037.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7037.jpg?fit=690%2C857&ssl=1', size: { w: 690, h: 857 }, explicitId: 'img-7037' },
+      { title: 'IMG_7404', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7404.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7404.jpg?fit=690%2C517&ssl=1', size: { w: 690, h: 517 }, explicitId: 'img-7404' },
+      { title: 'IMG_7661', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7661.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7661.jpg?fit=690%2C445&ssl=1', size: { w: 690, h: 445 }, explicitId: 'img-7661' },
+      { title: 'IMG_7703', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7703.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7703.jpg?fit=690%2C488&ssl=1', size: { w: 690, h: 488 }, explicitId: 'img-7703' },
+      { title: 'IMG_7786', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7786.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7786.jpg?fit=690%2C505&ssl=1', size: { w: 690, h: 505 }, explicitId: 'img-7786' },
+      { title: 'IMG_7787', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7787.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7787.jpg?fit=690%2C507&ssl=1', size: { w: 690, h: 507 }, explicitId: 'img-7787' },
+      { title: 'IMG_7809', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7809.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7809.jpg?fit=690%2C920&ssl=1', size: { w: 690, h: 920 }, explicitId: 'img-7809' }
+    ],
+    'nature': [
+      { title: 'IMG_7815', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7815.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7815.jpg?fit=690%2C557&ssl=1', size: { w: 690, h: 557 }, explicitId: 'img-7815' },
+      { title: 'IMG_7663', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7663.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7663.jpg?fit=690%2C437&ssl=1', notes: 'Nature · source image 4734 × 2997 px', size: { w: 690, h: 437 }, explicitId: 'img-7663', catalogueId: 'DM-000005', recordStatus: 'verified' },
+      { title: 'IMG_7687', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7687.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7687.jpg?fit=690%2C485&ssl=1', size: { w: 690, h: 485 }, explicitId: 'img-7687' },
+      { title: 'IMG_7696', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7696.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7696.jpg?fit=690%2C498&ssl=1', size: { w: 690, h: 498 }, explicitId: 'img-7696' },
+      { title: 'IMG_7700', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7700.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7700.jpg?fit=690%2C501&ssl=1', size: { w: 690, h: 501 }, explicitId: 'img-7700' },
+      { title: 'IMG_7778', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7778.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7778.jpg?fit=690%2C548&ssl=1', size: { w: 690, h: 548 }, explicitId: 'img-7778' },
+      { title: 'IMG_7794', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7794.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7794.jpg?fit=690%2C536&ssl=1', size: { w: 690, h: 536 }, explicitId: 'img-7794' },
+      { title: 'Untitled (Palm & Steps)', full: 'assets/img/works/nature-palm-steps.jpg', thumb: 'assets/img/works/nature-palm-steps.jpg', explicitId: 'dm-000023', catalogueId: 'DM-000023', recordStatus: 'verified', notes: 'Nature · signed Machiraju' },
+      { title: 'In the Rain', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IN_THE_RAIN.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IN_THE_RAIN.jpg?fit=690%2C534&ssl=1', size: { w: 690, h: 534 }, explicitId: 'in-the-rain' },
+      { title: 'In the Rain (2)', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IN_THE_RAIN2.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IN_THE_RAIN2.jpg?fit=690%2C963&ssl=1', size: { w: 690, h: 963 }, explicitId: 'in-the-rain-2' },
+      { title: 'The Innocence', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_INNONANCE.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_INNONANCE.jpg?fit=690%2C587&ssl=1', size: { w: 690, h: 587 }, explicitId: 'the-innocence' },
+      { title: 'The Ship Wreck', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_SHIP_WRECK.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_SHIP_WRECK.jpg?fit=690%2C460&ssl=1', medium: 'Oil on Canvas', dimensions: '3 x 2 ft', year: '2011', notes: 'Notes: Not framed, abstract', size: { w: 690, h: 460 }, explicitId: 'the-ship-wreck' },
+      { title: 'IMG_7828', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7828.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7828.jpg?fit=690%2C512&ssl=1', size: { w: 690, h: 512 }, explicitId: 'img-7828' },
+      { title: 'Untitled (Palm & Steps)', full: 'assets/img/works/nature-palm-steps.jpg', thumb: 'assets/img/works/nature-palm-steps.jpg', explicitId: 'dm-000023', catalogueId: 'DM-000023', recordStatus: 'verified', notes: 'Nature · signed Machiraju' }
+    ],
+    'feminine': [
+      { title: 'AT_THE_FEET', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/AT_THE_FEET.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/AT_THE_FEET.jpg?fit=690%2C1273&ssl=1', availability: 'Sold', notes: 'Feminine Expressions · source image 2491 × 4594 px', size: { w: 690, h: 1273 }, explicitId: 'at-the-feet', catalogueId: 'DM-000006', recordStatus: 'sold' },
+      { title: 'DSC03766', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/DSC03766.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/DSC03766.jpg?fit=690%2C865&ssl=1', size: { w: 690, h: 865 }, explicitId: 'dsc03766' },
+      { title: 'IMG_7588', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7588.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7588.jpg?fit=690%2C553&ssl=1', size: { w: 690, h: 553 }, explicitId: 'img-7588' },
+      { title: 'IMG_7589', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7589.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7589.jpg?fit=690%2C964&ssl=1', size: { w: 690, h: 964 }, explicitId: 'img-7589' },
+      { title: 'IMG_7592', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7592.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7592.jpg?fit=690%2C986&ssl=1', size: { w: 690, h: 986 }, explicitId: 'img-7592' },
+      { title: 'IMG_7593', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7593.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7593.jpg?fit=690%2C965&ssl=1', size: { w: 690, h: 965 }, explicitId: 'img-7593' },
+      { title: 'IMG_7594', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7594.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7594.jpg?fit=690%2C997&ssl=1', size: { w: 690, h: 997 }, explicitId: 'img-7594' },
+      { title: 'IMG_7597', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7597.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7597.jpg?fit=690%2C501&ssl=1', size: { w: 690, h: 501 }, explicitId: 'img-7597' },
+      { title: 'IMG_7598', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7598.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7598.jpg?fit=690%2C1048&ssl=1', size: { w: 690, h: 1048 }, explicitId: 'img-7598' },
+      { title: 'IMG_7599', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7599.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7599.jpg?fit=690%2C491&ssl=1', size: { w: 690, h: 491 }, explicitId: 'img-7599' },
+      { title: 'IMG_7601', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7601.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7601.jpg?fit=690%2C1005&ssl=1', size: { w: 690, h: 1005 }, explicitId: 'img-7601' },
+      { title: 'IMG_7602', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7602.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7602.jpg?fit=690%2C1015&ssl=1', size: { w: 690, h: 1015 }, explicitId: 'img-7602' },
+      {title: 'IMG_7602', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7602.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7602.jpg?fit=690%2C1015&ssl=1', size: { w: 690, h: 1015 }, explicitId: 'img-7602' },
+      { title: 'She (Oil on Canvas, 2021)', full: 'assets/img/works/she-2022-oil.jpg', thumb: 'assets/img/works/she-2022-oil.jpg', medium: 'Oil on canvas', dimensions: '38 × 28 cm', year: '2021', explicitId: 'dm-000024', catalogueId: 'DM-000024', recordStatus: 'verified', notes: 'Feminine Expressions · 38 × 28 cm · Oil on canvas · 2021' },
+      { title: 'Mother & Children', full: 'assets/img/works/mother-and-children-1989.jpg', thumb: 'assets/img/works/mother-and-children-1989.jpg', medium: 'Marker work', dimensions: '40 × 34 cm', year: '1989', explicitId: 'dm-000025', catalogueId: 'DM-000025', recordStatus: 'verified', notes: 'Feminine Expressions · 40 × 34 cm · Marker work · 1989' },
+      { title: 'She (Oil on Art Paper, 2021)', full: 'assets/img/works/she-2021-paper.jpg', thumb: 'assets/img/works/she-2021-paper.jpg', medium: 'Oil on art paper', dimensions: '40 × 27 cm', year: '2021', explicitId: 'dm-000026', catalogueId: 'DM-000026', recordStatus: 'verified', notes: 'Feminine Expressions · 40 × 27 cm · Oil on art paper · 2021' },
+      { title: 'She (Oil Paint, 2022)', full: 'assets/img/works/she-2022-oil.jpg', thumb: 'assets/img/works/she-2022-oil.jpg', medium: 'Oil paint', dimensions: '30 × 29 cm', year: '2022', explicitId: 'dm-000027', catalogueId: 'DM-000027', recordStatus: 'verified', notes: 'Feminine Expressions · 30 × 29 cm · Oil paint · 2022' },
+      { title: 'She (Oil on Canvas, 2021)', full: 'assets/img/works/she-2021-canvas.jpg', thumb: 'assets/img/works/she-2021-canvas.jpg', medium: 'Oil on canvas', dimensions: '38 × 28 cm', year: '2021', explicitId: 'dm-000024', catalogueId: 'DM-000024', recordStatus: 'verified', notes: 'Feminine Expressions · 38 × 28 cm · Oil on canvas · 2021' },
+      { title: 'Mother & Children', full: 'assets/img/works/mother-and-children-1989.jpg', thumb: 'assets/img/works/mother-and-children-1989.jpg', medium: 'Marker work', dimensions: '40 × 34 cm', year: '1989', explicitId: 'dm-000025', catalogueId: 'DM-000025', recordStatus: 'verified', notes: 'Feminine Expressions · 40 × 34 cm · Marker work · 1989' },
+      { title: 'She (Oil on Art Paper, 2021)', full: 'assets/img/works/she-2021-paper.jpg', thumb: 'assets/img/works/she-2021-paper.jpg', medium: 'Oil on art paper', dimensions: '40 × 27 cm', year: '2021', explicitId: 'dm-000026', catalogueId: 'DM-000026', recordStatus: 'verified', notes: 'Feminine Expressions · 40 × 27 cm · Oil on art paper · 2021' },
+      { title: 'She (Oil Paint, 2022)', full: 'assets/img/works/she-2022-oil.jpg', thumb: 'assets/img/works/she-2022-oil.jpg', medium: 'Oil paint', dimensions: '30 × 29 cm', year: '2022', explicitId: 'dm-000027', catalogueId: 'DM-000027', recordStatus: 'verified', notes: 'Feminine Expressions · 30 × 29 cm · Oil paint · 2022' }
+    ],
+    'ragas': [
+      { title: 'GAMAKAM', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/GAMAKAM.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/GAMAKAM.jpg?w=690&ssl=1', notes: 'Ragas · source image 3822 × 2589 px', explicitId: 'gamakam', catalogueId: 'DM-000007', recordStatus: 'verified' },
+      { title: 'IMG_7173', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7173.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7173.jpg?fit=690%2C1595&ssl=1', size: { w: 690, h: 1595 }, explicitId: 'img-7173' },
+      { title: 'IMG_7190', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7190.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7190.jpg?fit=690%2C460&ssl=1', size: { w: 690, h: 460 }, explicitId: 'img-7190' },
+      { title: 'IMG_7218', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7218.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7218.jpg?fit=690%2C904&ssl=1', size: { w: 690, h: 904 }, explicitId: 'img-7218' },
+      { title: 'IMG_7607', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7607.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7607.jpg?fit=690%2C531&ssl=1', size: { w: 690, h: 531 }, explicitId: 'img-7607' },
+      { title: 'IMG_7608', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7608.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7608.jpg?fit=690%2C853&ssl=1', size: { w: 690, h: 853 }, explicitId: 'img-7608' },
+      { title: 'IMG_7610', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7610.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7610.jpg?fit=690%2C509&ssl=1', size: { w: 690, h: 509 }, explicitId: 'img-7610' },
+      { title: 'IMG_7611', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7611.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7611.jpg?fit=690%2C926&ssl=1', size: { w: 690, h: 926 }, explicitId: 'img-7611' },
+      { title: 'IMG_7615', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7615.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7615.jpg?fit=690%2C945&ssl=1', size: { w: 690, h: 945 }, explicitId: 'img-7615' },
+      { title: 'IMG_7617', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7617.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7617.jpg?fit=690%2C528&ssl=1', size: { w: 690, h: 528 }, explicitId: 'img-7617' },
+      { title: 'IMG_7628', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7628.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7628.jpg?fit=690%2C537&ssl=1', size: { w: 690, h: 537 }, explicitId: 'img-7628' },
+      { title: 'IMG_7639', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7639.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7639.jpg?fit=690%2C516&ssl=1', size: { w: 690, h: 516 }, explicitId: 'img-7639' }
+    ],
+    'pencil-sketch': [
+      { title: 'IMG_7179', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7179.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7179.jpg?fit=690%2C286&ssl=1', notes: 'Pencil Sketch · source image 4686 × 1943 px', size: { w: 690, h: 286 }, explicitId: 'img-7179', catalogueId: 'DM-000018', recordStatus: 'verified' },
+      { title: 'IMG_7209', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7209.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7209.jpg?fit=690%2C912&ssl=1', size: { w: 690, h: 912 }, explicitId: 'img-7209' },
+      { title: 'IMG_7243', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7243.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7243.jpg?fit=690%2C511&ssl=1', size: { w: 690, h: 511 }, explicitId: 'img-7243' },
+      { title: 'IMG_7244', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7244.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7244.jpg?fit=690%2C1084&ssl=1', size: { w: 690, h: 1084 }, explicitId: 'img-7244' },
+      { title: 'IMG_7245', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7245.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7245.jpg?fit=690%2C1095&ssl=1', size: { w: 690, h: 1095 }, explicitId: 'img-7245' },
+      { title: 'IMG_7246', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7246.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7246.jpg?fit=690%2C941&ssl=1', size: { w: 690, h: 941 }, explicitId: 'img-7246' },
+      { title: 'IMG_7248', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7248.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7248.jpg?fit=690%2C1040&ssl=1', size: { w: 690, h: 1040 }, explicitId: 'img-7248' },
+      { title: 'IMG_7252', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7252.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7252.jpg?fit=690%2C1043&ssl=1', size: { w: 690, h: 1043 }, explicitId: 'img-7252' },
+      { title: 'IMG_7259', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7259.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7259.jpg?fit=690%2C939&ssl=1', size: { w: 690, h: 939 }, explicitId: 'img-7259' },
+      { title: 'IMG_7260', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7260.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7260.jpg?fit=690%2C946&ssl=1', size: { w: 690, h: 946 }, explicitId: 'img-7260' },
+      { title: 'IMG_7273', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7273.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7273.jpg?fit=690%2C871&ssl=1', size: { w: 690, h: 871 }, explicitId: 'img-7273' },
+      { title: 'IMG_7398', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7398.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7398.jpg?fit=690%2C496&ssl=1', size: { w: 690, h: 496 }, explicitId: 'img-7398' }
+    ],
+    'places': [
+      { title: 'At the Shore', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/AT_THE_SHORE.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/AT_THE_SHORE.jpg?fit=690%2C473&ssl=1', size: { w: 690, h: 473 }, explicitId: 'at-the-shore' },
+      { title: 'DSC03783-copy', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/DSC03783-copy.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/DSC03783-copy.jpg?fit=690%2C551&ssl=1', size: { w: 690, h: 551 }, explicitId: 'dsc03783-copy' },
+      { title: 'IMG_7168', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7168.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7168.jpg?fit=690%2C302&ssl=1', size: { w: 690, h: 302 }, explicitId: 'img-7168' },
+      { title: 'IMG_7189', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7189.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7189.jpg?fit=690%2C1605&ssl=1', size: { w: 690, h: 1605 }, explicitId: 'img-7189' },
+      { title: 'IMG_7313', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7313.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7313.jpg?fit=690%2C471&ssl=1', size: { w: 690, h: 471 }, explicitId: 'img-7313' },
+      { title: 'IMG_7390', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7390.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7390.jpg?fit=690%2C1562&ssl=1', size: { w: 690, h: 1562 }, explicitId: 'img-7390' },
+      { title: 'IMG_7391', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7391.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7391.jpg?fit=690%2C952&ssl=1', size: { w: 690, h: 952 }, explicitId: 'img-7391' },
+      { title: 'IMG_7392', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7392.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7392.jpg?fit=690%2C620&ssl=1', size: { w: 690, h: 620 }, explicitId: 'img-7392' },
+      { title: 'IMG_7424', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7424.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7424.jpg?fit=690%2C862&ssl=1', size: { w: 690, h: 862 }, explicitId: 'img-7424' },
+      { title: 'IMG_7432', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7432.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7432.jpg?fit=690%2C947&ssl=1', size: { w: 690, h: 947 }, explicitId: 'img-7432' },
+      { title: 'IMG_7490', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7490.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7490.jpg?fit=690%2C911&ssl=1', size: { w: 690, h: 911 }, explicitId: 'img-7490' },
+      { title: 'IMG_7494', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7494.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7494.jpg?fit=690%2C460&ssl=1', size: { w: 690, h: 460 }, explicitId: 'img-7494' },
+      { title: 'ELDORADO', full: 'assets/img/works/places-1.jpg', thumb: 'assets/img/works/places-1.jpg', explicitId: 'dm-000013', catalogueId: 'DM-000013', recordStatus: 'verified', notes: 'Places · source image 3330 × 3177 px' }
+    ],
+    'ism': [
+      { title: 'The Realism', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_RALISAM.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_RALISAM.jpg?fit=690%2C479&ssl=1', size: { w: 690, h: 479 }, explicitId: 'the-realism' },
+      { title: 'Primery', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/PRIMERY.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/PRIMERY.jpg?fit=690%2C517&ssl=1', size: { w: 690, h: 517 }, explicitId: 'primery' },
+      { title: 'IMG_7776', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7776.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7776.jpg?fit=690%2C517&ssl=1', size: { w: 690, h: 517 }, explicitId: 'img-7776' },
+      { title: 'The Third Eye', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/THE_THIRD_EYE.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/THE_THIRD_EYE.jpg?fit=690%2C329&ssl=1', size: { w: 690, h: 329 }, explicitId: 'the-third-eye' },
+      { title: 'IMG_7720', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7720.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7720.jpg?fit=690%2C624&ssl=1', size: { w: 690, h: 624 }, explicitId: 'img-7720' },
+      { title: 'IMG_7727', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7727.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7727.jpg?fit=690%2C493&ssl=1', size: { w: 690, h: 493 }, explicitId: 'img-7727' },
+      { title: 'THE_RALISAM', full: 'assets/img/works/ism-1.jpg', thumb: 'assets/img/works/ism-1.jpg', explicitId: 'dm-000014', catalogueId: 'DM-000014', recordStatus: 'pending', notes: 'Ism · source image 4818 × 3345 px' }
+    ],
+    'endaro': [
+    {
+        "title":  "GEETHANJALI",
+        "full":  "assets/img/endaro-mahanubhavulu/GEETHANJALI.jpg",
+        "thumb":  "assets/img/endaro-mahanubhavulu/GEETHANJALI.jpg",
+        "explicitId":  "endaro-local-GEETHANJALI"
+    },
+    {
+        "title":  "IMG_7224",
+        "full":  "assets/img/endaro-mahanubhavulu/IMG_7224.jpg",
+        "thumb":  "assets/img/endaro-mahanubhavulu/IMG_7224.jpg",
+        "explicitId":  "endaro-local-IMG_7224"
+    },
+    {
+        "title":  "IMG_7629",
+        "full":  "assets/img/endaro-mahanubhavulu/IMG_7629.jpg",
+        "thumb":  "assets/img/endaro-mahanubhavulu/IMG_7629.jpg",
+        "explicitId":  "endaro-local-IMG_7629"
+    },
+    {
+        "title":  "IMG_7765",
+        "full":  "assets/img/endaro-mahanubhavulu/IMG_7765.jpg",
+        "thumb":  "assets/img/endaro-mahanubhavulu/IMG_7765.jpg",
+        "explicitId":  "endaro-local-IMG_7765"
+    },
+    {
+        "title":  "IMG_7846",
+        "full":  "assets/img/endaro-mahanubhavulu/IMG_7846.jpg",
+        "thumb":  "assets/img/endaro-mahanubhavulu/IMG_7846.jpg",
+        "explicitId":  "endaro-local-IMG_7846"
+    },
+    {
+        "title":  "IMG_7853",
+        "full":  "assets/img/endaro-mahanubhavulu/IMG_7853.jpg",
+        "thumb":  "assets/img/endaro-mahanubhavulu/IMG_7853.jpg",
+        "explicitId":  "endaro-local-IMG_7853"
+    },
+    {
+        "title":  "IMG_7855",
+        "full":  "assets/img/endaro-mahanubhavulu/IMG_7855.jpg",
+        "thumb":  "assets/img/endaro-mahanubhavulu/IMG_7855.jpg",
+        "explicitId":  "endaro-local-IMG_7855"
+    },
+    {
+        "title":  "KHALIL_ZIBRAN",
+        "full":  "assets/img/endaro-mahanubhavulu/KHALIL_ZIBRAN.jpg",
+        "thumb":  "assets/img/endaro-mahanubhavulu/KHALIL_ZIBRAN.jpg",
+        "explicitId":  "endaro-local-KHALIL_ZIBRAN"
+    },
+    {
+        "title":  "NEHRU_IN_VARIOUS_MOODS",
+        "full":  "assets/img/endaro-mahanubhavulu/NEHRU_IN_VARIOUS_MOODS.jpg",
+        "thumb":  "assets/img/endaro-mahanubhavulu/NEHRU_IN_VARIOUS_MOODS.jpg",
+        "explicitId":  "endaro-local-NEHRU_IN_VARIOUS_MOODS"
+    }
+],
+    'dreams': [
+      { title: 'AT_LARGE', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/AT_LARGE.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/AT_LARGE.jpg?fit=690%2C603&ssl=1', notes: 'Dreams–Illusion · source image 3786 × 3309 px', size: { w: 690, h: 603 }, explicitId: 'at-large', catalogueId: 'DM-000009', recordStatus: 'verified' },
+      { title: 'DSC03773-copy', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/DSC03773-copy.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/DSC03773-copy.jpg?fit=690%2C864&ssl=1', size: { w: 690, h: 864 }, explicitId: 'dsc03773-copy' },
+      { title: 'DSC03778-copy', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/DSC03778-copy.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/DSC03778-copy.jpg?fit=690%2C927&ssl=1', size: { w: 690, h: 927 }, explicitId: 'dsc03778-copy' },
+      { title: 'IMG_7146', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7146.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7146.jpg?fit=690%2C1046&ssl=1', size: { w: 690, h: 1046 }, explicitId: 'img-7146' },
+      { title: 'IMG_7148', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7148.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7148.jpg?fit=690%2C934&ssl=1', size: { w: 690, h: 934 }, explicitId: 'img-7148' },
+      { title: 'IMG_7178', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7178.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7178.jpg?fit=690%2C463&ssl=1', size: { w: 690, h: 463 }, explicitId: 'img-7178' },
+      { title: 'IMG_7188', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7188.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7188.jpg?fit=690%2C996&ssl=1', size: { w: 690, h: 996 }, explicitId: 'img-7188' },
+      { title: 'IMG_7296', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7296.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7296.jpg?fit=690%2C959&ssl=1', size: { w: 690, h: 959 }, explicitId: 'img-7296' },
+      { title: 'IMG_7298', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7298.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7298.jpg?fit=690%2C568&ssl=1', size: { w: 690, h: 568 }, explicitId: 'img-7298' },
+      { title: 'IMG_7329', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7329.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7329.jpg?fit=690%2C989&ssl=1', size: { w: 690, h: 989 }, explicitId: 'img-7329' },
+      { title: 'IMG_7397', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7397.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7397.jpg?fit=690%2C481&ssl=1', size: { w: 690, h: 481 }, explicitId: 'img-7397' },
+      { title: 'IMG_7733', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7733.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7733.jpg?fit=690%2C454&ssl=1', size: { w: 690, h: 454 }, explicitId: 'img-7733' }
+    ],
+    'brilliant-brushes': [
+      { title: 'IMG_7732', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7732.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7732.jpg?w=690&ssl=1', notes: 'Brilliant Brushes · source image 3081 × 3908 px', explicitId: 'img-7732', catalogueId: 'DM-000011', recordStatus: 'verified' },
+      { title: 'IMG_7773', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7773.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7773.jpg?fit=690%2C964&ssl=1', size: { w: 690, h: 964 }, explicitId: 'img-7773' },
+      { title: 'IMG_7774', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7774.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7774.jpg?fit=690%2C598&ssl=1', size: { w: 690, h: 598 }, explicitId: 'img-7774' },
+      { title: 'IMG_7775', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7775.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7775.jpg?fit=690%2C496&ssl=1', size: { w: 690, h: 496 }, explicitId: 'img-7775' },
+      { title: 'IMG_7776', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7776.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7776.jpg?fit=690%2C517&ssl=1', size: { w: 690, h: 517 }, explicitId: 'img-7776' },
+      { title: 'IMG_7777', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7777.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7777.jpg?fit=690%2C453&ssl=1', size: { w: 690, h: 453 }, explicitId: 'img-7777' },
+      { title: 'IMG_7778', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7778.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7778.jpg?fit=690%2C487&ssl=1', size: { w: 690, h: 487 }, explicitId: 'img-7778' },
+      { title: 'IMG_7779', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7779.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7779.jpg?fit=690%2C460&ssl=1', size: { w: 690, h: 460 }, explicitId: 'img-7779' },
+      { title: 'IMG_7780', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7780.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7780.jpg?fit=690%2C554&ssl=1', size: { w: 690, h: 554 }, explicitId: 'img-7780' },
+      { title: 'IMG_7781', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7781.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7781.jpg?fit=690%2C511&ssl=1', size: { w: 690, h: 511 }, explicitId: 'img-7781' },
+      { title: 'IMG_7782', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7782.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7782.jpg?fit=690%2C558&ssl=1', size: { w: 690, h: 558 }, explicitId: 'img-7782' },
+      { title: 'IMG_7783', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7783.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7783.jpg?fit=690%2C576&ssl=1', size: { w: 690, h: 576 }, explicitId: 'img-7783' }
+    ],
+    'architecture': [
+      { title: 'IMG_7139', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7139.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7139.jpg?fit=690%2C294&ssl=1', notes: 'Architecture · source image 4866 × 2075 px', size: { w: 690, h: 294 }, explicitId: 'img-7139', catalogueId: 'DM-000010', recordStatus: 'pending' },
+      { title: 'IMG_7429', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7429.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7429.jpg?fit=690%2C514&ssl=1', size: { w: 690, h: 514 }, explicitId: 'img-7429' },
+      { title: 'IMG_7430', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7430.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7430.jpg?fit=690%2C391&ssl=1', size: { w: 690, h: 391 }, explicitId: 'img-7430' },
+      { title: 'IMG_7433', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7433.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7433.jpg?fit=690%2C412&ssl=1', size: { w: 690, h: 412 }, explicitId: 'img-7433' },
+      { title: 'IMG_7436', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7436.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7436.jpg?fit=690%2C490&ssl=1', size: { w: 690, h: 490 }, explicitId: 'img-7436' },
+      { title: 'IMG_7438', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7438.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7438.jpg?fit=690%2C485&ssl=1', size: { w: 690, h: 485 }, explicitId: 'img-7438' },
+      { title: 'IMG_7439', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7439.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7439.jpg?fit=690%2C435&ssl=1', size: { w: 690, h: 435 }, explicitId: 'img-7439' },
+      { title: 'IMG_7441', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7441.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7441.jpg?fit=690%2C487&ssl=1', size: { w: 690, h: 487 }, explicitId: 'img-7441' },
+      { title: 'IMG_7443', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7443.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7443.jpg?fit=690%2C521&ssl=1', size: { w: 690, h: 521 }, explicitId: 'img-7443' },
+      { title: 'IMG_7450', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7450.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7450.jpg?fit=690%2C510&ssl=1', size: { w: 690, h: 510 }, explicitId: 'img-7450' },
+      { title: 'IMG_7455', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7455.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7455.jpg?fit=690%2C908&ssl=1', size: { w: 690, h: 908 }, explicitId: 'img-7455' },
+      { title: 'IMG_7474', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7474.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7474.jpg?fit=690%2C932&ssl=1', size: { w: 690, h: 932 }, explicitId: 'img-7474' }
+    ],
+    'color-sketch': [
+      { title: 'AT_THE_SHORE', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/AT_THE_SHORE.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/AT_THE_SHORE.jpg?fit=690%2C473&ssl=1', notes: 'Color Sketch · source image 3954 × 2709 px', size: { w: 690, h: 473 }, explicitId: 'at-the-shore', catalogueId: 'DM-000016', recordStatus: 'verified' },
+      { title: 'DSC03783-copy', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/DSC03783-copy.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/DSC03783-copy.jpg?fit=690%2C551&ssl=1', size: { w: 690, h: 551 }, explicitId: 'dsc03783-copy' },
+      { title: 'IMG_7189', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7189.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7189.jpg?fit=690%2C1605&ssl=1', size: { w: 690, h: 1605 }, explicitId: 'img-7189' },
+      { title: 'IMG_7313', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7313.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7313.jpg?fit=690%2C471&ssl=1', size: { w: 690, h: 471 }, explicitId: 'img-7313' },
+      { title: 'IMG_7390', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7390.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7390.jpg?fit=690%2C1562&ssl=1', size: { w: 690, h: 1562 }, explicitId: 'img-7390' },
+      { title: 'IMG_7392', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7392.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7392.jpg?fit=690%2C620&ssl=1', size: { w: 690, h: 620 }, explicitId: 'img-7392' },
+      { title: 'IMG_7424', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7424.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7424.jpg?fit=690%2C862&ssl=1', size: { w: 690, h: 862 }, explicitId: 'img-7424' },
+      { title: 'IMG_7490', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7490.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7490.jpg?fit=690%2C911&ssl=1', size: { w: 690, h: 911 }, explicitId: 'img-7490' },
+      { title: 'IMG_7494', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7494.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7494.jpg?fit=690%2C460&ssl=1', size: { w: 690, h: 460 }, explicitId: 'img-7494' },
+      { title: 'IMG_7495', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7495.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7495.jpg?fit=690%2C500&ssl=1', size: { w: 690, h: 500 }, explicitId: 'img-7495' },
+      { title: 'IMG_7497', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7497.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7497.jpg?fit=690%2C460&ssl=1', size: { w: 690, h: 460 }, explicitId: 'img-7497' },
+      { title: 'IMG_7499', full: 'https://drmachiraju.com/wp-content/uploads/2021/11/IMG_7499.jpg', thumb: 'https://i0.wp.com/drmachiraju.com/wp-content/uploads/2021/11/IMG_7499.jpg?fit=690%2C458&ssl=1', size: { w: 690, h: 458 }, explicitId: 'img-7499' }
+    ]
+  };
+
+  function collectionById(id) {
+    return COLLECTIONS.find(function (c) { return c.id === id; }) || null;
+  }
+
+  function stableWorkId(collectionId, n, idx) {
+    // Prefer explicit id from data; else derive a stable slug from title/filename.
+    if (n && n.explicitId) return String(n.explicitId);
+    var base = slugify(n && (n.title || n.filename || ('artwork-' + (idx + 1))));
+    // Avoid collisions by appending index only when needed; keep legacy numeric id supported separately.
+    return base || String(idx);
+  }
+
+  function getWorks(collectionId) {
+    var col = collectionById(collectionId);
+    if (!col) return [];
+    var colName = col.name;
+    var raw = WORKS[collectionId] || [];
+    var used = {};
+    return raw.map(function (w, idx) {
+      var n = normalizeWork(w, colName);
+      // stable explicit/public id (slug). legacy numeric index remains accepted by workById.
+      var sid = stableWorkId(collectionId, n, idx);
+      if (used[sid]) sid = sid + '-' + (idx + 1);
+      used[sid] = true;
+      n.id = w.id || String(idx);;
+      n.legacyIndex = String(idx);
+      n.collectionId = collectionId;
+      n.slug = sid;
+      return n;
+    });
+  }
+
+  function workById(collectionId, workId) {
+    var col = collectionById(collectionId);
+    if (!col) return { work: null, index: -1, works: [], collection: null, error: 'Unknown collection' };
+    var works = getWorks(collectionId);
+    var raw = String(workId == null ? '' : workId).trim();
+    if (!raw) return { work: null, index: -1, works: works, collection: col, error: 'Missing artwork id' };
+
+    // exact stable id match
+    for (var i = 0; i < works.length; i++) {
+      if (works[i].id === raw) return { work: works[i], index: i, works: works, collection: col, error: null };
+    }
+    // legacy numeric index: accept only a pure integer string like "0" / "24"
+    if (/^[0-9]+$/.test(raw)) {
+      var idx = parseInt(raw, 10);
+      if (idx >= 0 && idx < works.length) return { work: works[idx], index: idx, works: works, collection: col, error: null };
+    }
+    return { work: null, index: -1, works: works, collection: col, error: 'Artwork not found' };
+  }
+
+  function slugify(s) {
+    return String(s || '').toLowerCase().trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60) || 'artwork';
+  }
+
+  function workUrl(collectionId, workId) {
+    return 'work.html?collection=' + encodeURIComponent(collectionId) + '&work=' + encodeURIComponent(workId);
+  }
+
+  /* BEGIN IMPORTED_ARTWORKS_36_44 */
+(function () {
+  var imported = [{"id":"art-82f85358-426b-4568-af9f-1da639945874","explicitId":"art-82f85358-426b-4568-af9f-1da639945874","title":"Bhavapriya","full":"assets/img/melakarta/import-44-art-82f85358-426b-4568-af9f-1da639945874.jpg","thumb":"assets/img/melakarta/import-44-art-82f85358-426b-4568-af9f-1da639945874.jpg","numberOnArtwork":"44","medium":"oil on canvas","year":"","dimensions":"","availability":""},{"id":"art-8deb5f6e-5960-4c80-add0-453c7a72b698","explicitId":"art-8deb5f6e-5960-4c80-add0-453c7a72b698","title":"Chalanata","full":"assets/img/melakarta/import-36-art-8deb5f6e-5960-4c80-add0-453c7a72b698.jpg","thumb":"assets/img/melakarta/import-36-art-8deb5f6e-5960-4c80-add0-453c7a72b698.jpg","numberOnArtwork":"36","medium":"oil on canvas","year":"","dimensions":"","availability":""}];
+  WORKS.melakarta = WORKS.melakarta || [];
+  imported.forEach(function (entry) {
+    if (!WORKS.melakarta.some(function (existing) { return existing.id === entry.id; })) WORKS.melakarta.push(entry);
+  });
+})();
+/* END IMPORTED_ARTWORKS_36_44 */
+/* BEGIN SOUNDARYA_CATALOGUE_SYNC */
+  var soundaryaLegacyOrder = {};
+  COLLECTIONS.forEach(function (collection) { soundaryaLegacyOrder[collection.id] = getWorks(collection.id); });
+  var soundaryaIncoming = [{"id": "12", "alias": "sl-img-7017", "filename": "IMG_7017.jpg", "full": "assets/img/Soundarya Lahari/IMG_7017.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7017.jpg", "title": "Soundarya Lahari 01", "displayArtworkId": "#145", "size": {"w": 3321, "h": 4514}}, {"id": "sl-img-7019", "alias": "sl-img-7019", "filename": "IMG_7019.jpg", "full": "assets/img/Soundarya Lahari/IMG_7019.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7019.jpg", "title": "Soundarya Lahari 02", "displayArtworkId": "SL-IMG-7019", "size": {"w": 3882, "h": 3201}}, {"id": "sl-img-7020", "alias": "sl-img-7020", "filename": "IMG_7020.jpg", "full": "assets/img/Soundarya Lahari/IMG_7020.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7020.jpg", "title": "Soundarya Lahari 03", "displayArtworkId": "SL-IMG-7020", "size": {"w": 3465, "h": 2758}}, {"id": "sl-img-7021", "alias": "sl-img-7021", "filename": "IMG_7021.jpg", "full": "assets/img/Soundarya Lahari/IMG_7021.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7021.jpg", "title": "Soundarya Lahari 04", "displayArtworkId": "SL-IMG-7021", "size": {"w": 3558, "h": 2913}}, {"id": "sl-img-7022", "alias": "sl-img-7022", "filename": "IMG_7022.jpg", "full": "assets/img/Soundarya Lahari/IMG_7022.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7022.jpg", "title": "Soundarya Lahari 05", "displayArtworkId": "SL-IMG-7022", "size": {"w": 3098, "h": 4243}}, {"id": "sl-img-7023", "alias": "sl-img-7023", "filename": "IMG_7023.jpg", "full": "assets/img/Soundarya Lahari/IMG_7023.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7023.jpg", "title": "Soundarya Lahari 06", "displayArtworkId": "SL-IMG-7023", "size": {"w": 4002, "h": 3105}}, {"id": "sl-img-7024", "alias": "sl-img-7024", "filename": "IMG_7024.jpg", "full": "assets/img/Soundarya Lahari/IMG_7024.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7024.jpg", "title": "Soundarya Lahari 07", "displayArtworkId": "SL-IMG-7024", "size": {"w": 3834, "h": 3069}}, {"id": "sl-img-7025", "alias": "sl-img-7025", "filename": "IMG_7025.jpg", "full": "assets/img/Soundarya Lahari/IMG_7025.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7025.jpg", "title": "Soundarya Lahari 08", "displayArtworkId": "SL-IMG-7025", "size": {"w": 3930, "h": 3177}}, {"id": "sl-img-7026", "alias": "sl-img-7026", "filename": "IMG_7026.jpg", "full": "assets/img/Soundarya Lahari/IMG_7026.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7026.jpg", "title": "Soundarya Lahari 09", "displayArtworkId": "SL-IMG-7026", "size": {"w": 4158, "h": 3033}}, {"id": "sl-img-7076", "alias": "sl-img-7076", "filename": "IMG_7076.jpg", "full": "assets/img/Soundarya Lahari/IMG_7076.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7076.jpg", "title": "Soundarya Lahari 10", "displayArtworkId": "SL-IMG-7076", "size": {"w": 4542, "h": 2013}}, {"id": "sl-img-7077", "alias": "sl-img-7077", "filename": "IMG_7077.jpg", "full": "assets/img/Soundarya Lahari/IMG_7077.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7077.jpg", "title": "Soundarya Lahari 11", "displayArtworkId": "SL-IMG-7077", "size": {"w": 1996, "h": 4850}}, {"id": "sl-img-7078", "alias": "sl-img-7078", "filename": "IMG_7078.jpg", "full": "assets/img/Soundarya Lahari/IMG_7078.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7078.jpg", "title": "Soundarya Lahari 12", "displayArtworkId": "SL-IMG-7078", "size": {"w": 2060, "h": 4818}}, {"id": "sl-img-7079", "alias": "sl-img-7079", "filename": "IMG_7079.jpg", "full": "assets/img/Soundarya Lahari/IMG_7079.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7079.jpg", "title": "Soundarya Lahari 13", "displayArtworkId": "SL-IMG-7079", "size": {"w": 2028, "h": 4706}}, {"id": "sl-img-7080", "alias": "sl-img-7080", "filename": "IMG_7080.jpg", "full": "assets/img/Soundarya Lahari/IMG_7080.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7080.jpg", "title": "Soundarya Lahari 14", "displayArtworkId": "SL-IMG-7080", "size": {"w": 2203, "h": 5202}}, {"id": "sl-img-7081", "alias": "sl-img-7081", "filename": "IMG_7081.jpg", "full": "assets/img/Soundarya Lahari/IMG_7081.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7081.jpg", "title": "Soundarya Lahari 15", "displayArtworkId": "SL-IMG-7081", "size": {"w": 2092, "h": 4850}}, {"id": "sl-img-7082", "alias": "sl-img-7082", "filename": "IMG_7082.jpg", "full": "assets/img/Soundarya Lahari/IMG_7082.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7082.jpg", "title": "Soundarya Lahari 16", "displayArtworkId": "SL-IMG-7082", "size": {"w": 2092, "h": 4834}}, {"id": "sl-img-7083", "alias": "sl-img-7083", "filename": "IMG_7083.jpg", "full": "assets/img/Soundarya Lahari/IMG_7083.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7083.jpg", "title": "Soundarya Lahari 17", "displayArtworkId": "SL-IMG-7083", "size": {"w": 4878, "h": 2158}}, {"id": "sl-img-7084", "alias": "sl-img-7084", "filename": "IMG_7084.jpg", "full": "assets/img/Soundarya Lahari/IMG_7084.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7084.jpg", "title": "Soundarya Lahari 18", "displayArtworkId": "SL-IMG-7084", "size": {"w": 4938, "h": 2134}}, {"id": "sl-img-7085", "alias": "sl-img-7085", "filename": "IMG_7085.jpg", "full": "assets/img/Soundarya Lahari/IMG_7085.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7085.jpg", "title": "Soundarya Lahari 19", "displayArtworkId": "SL-IMG-7085", "size": {"w": 5070, "h": 2194}}, {"id": "sl-img-7086", "alias": "sl-img-7086", "filename": "IMG_7086.jpg", "full": "assets/img/Soundarya Lahari/IMG_7086.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7086.jpg", "title": "Soundarya Lahari 20", "displayArtworkId": "SL-IMG-7086", "size": {"w": 5058, "h": 2086}}, {"id": "sl-img-7090", "alias": "sl-img-7090", "filename": "IMG_7090.jpg", "full": "assets/img/Soundarya Lahari/IMG_7090.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7090.jpg", "title": "Soundarya Lahari 21", "displayArtworkId": "SL-IMG-7090", "size": {"w": 2076, "h": 4706}}, {"id": "sl-img-7099", "alias": "sl-img-7099", "filename": "IMG_7099.jpg", "full": "assets/img/Soundarya Lahari/IMG_7099.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7099.jpg", "title": "Soundarya Lahari 22", "displayArtworkId": "SL-IMG-7099", "size": {"w": 5202, "h": 2219}}, {"id": "sl-img-7132", "alias": "sl-img-7132", "filename": "IMG_7132.jpg", "full": "assets/img/Soundarya Lahari/IMG_7132.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7132.jpg", "title": "Soundarya Lahari 23", "displayArtworkId": "SL-IMG-7132", "size": {"w": 5202, "h": 2194}}, {"id": "sl-img-7133", "alias": "sl-img-7133", "filename": "IMG_7133.jpg", "full": "assets/img/Soundarya Lahari/IMG_7133.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7133.jpg", "title": "Soundarya Lahari 24", "displayArtworkId": "SL-IMG-7133", "size": {"w": 3337, "h": 1462}}, {"id": "sl-img-7134", "alias": "sl-img-7134", "filename": "IMG_7134.jpg", "full": "assets/img/Soundarya Lahari/IMG_7134.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7134.jpg", "title": "Soundarya Lahari 25", "displayArtworkId": "SL-IMG-7134", "size": {"w": 5046, "h": 2134}}, {"id": "sl-img-7135", "alias": "sl-img-7135", "filename": "IMG_7135.jpg", "full": "assets/img/Soundarya Lahari/IMG_7135.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7135.jpg", "title": "Soundarya Lahari 26", "displayArtworkId": "SL-IMG-7135", "size": {"w": 2043, "h": 4898}}, {"id": "sl-img-7143", "alias": "sl-img-7143", "filename": "IMG_7143.jpg", "full": "assets/img/Soundarya Lahari/IMG_7143.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7143.jpg", "title": "Soundarya Lahari 27", "displayArtworkId": "SL-IMG-7143", "size": {"w": 2475, "h": 5202}}, {"id": "sl-img-7151", "alias": "sl-img-7151", "filename": "IMG_7151.jpg", "full": "assets/img/Soundarya Lahari/IMG_7151.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7151.jpg", "title": "Soundarya Lahari 28", "displayArtworkId": "SL-IMG-7151", "size": {"w": 1917, "h": 4578}}, {"id": "sl-img-7152", "alias": "sl-img-7152", "filename": "IMG_7152.jpg", "full": "assets/img/Soundarya Lahari/IMG_7152.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7152.jpg", "title": "Soundarya Lahari 29", "displayArtworkId": "SL-IMG-7152", "size": {"w": 1996, "h": 4882}}, {"id": "sl-img-7192", "alias": "sl-img-7192", "filename": "IMG_7192.jpg", "full": "assets/img/Soundarya Lahari/IMG_7192.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7192.jpg", "title": "Soundarya Lahari 30", "displayArtworkId": "SL-IMG-7192", "size": {"w": 2779, "h": 4196}}, {"id": "sl-img-7199", "alias": "sl-img-7199", "filename": "IMG_7199.jpg", "full": "assets/img/Soundarya Lahari/IMG_7199.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7199.jpg", "title": "Soundarya Lahari 31", "displayArtworkId": "SL-IMG-7199", "size": {"w": 2842, "h": 3764}}, {"id": "sl-img-7200", "alias": "sl-img-7200", "filename": "IMG_7200.jpg", "full": "assets/img/Soundarya Lahari/IMG_7200.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7200.jpg", "title": "Soundarya Lahari 32", "displayArtworkId": "SL-IMG-7200", "size": {"w": 2683, "h": 3220}}, {"id": "sl-img-7216", "alias": "sl-img-7216", "filename": "IMG_7216.jpg", "full": "assets/img/Soundarya Lahari/IMG_7216.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7216.jpg", "title": "Soundarya Lahari 33", "displayArtworkId": "SL-IMG-7216", "size": {"w": 5202, "h": 3465}}, {"id": "sl-img-7217", "alias": "sl-img-7217", "filename": "IMG_7217.jpg", "full": "assets/img/Soundarya Lahari/IMG_7217.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7217.jpg", "title": "Soundarya Lahari 34", "displayArtworkId": "SL-IMG-7217", "size": {"w": 4806, "h": 3081}}, {"id": "sl-img-7408", "alias": "sl-img-7408", "filename": "IMG_7408.jpg", "full": "assets/img/Soundarya Lahari/IMG_7408.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7408.jpg", "title": "Soundarya Lahari 35", "displayArtworkId": "SL-IMG-7408", "size": {"w": 2061, "h": 3081}}, {"id": "sl-img-7511", "alias": "sl-img-7511", "filename": "IMG_7511.jpg", "full": "assets/img/Soundarya Lahari/IMG_7511.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7511.jpg", "title": "Soundarya Lahari 36", "displayArtworkId": "SL-IMG-7511", "size": {"w": 4914, "h": 2373}}, {"id": "sl-img-7540", "alias": "sl-img-7540", "filename": "IMG_7540.jpg", "full": "assets/img/Soundarya Lahari/IMG_7540.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7540.jpg", "title": "Soundarya Lahari 37", "displayArtworkId": "SL-IMG-7540", "size": {"w": 4494, "h": 3249}}, {"id": "sl-img-7672", "alias": "sl-img-7672", "filename": "IMG_7672.jpg", "full": "assets/img/Soundarya Lahari/IMG_7672.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7672.jpg", "title": "Soundarya Lahari 38", "displayArtworkId": "SL-IMG-7672", "size": {"w": 3081, "h": 4195}}, {"id": "sl-img-7676", "alias": "sl-img-7676", "filename": "IMG_7676.jpg", "full": "assets/img/Soundarya Lahari/IMG_7676.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7676.jpg", "title": "Soundarya Lahari 39", "displayArtworkId": "SL-IMG-7676", "size": {"w": 4566, "h": 3009}}, {"id": "sl-img-7677", "alias": "sl-img-7677", "filename": "IMG_7677.jpg", "full": "assets/img/Soundarya Lahari/IMG_7677.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7677.jpg", "title": "Soundarya Lahari 40", "displayArtworkId": "SL-IMG-7677", "size": {"w": 4506, "h": 2889}}, {"id": "sl-img-7678", "alias": "sl-img-7678", "filename": "IMG_7678.jpg", "full": "assets/img/Soundarya Lahari/IMG_7678.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7678.jpg", "title": "Soundarya Lahari 41", "displayArtworkId": "SL-IMG-7678", "size": {"w": 3002, "h": 4434}}, {"id": "sl-img-7679", "alias": "sl-img-7679", "filename": "IMG_7679.jpg", "full": "assets/img/Soundarya Lahari/IMG_7679.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7679.jpg", "title": "Soundarya Lahari 42", "displayArtworkId": "SL-IMG-7679", "size": {"w": 4410, "h": 2937}}, {"id": "sl-img-7680", "alias": "sl-img-7680", "filename": "IMG_7680.jpg", "full": "assets/img/Soundarya Lahari/IMG_7680.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7680.jpg", "title": "Soundarya Lahari 43", "displayArtworkId": "SL-IMG-7680", "size": {"w": 3066, "h": 4642}}, {"id": "sl-img-7681", "alias": "sl-img-7681", "filename": "IMG_7681.jpg", "full": "assets/img/Soundarya Lahari/IMG_7681.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7681.jpg", "title": "Soundarya Lahari 44", "displayArtworkId": "SL-IMG-7681", "size": {"w": 3066, "h": 4562}}, {"id": "sl-img-7682", "alias": "sl-img-7682", "filename": "IMG_7682.jpg", "full": "assets/img/Soundarya Lahari/IMG_7682.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7682.jpg", "title": "Soundarya Lahari 45", "displayArtworkId": "SL-IMG-7682", "size": {"w": 3145, "h": 4354}}, {"id": "sl-img-7684", "alias": "sl-img-7684", "filename": "IMG_7684.jpg", "full": "assets/img/Soundarya Lahari/IMG_7684.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7684.jpg", "title": "Soundarya Lahari 46", "displayArtworkId": "SL-IMG-7684", "size": {"w": 3034, "h": 4578}}, {"id": "sl-img-7752", "alias": "sl-img-7752", "filename": "IMG_7752.jpg", "full": "assets/img/Soundarya Lahari/IMG_7752.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7752.jpg", "title": "Soundarya Lahari 47", "displayArtworkId": "SL-IMG-7752", "size": {"w": 4110, "h": 3237}}, {"id": "sl-img-7753", "alias": "sl-img-7753", "filename": "IMG_7753.jpg", "full": "assets/img/Soundarya Lahari/IMG_7753.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7753.jpg", "title": "Soundarya Lahari 48", "displayArtworkId": "SL-IMG-7753", "size": {"w": 4386, "h": 3465}}, {"id": "sl-img-7755", "alias": "sl-img-7755", "filename": "IMG_7755.jpg", "full": "assets/img/Soundarya Lahari/IMG_7755.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7755.jpg", "title": "Soundarya Lahari 49", "displayArtworkId": "SL-IMG-7755", "size": {"w": 4350, "h": 3405}}, {"id": "sl-img-7756", "alias": "sl-img-7756", "filename": "IMG_7756.jpg", "full": "assets/img/Soundarya Lahari/IMG_7756.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7756.jpg", "title": "Soundarya Lahari 50", "displayArtworkId": "SL-IMG-7756", "size": {"w": 4122, "h": 3369}}, {"id": "sl-img-7757", "alias": "sl-img-7757", "filename": "IMG_7757.jpg", "full": "assets/img/Soundarya Lahari/IMG_7757.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_7757.jpg", "title": "Soundarya Lahari 51", "displayArtworkId": "SL-IMG-7757", "size": {"w": 4122, "h": 3273}}, {"id": "1", "alias": "sl-img-8256", "filename": "IMG_8256.jpg", "full": "assets/img/Soundarya Lahari/IMG_8256.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8256.jpg", "title": "Soundarya Lahari 52", "displayArtworkId": "#134", "size": {"w": 3241, "h": 4179}}, {"id": "sl-img-8258", "alias": "sl-img-8258", "filename": "IMG_8258.jpg", "full": "assets/img/Soundarya Lahari/IMG_8258.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8258.jpg", "title": "Soundarya Lahari 53", "displayArtworkId": "SL-IMG-8258", "size": {"w": 3241, "h": 4132}}, {"id": "sl-img-8259", "alias": "sl-img-8259", "filename": "IMG_8259.jpg", "full": "assets/img/Soundarya Lahari/IMG_8259.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8259.jpg", "title": "Soundarya Lahari 54", "displayArtworkId": "SL-IMG-8259", "size": {"w": 2859, "h": 3636}}, {"id": "2", "alias": "sl-img-8260", "filename": "IMG_8260.jpg", "full": "assets/img/Soundarya Lahari/IMG_8260.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8260.jpg", "title": "Soundarya Lahari 55", "displayArtworkId": "#135", "size": {"w": 2986, "h": 3908}}, {"id": "sl-img-8261", "alias": "sl-img-8261", "filename": "IMG_8261.jpg", "full": "assets/img/Soundarya Lahari/IMG_8261.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8261.jpg", "title": "Soundarya Lahari 56", "displayArtworkId": "SL-IMG-8261", "size": {"w": 3097, "h": 3828}}, {"id": "sl-img-8262", "alias": "sl-img-8262", "filename": "IMG_8262.jpg", "full": "assets/img/Soundarya Lahari/IMG_8262.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8262.jpg", "title": "Soundarya Lahari 57", "displayArtworkId": "SL-IMG-8262", "size": {"w": 4062, "h": 3177}}, {"id": "sl-img-8264", "alias": "sl-img-8264", "filename": "IMG_8264.jpg", "full": "assets/img/Soundarya Lahari/IMG_8264.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8264.jpg", "title": "Soundarya Lahari 58", "displayArtworkId": "SL-IMG-8264", "size": {"w": 2938, "h": 3668}}, {"id": "sl-img-8265", "alias": "sl-img-8265", "filename": "IMG_8265.jpg", "full": "assets/img/Soundarya Lahari/IMG_8265.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8265.jpg", "title": "Soundarya Lahari 59", "displayArtworkId": "SL-IMG-8265", "size": {"w": 3894, "h": 3045}}, {"id": "sl-img-8266", "alias": "sl-img-8266", "filename": "IMG_8266.jpg", "full": "assets/img/Soundarya Lahari/IMG_8266.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8266.jpg", "title": "Soundarya Lahari 60", "displayArtworkId": "SL-IMG-8266", "size": {"w": 2970, "h": 3668}}, {"id": "sl-img-8267", "alias": "sl-img-8267", "filename": "IMG_8267.jpg", "full": "assets/img/Soundarya Lahari/IMG_8267.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8267.jpg", "title": "Soundarya Lahari 61", "displayArtworkId": "SL-IMG-8267", "size": {"w": 3081, "h": 3844}}, {"id": "sl-img-8268", "alias": "sl-img-8268", "filename": "IMG_8268.jpg", "full": "assets/img/Soundarya Lahari/IMG_8268.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8268.jpg", "title": "Soundarya Lahari 62", "displayArtworkId": "SL-IMG-8268", "size": {"w": 3018, "h": 4020}}, {"id": "sl-img-8269", "alias": "sl-img-8269", "filename": "IMG_8269.jpg", "full": "assets/img/Soundarya Lahari/IMG_8269.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8269.jpg", "title": "Soundarya Lahari 63", "displayArtworkId": "SL-IMG-8269", "size": {"w": 2954, "h": 3971}}, {"id": "sl-img-8270", "alias": "sl-img-8270", "filename": "IMG_8270.jpg", "full": "assets/img/Soundarya Lahari/IMG_8270.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8270.jpg", "title": "Soundarya Lahari 64", "displayArtworkId": "SL-IMG-8270", "size": {"w": 4002, "h": 3093}}, {"id": "3", "alias": "sl-img-8271", "filename": "IMG_8271.jpg", "full": "assets/img/Soundarya Lahari/IMG_8271.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8271.jpg", "title": "Soundarya Lahari 65", "displayArtworkId": "#136", "size": {"w": 3033, "h": 3892}}, {"id": "sl-img-8272", "alias": "sl-img-8272", "filename": "IMG_8272.jpg", "full": "assets/img/Soundarya Lahari/IMG_8272.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8272.jpg", "title": "Soundarya Lahari 66", "displayArtworkId": "SL-IMG-8272", "size": {"w": 2986, "h": 3860}}, {"id": "sl-img-8273", "alias": "sl-img-8273", "filename": "IMG_8273.jpg", "full": "assets/img/Soundarya Lahari/IMG_8273.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8273.jpg", "title": "Soundarya Lahari 67", "displayArtworkId": "SL-IMG-8273", "size": {"w": 3822, "h": 3045}}, {"id": "sl-img-8274", "alias": "sl-img-8274", "filename": "IMG_8274.jpg", "full": "assets/img/Soundarya Lahari/IMG_8274.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8274.jpg", "title": "Soundarya Lahari 68", "displayArtworkId": "SL-IMG-8274", "size": {"w": 3882, "h": 3033}}, {"id": "sl-img-8275", "alias": "sl-img-8275", "filename": "IMG_8275.jpg", "full": "assets/img/Soundarya Lahari/IMG_8275.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8275.jpg", "title": "Soundarya Lahari 69", "displayArtworkId": "SL-IMG-8275", "size": {"w": 3114, "h": 3892}}, {"id": "sl-img-8277", "alias": "sl-img-8277", "filename": "IMG_8277.jpg", "full": "assets/img/Soundarya Lahari/IMG_8277.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8277.jpg", "title": "Soundarya Lahari 70", "displayArtworkId": "SL-IMG-8277", "size": {"w": 3954, "h": 3117}}, {"id": "sl-img-8278", "alias": "sl-img-8278", "filename": "IMG_8278.jpg", "full": "assets/img/Soundarya Lahari/IMG_8278.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8278.jpg", "title": "Soundarya Lahari 71", "displayArtworkId": "SL-IMG-8278", "size": {"w": 3966, "h": 3129}}, {"id": "sl-img-8279", "alias": "sl-img-8279", "filename": "IMG_8279.jpg", "full": "assets/img/Soundarya Lahari/IMG_8279.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8279.jpg", "title": "Soundarya Lahari 72", "displayArtworkId": "SL-IMG-8279", "size": {"w": 3966, "h": 3129}}, {"id": "sl-img-8280", "alias": "sl-img-8280", "filename": "IMG_8280.jpg", "full": "assets/img/Soundarya Lahari/IMG_8280.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8280.jpg", "title": "Soundarya Lahari 73", "displayArtworkId": "SL-IMG-8280", "size": {"w": 3918, "h": 3081}}, {"id": "sl-img-8281", "alias": "sl-img-8281", "filename": "IMG_8281.jpg", "full": "assets/img/Soundarya Lahari/IMG_8281.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8281.jpg", "title": "Soundarya Lahari 74", "displayArtworkId": "SL-IMG-8281", "size": {"w": 3942, "h": 3069}}, {"id": "sl-img-8282", "alias": "sl-img-8282", "filename": "IMG_8282.jpg", "full": "assets/img/Soundarya Lahari/IMG_8282.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8282.jpg", "title": "Soundarya Lahari 75", "displayArtworkId": "SL-IMG-8282", "size": {"w": 3082, "h": 4132}}, {"id": "sl-img-8284", "alias": "sl-img-8284", "filename": "IMG_8284.jpg", "full": "assets/img/Soundarya Lahari/IMG_8284.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8284.jpg", "title": "Soundarya Lahari 76", "displayArtworkId": "SL-IMG-8284", "size": {"w": 3918, "h": 3069}}, {"id": "4", "alias": "sl-img-8285", "filename": "IMG_8285.jpg", "full": "assets/img/Soundarya Lahari/IMG_8285.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8285.jpg", "title": "Soundarya Lahari 77", "displayArtworkId": "#137", "size": {"w": 2826, "h": 3604}}, {"id": "sl-img-8286", "alias": "sl-img-8286", "filename": "IMG_8286.jpg", "full": "assets/img/Soundarya Lahari/IMG_8286.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8286.jpg", "title": "Soundarya Lahari 78", "displayArtworkId": "SL-IMG-8286", "size": {"w": 2954, "h": 3620}}, {"id": "sl-img-8287", "alias": "sl-img-8287", "filename": "IMG_8287.jpg", "full": "assets/img/Soundarya Lahari/IMG_8287.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8287.jpg", "title": "Soundarya Lahari 79", "displayArtworkId": "SL-IMG-8287", "size": {"w": 3129, "h": 3907}}, {"id": "sl-img-8288", "alias": "sl-img-8288", "filename": "IMG_8288.jpg", "full": "assets/img/Soundarya Lahari/IMG_8288.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8288.jpg", "title": "Soundarya Lahari 80", "displayArtworkId": "SL-IMG-8288", "size": {"w": 4182, "h": 3249}}, {"id": "sl-img-8289", "alias": "sl-img-8289", "filename": "IMG_8289.jpg", "full": "assets/img/Soundarya Lahari/IMG_8289.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8289.jpg", "title": "Soundarya Lahari 81", "displayArtworkId": "SL-IMG-8289", "size": {"w": 4074, "h": 3189}}, {"id": "sl-img-8291", "alias": "sl-img-8291", "filename": "IMG_8291.jpg", "full": "assets/img/Soundarya Lahari/IMG_8291.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8291.jpg", "title": "Soundarya Lahari 82", "displayArtworkId": "SL-IMG-8291", "size": {"w": 3114, "h": 3812}}, {"id": "sl-img-8293", "alias": "sl-img-8293", "filename": "IMG_8293.jpg", "full": "assets/img/Soundarya Lahari/IMG_8293.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8293.jpg", "title": "Soundarya Lahari 83", "displayArtworkId": "SL-IMG-8293", "size": {"w": 2970, "h": 3668}}, {"id": "0", "alias": "sl-img-8295", "filename": "IMG_8295.jpg", "full": "assets/img/Soundarya Lahari/IMG_8295.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8295.jpg", "title": "Soundarya Lahari 84", "displayArtworkId": "#133", "size": {"w": 3942, "h": 3105}}, {"id": "sl-img-8296", "alias": "sl-img-8296", "filename": "IMG_8296.jpg", "full": "assets/img/Soundarya Lahari/IMG_8296.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8296.jpg", "title": "Soundarya Lahari 85", "displayArtworkId": "SL-IMG-8296", "size": {"w": 3241, "h": 4132}}, {"id": "sl-img-8298", "alias": "sl-img-8298", "filename": "IMG_8298.jpg", "full": "assets/img/Soundarya Lahari/IMG_8298.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8298.jpg", "title": "Soundarya Lahari 86", "displayArtworkId": "SL-IMG-8298", "size": {"w": 2891, "h": 3604}}, {"id": "sl-img-8299", "alias": "sl-img-8299", "filename": "IMG_8299.jpg", "full": "assets/img/Soundarya Lahari/IMG_8299.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8299.jpg", "title": "Soundarya Lahari 87", "displayArtworkId": "SL-IMG-8299", "size": {"w": 2986, "h": 3796}}, {"id": "5", "alias": "sl-img-8300", "filename": "IMG_8300.jpg", "full": "assets/img/Soundarya Lahari/IMG_8300.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8300.jpg", "title": "Soundarya Lahari 88", "displayArtworkId": "#138", "size": {"w": 3033, "h": 3844}}, {"id": "sl-img-8302", "alias": "sl-img-8302", "filename": "IMG_8302.jpg", "full": "assets/img/Soundarya Lahari/IMG_8302.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8302.jpg", "title": "Soundarya Lahari 89", "displayArtworkId": "SL-IMG-8302", "size": {"w": 3966, "h": 3081}}, {"id": "sl-img-8304", "alias": "sl-img-8304", "filename": "IMG_8304.jpg", "full": "assets/img/Soundarya Lahari/IMG_8304.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8304.jpg", "title": "Soundarya Lahari 90", "displayArtworkId": "SL-IMG-8304", "size": {"w": 4038, "h": 3237}}, {"id": "sl-img-8305", "alias": "sl-img-8305", "filename": "IMG_8305.jpg", "full": "assets/img/Soundarya Lahari/IMG_8305.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8305.jpg", "title": "Soundarya Lahari 91", "displayArtworkId": "SL-IMG-8305", "size": {"w": 4050, "h": 3201}}, {"id": "sl-img-8307", "alias": "sl-img-8307", "filename": "IMG_8307.jpg", "full": "assets/img/Soundarya Lahari/IMG_8307.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8307.jpg", "title": "Soundarya Lahari 92", "displayArtworkId": "SL-IMG-8307", "size": {"w": 4026, "h": 3213}}, {"id": "6", "alias": "sl-img-8311", "filename": "IMG_8311.jpg", "full": "assets/img/Soundarya Lahari/IMG_8311.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8311.jpg", "title": "Soundarya Lahari 93", "displayArtworkId": "#139", "size": {"w": 3098, "h": 3924}}, {"id": "sl-img-8312", "alias": "sl-img-8312", "filename": "IMG_8312.jpg", "full": "assets/img/Soundarya Lahari/IMG_8312.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8312.jpg", "title": "Soundarya Lahari 94", "displayArtworkId": "SL-IMG-8312", "size": {"w": 3870, "h": 3033}}, {"id": "sl-img-8314", "alias": "sl-img-8314", "filename": "IMG_8314.jpg", "full": "assets/img/Soundarya Lahari/IMG_8314.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8314.jpg", "title": "Soundarya Lahari 95", "displayArtworkId": "SL-IMG-8314", "size": {"w": 3714, "h": 2973}}, {"id": "sl-img-8317", "alias": "sl-img-8317", "filename": "IMG_8317.jpg", "full": "assets/img/Soundarya Lahari/IMG_8317.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8317.jpg", "title": "Soundarya Lahari 96", "displayArtworkId": "SL-IMG-8317", "size": {"w": 3906, "h": 2949}}, {"id": "sl-img-8319", "alias": "sl-img-8319", "filename": "IMG_8319.jpg", "full": "assets/img/Soundarya Lahari/IMG_8319.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8319.jpg", "title": "Soundarya Lahari 97", "displayArtworkId": "SL-IMG-8319", "size": {"w": 3906, "h": 2985}}, {"id": "sl-img-8320", "alias": "sl-img-8320", "filename": "IMG_8320.jpg", "full": "assets/img/Soundarya Lahari/IMG_8320.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8320.jpg", "title": "Soundarya Lahari 98", "displayArtworkId": "SL-IMG-8320", "size": {"w": 3930, "h": 3021}}, {"id": "sl-img-8338", "alias": "sl-img-8338", "filename": "IMG_8338.jpg", "full": "assets/img/Soundarya Lahari/IMG_8338.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8338.jpg", "title": "Soundarya Lahari 99", "displayArtworkId": "SL-IMG-8338", "size": {"w": 4098, "h": 3201}}, {"id": "sl-img-8339", "alias": "sl-img-8339", "filename": "IMG_8339.jpg", "full": "assets/img/Soundarya Lahari/IMG_8339.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8339.jpg", "title": "Soundarya Lahari 100", "displayArtworkId": "SL-IMG-8339", "size": {"w": 3990, "h": 3189}}, {"id": "sl-img-8340", "alias": "sl-img-8340", "filename": "IMG_8340.jpg", "full": "assets/img/Soundarya Lahari/IMG_8340.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8340.jpg", "title": "Soundarya Lahari 101", "displayArtworkId": "SL-IMG-8340", "size": {"w": 3882, "h": 3045}}, {"id": "7", "alias": "sl-img-8341", "filename": "IMG_8341.jpg", "full": "assets/img/Soundarya Lahari/IMG_8341.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8341.jpg", "title": "Soundarya Lahari 102", "displayArtworkId": "#140", "size": {"w": 3113, "h": 3956}}, {"id": "sl-img-8342", "alias": "sl-img-8342", "filename": "IMG_8342.jpg", "full": "assets/img/Soundarya Lahari/IMG_8342.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8342.jpg", "title": "Soundarya Lahari 103", "displayArtworkId": "SL-IMG-8342", "size": {"w": 3161, "h": 3874}}, {"id": "sl-img-8343", "alias": "sl-img-8343", "filename": "IMG_8343.jpg", "full": "assets/img/Soundarya Lahari/IMG_8343.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8343.jpg", "title": "Soundarya Lahari 104", "displayArtworkId": "SL-IMG-8343", "size": {"w": 2986, "h": 3748}}, {"id": "sl-img-8344", "alias": "sl-img-8344", "filename": "IMG_8344.jpg", "full": "assets/img/Soundarya Lahari/IMG_8344.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8344.jpg", "title": "Soundarya Lahari 105", "displayArtworkId": "SL-IMG-8344", "size": {"w": 2970, "h": 3876}}, {"id": "sl-img-8346", "alias": "sl-img-8346", "filename": "IMG_8346.jpg", "full": "assets/img/Soundarya Lahari/IMG_8346.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8346.jpg", "title": "Soundarya Lahari 106", "displayArtworkId": "SL-IMG-8346", "size": {"w": 4146, "h": 3261}}, {"id": "sl-img-8347", "alias": "sl-img-8347", "filename": "IMG_8347.jpg", "full": "assets/img/Soundarya Lahari/IMG_8347.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8347.jpg", "title": "Soundarya Lahari 107", "displayArtworkId": "SL-IMG-8347", "size": {"w": 3978, "h": 3129}}, {"id": "sl-img-8348", "alias": "sl-img-8348", "filename": "IMG_8348.jpg", "full": "assets/img/Soundarya Lahari/IMG_8348.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8348.jpg", "title": "Soundarya Lahari 108", "displayArtworkId": "SL-IMG-8348", "size": {"w": 3113, "h": 3812}}, {"id": "sl-img-8349", "alias": "sl-img-8349", "filename": "IMG_8349.jpg", "full": "assets/img/Soundarya Lahari/IMG_8349.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8349.jpg", "title": "Soundarya Lahari 109", "displayArtworkId": "SL-IMG-8349", "size": {"w": 3930, "h": 3033}}, {"id": "sl-img-8350", "alias": "sl-img-8350", "filename": "IMG_8350.jpg", "full": "assets/img/Soundarya Lahari/IMG_8350.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8350.jpg", "title": "Soundarya Lahari 110", "displayArtworkId": "SL-IMG-8350", "size": {"w": 3822, "h": 3009}}, {"id": "8", "alias": "sl-img-8351", "filename": "IMG_8351.jpg", "full": "assets/img/Soundarya Lahari/IMG_8351.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8351.jpg", "title": "Soundarya Lahari 111", "displayArtworkId": "#141", "size": {"w": 2970, "h": 3780}}, {"id": "sl-img-8352", "alias": "sl-img-8352", "filename": "IMG_8352.jpg", "full": "assets/img/Soundarya Lahari/IMG_8352.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8352.jpg", "title": "Soundarya Lahari 112", "displayArtworkId": "SL-IMG-8352", "size": {"w": 2970, "h": 3732}}, {"id": "sl-img-8353", "alias": "sl-img-8353", "filename": "IMG_8353.jpg", "full": "assets/img/Soundarya Lahari/IMG_8353.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8353.jpg", "title": "Soundarya Lahari 113", "displayArtworkId": "SL-IMG-8353", "size": {"w": 3225, "h": 4067}}, {"id": "sl-img-8760", "alias": "sl-img-8760", "filename": "IMG_8760.jpg", "full": "assets/img/Soundarya Lahari/IMG_8760.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8760.jpg", "title": "Soundarya Lahari 114", "displayArtworkId": "SL-IMG-8760", "size": {"w": 3465, "h": 4674}}, {"id": "sl-img-8761", "alias": "sl-img-8761", "filename": "IMG_8761.jpg", "full": "assets/img/Soundarya Lahari/IMG_8761.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8761.jpg", "title": "Soundarya Lahari 115", "displayArtworkId": "SL-IMG-8761", "size": {"w": 3385, "h": 4610}}, {"id": "sl-img-8763", "alias": "sl-img-8763", "filename": "IMG_8763.jpg", "full": "assets/img/Soundarya Lahari/IMG_8763.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8763.jpg", "title": "Soundarya Lahari 116", "displayArtworkId": "SL-IMG-8763", "size": {"w": 3369, "h": 2741}}, {"id": "9", "alias": "sl-img-8764", "filename": "IMG_8764.jpg", "full": "assets/img/Soundarya Lahari/IMG_8764.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8764.jpg", "title": "Soundarya Lahari 117", "displayArtworkId": "#142", "size": {"w": 3337, "h": 4307}}, {"id": "10", "alias": "sl-img-8766", "filename": "IMG_8766.jpg", "full": "assets/img/Soundarya Lahari/IMG_8766.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8766.jpg", "title": "Soundarya Lahari 118", "displayArtworkId": "#143", "size": {"w": 3385, "h": 4435}}, {"id": "sl-img-8768", "alias": "sl-img-8768", "filename": "IMG_8768.jpg", "full": "assets/img/Soundarya Lahari/IMG_8768.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8768.jpg", "title": "Soundarya Lahari 119", "displayArtworkId": "SL-IMG-8768", "size": {"w": 3193, "h": 4084}}, {"id": "sl-img-8769", "alias": "sl-img-8769", "filename": "IMG_8769.jpg", "full": "assets/img/Soundarya Lahari/IMG_8769.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8769.jpg", "title": "Soundarya Lahari 120", "displayArtworkId": "SL-IMG-8769", "size": {"w": 3257, "h": 4067}}, {"id": "sl-img-8770", "alias": "sl-img-8770", "filename": "IMG_8770.jpg", "full": "assets/img/Soundarya Lahari/IMG_8770.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8770.jpg", "title": "Soundarya Lahari 121", "displayArtworkId": "SL-IMG-8770", "size": {"w": 3385, "h": 2674}}, {"id": "sl-img-8772", "alias": "sl-img-8772", "filename": "IMG_8772.jpg", "full": "assets/img/Soundarya Lahari/IMG_8772.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8772.jpg", "title": "Soundarya Lahari 122", "displayArtworkId": "SL-IMG-8772", "size": {"w": 3066, "h": 3844}}, {"id": "sl-img-8774", "alias": "sl-img-8774", "filename": "IMG_8774.jpg", "full": "assets/img/Soundarya Lahari/IMG_8774.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8774.jpg", "title": "Soundarya Lahari 123", "displayArtworkId": "SL-IMG-8774", "size": {"w": 3161, "h": 3939}}, {"id": "sl-img-8776", "alias": "sl-img-8776", "filename": "IMG_8776.jpg", "full": "assets/img/Soundarya Lahari/IMG_8776.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8776.jpg", "title": "Soundarya Lahari 124", "displayArtworkId": "SL-IMG-8776", "size": {"w": 3097, "h": 3923}}, {"id": "sl-img-8777", "alias": "sl-img-8777", "filename": "IMG_8777.jpg", "full": "assets/img/Soundarya Lahari/IMG_8777.jpg", "thumb": "assets/img/Soundarya Lahari/IMG_8777.jpg", "title": "Soundarya Lahari 125", "displayArtworkId": "SL-IMG-8777", "size": {"w": 3465, "h": 2355}}];
+  var soundaryaLegacyExtras = [{"id": "11", "displayArtworkId": "#144", "title": "Soundarya Lahari 12 · IMG_8807"}];
+  var soundaryaAliases = {};
+  var soundaryaDisplayOrder = [];
+  function soundaryaFileKey(record) {
+    var filename = getFilename(record.full || record.thumb || '').toLowerCase();
+    if (/^IMG_[0-9]+$/i.test(record.title || '')) filename = record.title.toLowerCase() + '.jpg';
+    return filename;
+  }
+  WORKS['soundarya-lahari'] = WORKS['soundarya-lahari'] || [];
+  soundaryaIncoming.forEach(function (incoming) {
+    var raw = WORKS['soundarya-lahari'].find(function (record) { return soundaryaFileKey(record) === incoming.filename.toLowerCase(); });
+    if (!raw) {
+      raw = {id:incoming.id,explicitId:incoming.id};
+      WORKS['soundarya-lahari'].push(raw);
+    }
+    Object.assign(raw,{title:incoming.title,full:incoming.full,thumb:incoming.thumb,size:incoming.size,displayArtworkId:incoming.displayArtworkId});
+    soundaryaAliases[incoming.alias] = incoming.id;
+    soundaryaDisplayOrder.push(incoming.id);
+  });
+  soundaryaLegacyExtras.forEach(function (entry) {
+    var raw = WORKS['soundarya-lahari'].find(function (record,index) { return String(record.id === undefined ? index : record.id) === entry.id; });
+    if (raw) { raw.displayArtworkId=entry.displayArtworkId;raw.title=entry.title;soundaryaDisplayOrder.push(entry.id); }
+  });
+  function soundaryaVisibleWorks(collectionId) {
+    var works=getWorks(collectionId);
+    if(collectionId !== 'soundarya-lahari')return works;
+    return works.sort(function(a,b){return soundaryaDisplayOrder.indexOf(String(a.id))-soundaryaDisplayOrder.indexOf(String(b.id));});
+  }
+  function soundaryaLookup(collectionId,workId) {
+    var id=String(workId == null ? '' : workId);
+    if(collectionId === 'soundarya-lahari') {
+      if(Object.prototype.hasOwnProperty.call(soundaryaAliases,id))id=soundaryaAliases[id];
+      else if(/^[0-9]+$/.test(id) && Number(id) >= 13 && Number(id) < soundaryaIncoming.length)id=soundaryaIncoming[Number(id)].id;
+    }
+    var result=workById(collectionId,id);
+    if(collectionId === 'soundarya-lahari') {
+      result.works=soundaryaVisibleWorks(collectionId);
+      if(result.work)result.index=result.works.findIndex(function(work){return String(work.id)===String(result.work.id);});
+    }
+    return result;
+  }
+  function getSoundaryaLegacyOrderWorks(collectionId) { return soundaryaLegacyOrder[collectionId] || []; }
+/* END SOUNDARYA_CATALOGUE_SYNC */
+
+window.SITE_DATA = {
+    COLLECTIONS: COLLECTIONS,
+    WORKS: WORKS,
+    normalizeWork: normalizeWork,
+    parseSizeFromUrl: parseSizeFromUrl,
+    orientationFromSize: orientationFromSize,
+    aspectLabel: aspectLabel,
+    formatDims: formatDims,
+    escapeHtml: escapeHtml,
+    getWorks: soundaryaVisibleWorks,
+    getSoundaryaLegacyOrderWorks: getSoundaryaLegacyOrderWorks,
+    workById: soundaryaLookup,
+    collectionById: collectionById,
+    slugify: slugify,
+    workUrl: workUrl
+  };
+})(window);

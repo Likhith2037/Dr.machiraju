@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dr. Machiraju Rama Chandra Rao — paintings rooted in Indian tradition, music, and spiritual inquiry.">
+  <title>Home | Dr. Machiraju Rama Chandra Rao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    .featured-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+    .featured-work { display:block; color:inherit; text-decoration:none; }
+    .featured-work-media { aspect-ratio:4/5; background:#efeae3; border:1px solid rgba(26,24,22,.12); overflow:hidden; }
+    .featured-work-media img { width:100%; height:100%; object-fit:contain; display:block; background:#f6f2ec; }
+    .featured-work-meta { padding:14px 2px 0; }
+    .featured-work-id { margin:0 0 6px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#6a6258; }
+    .featured-work h3 { margin:0 0 6px; font-family:'Cormorant Garamond',serif; font-size:32px; line-height:1; font-weight:500; }
+    .featured-work p:last-child { margin:0; color:#5f5750; font-size:14px; line-height:1.7; }
+    .home-section { padding:72px 0; }
+    .home-section + .home-section { border-top:1px solid rgba(26,24,22,.1); }
+    .home-actions { margin-top:28px; display:flex; gap:14px; flex-wrap:wrap; }
+    .home-note { max-width:720px; color:#5f5750; line-height:1.9; }
+    .home-hero { padding:72px 0 40px; }
+    .home-hero-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:40px; align-items:end; }
+    .home-hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(42px,6vw,88px); line-height:.95; font-weight:500; margin:10px 0 18px; }
+    .home-hero .lead { max-width:620px; color:#5f5750; line-height:1.9; font-size:17px; }
+    .home-hero-figure { margin:0; background:#efeae3; border:1px solid rgba(26,24,22,.12); padding:18px; }
+    .home-hero-figure img { width:100%; height:min(68vh,720px); object-fit:contain; display:block; background:#f6f2ec; }
+    .home-hero-caption { margin-top:12px; display:flex; justify-content:space-between; gap:16px; color:#5f5750; font-size:13px; }
+    .home-hero-caption strong { color:#1a1816; font-weight:500; }
+    @media (max-width: 980px) { .featured-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .home-hero-grid { grid-template-columns:1fr; } }
+    @media (max-width: 640px) { .featured-grid { grid-template-columns:1fr; } .home-hero h1 { font-size:52px; } }
+  </style>
+<link rel="stylesheet" href="card-tilt.css">
+<link rel="stylesheet" href="curator-studio.css">
+<link rel="stylesheet" href="luxury-layout.css">
+<script src="artwork-numbers.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <a class="brand" href="home.html" aria-label="Dr. Machiraju home">
+      <img class="brand-mark" src="https://i0.wp.com/drmachiraju.com/wp-content/uploads/2022/01/Machiraju-Logo-Medium.png?fit=500%2C350&ssl=1" alt="Dr. Machiraju logo">
+      <span class="brand-name">Dr. Machiraju</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a class="nav-link is-active" href="home.html" aria-current="page">Home</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="artworks.html">Artworks</a>
+      <a class="nav-link" href="collect.html">Collect</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link nav-link--cta" href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="home-hero">
+      <div class="container home-hero-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Dr. Machiraju Rama Chandra Rao</span></p>
+          <h1>Where raga<br>meets colour.</h1>
+          <p class="lead">Paintings rooted in Indian tradition, music, and spiritual inquiry. This home page is a small introduction — the full gallery and artwork catalogue are on their own pages.</p>
+          <div class="home-actions">
+            <a class="btn btn-primary" href="gallery.html">Open gallery</a>
+            <a class="btn btn-outline" href="artworks.html">Browse all artworks</a>
+          </div>
+        </div>
+        <figure class="home-hero-figure">
+          <img src="assets/img/melakarta/Viswambhari.png" alt="Viswambhari, a Melakarta Raagalu painting by Dr. Machiraju" fetchpriority="high" decoding="async">
+          <figcaption class="home-hero-caption">
+            <span><strong>Viswambhari</strong> · Melakarta Raagalu</span>
+            <span>Oil on canvas · 24 × 30 in</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-left">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Selected works</span></p>
+            <h2 class="section-heading">A few paintings to begin with</h2>
+            <p class="section-lead">A small selection from the collection. Each artwork has an order ID and opens on its own detail page.</p>
+          </div>
+        </div>
+        <div class="featured-grid">
+        <a class="featured-work" href="work.html?collection=melakarta&work=1" aria-label="Open Viswambhari details">
+          <div class="featured-work-media">
+            <img src="assets/img/melakarta/Viswambhari.png" alt="Viswambhari — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
+          </div>
+          <div class="featured-work-meta">
+            <p class="featured-work-id">ID #002 · Melakarta Raagalu</p>
+            <h3>Viswambhari</h3>
+            <p>Oil on canvas · 24 × 30 in</p>
+          </div>
+        </a>
+        <a class="featured-work" href="work.html?collection=melakarta&work=15" aria-label="Open Mechakalyani details">
+          <div class="featured-work-media">
+            <img src="assets/img/melakarta/Mechakalyani.png" alt="Mechakalyani — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
+          </div>
+          <div class="featured-work-meta">
+            <p class="featured-work-id">ID #016 · Melakarta Raagalu</p>
+            <h3>Mechakalyani</h3>
+            <p>Oil on canvas · 24 × 30 in</p>
+          </div>
+        </a>
+        <a class="featured-work" href="work.html?collection=melakarta&work=31" aria-label="Open Gamanasrama details">
+          <div class="featured-work-media">
+            <img src="assets/img/melakarta/Gamanasrama.png" alt="Gamanasrama — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
+          </div>
+          <div class="featured-work-meta">
+            <p class="featured-work-id">ID #032 · Melakarta Raagalu</p>
+            <h3>Gamanasrama</h3>
+            <p>Oil on canvas · 24 × 30 in</p>
+          </div>
+        </a>
+        <a class="featured-work" href="work.html?collection=melakarta&work=49" aria-label="Open Maanavathi details">
+          <div class="featured-work-media">
+            <img src="assets/img/melakarta/Maanavathi.png" alt="Maanavathi — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
+          </div>
+          <div class="featured-work-meta">
+            <p class="featured-work-id">ID #050 · Melakarta Raagalu</p>
+            <h3>Maanavathi</h3>
+            <p>Oil on canvas · 24 × 30 in</p>
+          </div>
+        </a>
+        </div>
+        <div class="home-actions">
+          <a class="btn btn-outline" href="artworks.html">See all artworks</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span>About the work</span></p>
+        <h2 class="section-heading">Music, devotion, and visual form</h2>
+        <p class="home-note">Dr. Machiraju Rama Chandra Rao paints from a life steeped in Indian classical tradition. His Melakarta series gives visual form to the 72 ragas of Carnatic music. A raga is a melodic framework in Indian classical music — here, each one is interpreted through colour, mood, and composition.</p>
+        <div class="home-actions">
+          <a class="btn btn-outline" href="about.html">About the artist</a>
+          <a class="btn btn-outline" href="contact.html">Contact</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="home.html">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">
+          <span class="brand__name">Dr. Machiraju</span>
+          <span class="brand__sub">Digital Art Archive</span>
+        </span>
+      </a>
+      <p>
+        Design concept based on the public content of drmachiraju.com.
+        Images and text are used here for review only.
+      </p>
+    </div>
+
+    <div>
+      <h3>Design review</h3>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="artworks.html">Artworks</a></li>
+        <li><a href="collect.html">Collect</a></li>
+        <li><a href="recognition.html">Recognition</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Source</h3>
+      <ul>
+        <li>
+          <a href="https://drmachiraju.com/about-me/"
+             target="_blank" rel="noopener">Original About Me</a>
+        </li>
+        <li>18 collections</li>
+        <li>Ongole, Andhra Pradesh</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>
+          <a href="mailto:doctormachiraju@gmail.com">doctormachiraju@gmail.com</a>
+        </li>
+        <li><a href="tel:+918592232318">08592-232318</a></li>
+        <li><a href="tel:+919440676554">9440676554</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 Dr. Machiraju Paintings · Design preview</span>
+    <span class="footer-review">Approval required before publication</span>
+  </div>
+</footer>
+  <script src="app.js"></script>
+  <script src="site-search.js"></script>
+  <script src="card-tilt.js"></script>
+<script src="curator-studio.js"></script>
+<script src="luxury-layout.js"></script>
+<script src="navigation-repair.js"></script>
+</body>
+</html>

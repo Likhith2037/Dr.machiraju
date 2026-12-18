@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dr. Machiraju Rama Chandra Rao — paintings rooted in Indian tradition, music, and spiritual inquiry.">
+  <title>Home | Dr. Machiraju Rama Chandra Rao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <a class="brand" href="home.html" aria-label="Dr. Machiraju home">
+      <img class="brand-mark" src="https://i0.wp.com/drmachiraju.com/wp-content/uploads/2022/01/Machiraju-Logo-Medium.png?fit=500%2C350&ssl=1" alt="Dr. Machiraju logo">
+      <span class="brand-name">Dr. Machiraju</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a class="nav-link is-active" href="home.html" aria-current="page">Home</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="artworks.html">Artworks</a>
+      <a class="nav-link" href="collect.html">Collect</a>
+      <a class="nav-link" href="recognition.html">Recognition</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link nav-link--cta" href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="home-hero">
+      <div class="container home-hero-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Dr. Machiraju Rama Chandra Rao</span></p>
+          <h1>Dr. Machiraju <em>Rama Chandra Rao</em></h1>
+          <p class="lead">Paintings rooted in Indian tradition, music, and spiritual inquiry. This home page is a small introduction — the full gallery and artwork catalogue are on their own pages.</p>
+          <div class="home-actions">
+            <a class="btn btn-primary" href="gallery.html">Open gallery</a>
+            <a class="btn btn-outline" href="artworks.html">Browse all artworks</a>
+          </div>
+        </div>
+        <figure class="home-hero-figure" id="hero-carousel" aria-label="Featured paintings">
+          <a id="hero-carousel-link" href="work.html?collection=melakarta&work=1" aria-label="Open Viswambhari details">
+            <img id="hero-carousel-image" src="assets/img/melakarta/Viswambhari.png" alt="Viswambhari, a Melakarta Raagalu painting by Dr. Machiraju" fetchpriority="high" decoding="async">
+          </a>
+          <figcaption class="home-hero-caption">
+            <span><strong id="hero-carousel-title">Viswambhari</strong> · <span id="hero-carousel-collection">Melakarta Raagalu</span></span>
+            <span id="hero-carousel-details">Oil on canvas · 24 × 30 in</span>
+          </figcaption>
+          <div class="hero-carousel-controls" aria-label="Painting carousel controls">
+            <button type="button" id="hero-carousel-prev" aria-label="Previous painting">←</button>
+            <span id="hero-carousel-status" aria-live="polite">1 / 4</span>
+            <button type="button" id="hero-carousel-next" aria-label="Next painting">→</button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="home-section home-section--tint">
+      <div class="container artist-profile">
+        <figure class="artist-profile__portrait">
+          <img src="assets/img/people/machiraju.png" alt="Dr. Machiraju, artist" loading="lazy" decoding="async">
+        </figure>
+        <div class="artist-profile__copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>The artist</span></p>
+          <h2>Style is the mind’s voice</h2>
+          <p class="lead">The architect of these paintings is an adept in the translation of abstract ideas into concrete painting.</p>
+          <p>He began painting at seven and has never stopped. Life is a dream of kaleidoscopic patterns. The world around abounds in beauty, beauty all pervading, and the artist superimposes his perceptions over it.</p>
+          <a class="text-link" href="about.html">Read the full biography →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-left">
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Selected works</span></p>
+            <h2 class="section-heading">A few paintings to begin with</h2>
+            <p class="section-lead">A small selection from the collection. Each artwork has an order ID and opens on its own detail page.</p>
+          </div>
+        </div>
+        <div class="featured-grid">
+        <a class="featured-work" href="work.html?collection=melakarta&work=1" aria-label="Open Viswambhari details">
+          <div class="featured-work-media">
+            <img src="assets/img/melakarta/Viswambhari.png" alt="Viswambhari — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
+          </div>
+          <div class="featured-work-meta">
+            <p class="featured-work-id">ID #002 · Melakarta Raagalu</p>
+            <h3>Viswambhari</h3>
+            <p>Oil on canvas · 24 × 30 in</p>
+          </div>
+        </a>
+        <a class="featured-work" href="work.html?collection=melakarta&work=15" aria-label="Open Mechakalyani details">
+          <div class="featured-work-media">
+            <img src="assets/img/melakarta/Mechakalyani.png" alt="Mechakalyani — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
+          </div>
+          <div class="featured-work-meta">
+            <p class="featured-work-id">ID #016 · Melakarta Raagalu</p>
+            <h3>Mechakalyani</h3>
+            <p>Oil on canvas · 24 × 30 in</p>
+          </div>
+        </a>
+        <a class="featured-work" href="work.html?collection=melakarta&work=31" aria-label="Open Gamanasrama details">
+          <div class="featured-work-media">
+            <img src="assets/img/melakarta/Gamanasrama.png" alt="Gamanasrama — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
+          </div>
+          <div class="featured-work-meta">
+            <p class="featured-work-id">ID #032 · Melakarta Raagalu</p>
+            <h3>Gamanasrama</h3>
+            <p>Oil on canvas · 24 × 30 in</p>
+          </div>
+        </a>
+        <a class="featured-work" href="work.html?collection=melakarta&work=49" aria-label="Open Maanavathi details">
+          <div class="featured-work-media">
+            <img src="assets/img/melakarta/Maanavathi.png" alt="Maanavathi — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
+          </div>
+          <div class="featured-work-meta">
+            <p class="featured-work-id">ID #050 · Melakarta Raagalu</p>
+            <h3>Maanavathi</h3>
+            <p>Oil on canvas · 24 × 30 in</p>
+          </div>
+        </a>
+        </div>
+        <div class="home-actions">
+          <a class="btn btn-outline" href="artworks.html">See all artworks</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-section--tint">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>About the work</span></p>
+            <h2 class="section-heading">Music, devotion, and visual form</h2>
+          </div>
+          <p class="section-lead">Dr. Machiraju Rama Chandra Rao paints from a life steeped in Indian classical tradition. His Melakarta series gives visual form to the 72 ragas of Carnatic music.</p>
+        </div>
+        <div class="practice-grid">
+          <article class="practice-card">
+            <span>01</span>
+            <h3>Music</h3>
+            <p>Each raga becomes a visual language of mood, movement, and colour.</p>
+          </article>
+          <article class="practice-card">
+            <span>02</span>
+            <h3>Devotion</h3>
+            <p>Spiritual inquiry gives the paintings their inner focus and emotional depth.</p>
+          </article>
+          <article class="practice-card">
+            <span>03</span>
+            <h3>Visual form</h3>
+            <p>Abstract ideas become concrete paintings shaped by colour and composition.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-cta">
+      <p class="eyebrow"><span class="eyebrow-line"></span><span>Explore the archive</span></p>
+      <h2>Seven decades of painting, in one archive.</h2>
+      <p>Browse the collections or search the catalogue to find a particular work.</p>
+      <a class="btn" href="gallery.html">Visit the gallery</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="home.html">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">
+          <span class="brand__name">Dr. Machiraju</span>
+          <span class="brand__sub">Digital Art Archive</span>
+        </span>
+      </a>
+      <p>
+        Design concept based on the public content of drmachiraju.com.
+        Images and text are used here for review only.
+      </p>
+    </div>
+
+    <div>
+      <h3>Design review</h3>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="artworks.html">Artworks</a></li>
+        <li><a href="collect.html">Collect</a></li>
+        <li><a href="recognition.html">Recognition</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Source</h3>
+      <ul>
+        <li>
+          <a href="https://drmachiraju.com/about-me/"
+             target="_blank" rel="noopener">Original About Me</a>
+        </li>
+        <li>18 collections</li>
+        <li>Ongole, Andhra Pradesh</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>
+          <a href="mailto:doctormachiraju@gmail.com">doctormachiraju@gmail.com</a>
+        </li>
+        <li><a href="tel:+918592232318">08592-232318</a></li>
+        <li><a href="tel:+919440676554">9440676554</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 Dr. Machiraju Paintings · Design preview</span>
+    <span class="footer-review">Approval required before publication</span>
+  </div>
+</footer>
+  <script src="app.js"></script>
+  <script>
+    (() => {
+      const paintings = [
+        {
+          title: "Viswambhari",
+          image: "assets/img/melakarta/Viswambhari.png",
+          link: "work.html?collection=melakarta&work=1",
+          collection: "Melakarta Raagalu",
+          details: "Oil on canvas · 24 × 30 in"
+        },
+        {
+          title: "Mechakalyani",
+          image: "assets/img/melakarta/Mechakalyani.png",
+          link: "work.html?collection=melakarta&work=15",
+          collection: "Melakarta Raagalu",
+          details: "Oil on canvas · 24 × 30 in"
+        },
+        {
+          title: "Gamanasrama",
+          image: "assets/img/melakarta/Gamanasrama.png",
+          link: "work.html?collection=melakarta&work=31",
+          collection: "Melakarta Raagalu",
+          details: "Oil on canvas · 24 × 30 in"
+        },
+        {
+          title: "Maanavathi",
+          image: "assets/img/melakarta/Maanavathi.png",
+          link: "work.html?collection=melakarta&work=49",
+          collection: "Melakarta Raagalu",
+          details: "Oil on canvas · 24 × 30 in"
+        }
+      ];
+
+      const carousel = document.getElementById("hero-carousel");
+      const image = document.getElementById("hero-carousel-image");
+      const link = document.getElementById("hero-carousel-link");
+      const title = document.getElementById("hero-carousel-title");
+      const collection = document.getElementById("hero-carousel-collection");
+      const details = document.getElementById("hero-carousel-details");
+      const status = document.getElementById("hero-carousel-status");
+      const previous = document.getElementById("hero-carousel-prev");
+      const next = document.getElementById("hero-carousel-next");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let current = 0;
+      let timer;
+
+      function showPainting(index, animate = true) {
+        current = (index + paintings.length) % paintings.length;
+        const painting = paintings[current];
+
+        if (animate && !reducedMotion.matches) {
+          image.classList.add("is-changing");
+          window.setTimeout(() => {
+            image.src = painting.image;
+            image.alt = `${painting.title}, a ${painting.collection} painting by Dr. Machiraju`;
+            link.href = painting.link;
+            link.setAttribute("aria-label", `Open ${painting.title} details`);
+            title.textContent = painting.title;
+            collection.textContent = painting.collection;
+            details.textContent = painting.details;
+            status.textContent = `${current + 1} / ${paintings.length}`;
+            image.classList.remove("is-changing");
+          }, 220);
+        } else {
+          image.src = painting.image;
+          image.alt = `${painting.title}, a ${painting.collection} painting by Dr. Machiraju`;
+          link.href = painting.link;
+          link.setAttribute("aria-label", `Open ${painting.title} details`);
+          title.textContent = painting.title;
+          collection.textContent = painting.collection;
+          details.textContent = painting.details;
+          status.textContent = `${current + 1} / ${paintings.length}`;
+        }
+      }
+
+      function restartTimer() {
+        window.clearInterval(timer);
+        if (!reducedMotion.matches) {
+          timer = window.setInterval(() => showPainting(current + 1), 4500);
+        }
+      }
+
+      previous.addEventListener("click", () => {
+        showPainting(current - 1);
+        restartTimer();
+      });
+
+      next.addEventListener("click", () => {
+        showPainting(current + 1);
+        restartTimer();
+      });
+
+      carousel.addEventListener("mouseenter", () => window.clearInterval(timer));
+      carousel.addEventListener("mouseleave", restartTimer);
+      carousel.addEventListener("focusin", () => window.clearInterval(timer));
+      carousel.addEventListener("focusout", restartTimer);
+      reducedMotion.addEventListener("change", restartTimer);
+
+      restartTimer();
+    })();
+  </script>
+  <script src="site-search.js"></script>
+  <script src="enhancements.js"></script>
+</body>
+</html>
