@@ -1,2 +1,25 @@
 
 /assets/img/recognition.zip
+# ZIP archives
+*.zip
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Backup files
+*.backup-*
+*.bak
+
+# Windows shortcuts and system files
+*.lnk
+Thumbs.db
+Desktop.ini
+
+
+# Logs
+*.log
