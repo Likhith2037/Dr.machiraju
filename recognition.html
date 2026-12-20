@@ -3,70 +3,432 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Press clippings, photographs and honours from the archive of Dr. Machiraju Rama Chandra Rao.">
-  <title>Recognition | Dr. Machiraju Rama Chandra Rao</title>
+  <meta name="description" content="Life and work of Dr. Machiraju Ramachandra Rao: biography, education, art, exhibitions, honours and archival records.">
+  <title>Life &amp; Work | Dr. Machiraju Ramachandra Rao</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="luxury-gallery.css">
   <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="card-tilt.css">
+  <link rel="stylesheet" href="curator-studio.css">
+  <link rel="stylesheet" href="luxury-layout.css">
+  <script src="artwork-numbers.js"></script>
   <style>
-    .press-page { padding: 96px 0 72px; }
-    .press-page h1 { font: 500 clamp(2.8rem, 6vw, 5rem)/1.1 Georgia, serif; margin: 0 0 12px; }
-    .press-intro { max-width: 66ch; color: var(--ink-muted); line-height: 1.8; }
-    .record-detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 40px; align-items: start; margin: 48px 0 64px; padding: 24px; background: #efe7da; border: 1px solid var(--line); }
-    .record-detail[hidden] { display: none; }
-    .record-detail-media { margin: 0; padding: 12px; background: #fffdf9; border: 1px solid var(--line); }
-    .record-detail-media img { width: 100%; max-height: 72vh; object-fit: contain; }
-    .record-detail-copy { padding-top: 12px; }
-    .record-detail-date { display: block; margin-bottom: 12px; color: var(--accent-dark); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-    .record-detail-copy h2 { margin: 0 0 18px; font: 500 clamp(2.2rem, 4vw, 3.8rem)/1.05 Georgia, serif; }
-    .record-detail-copy p { margin: 0 0 22px; color: var(--ink-muted); line-height: 1.85; }
-    .record-detail-link { display: inline-flex; min-height: 48px; align-items: center; border-bottom: 1px solid var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-    .timeline { position: relative; margin-top: 48px; }
-    .timeline::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--line); }
-    .timeline-item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); align-items: center; gap: 24px; padding: 28px 0; }
-    .timeline-item:not(:last-child) { border-bottom: 1px solid var(--line-light); }
-    .timeline-year { grid-column: 2; grid-row: 1; justify-self: center; width: 72px; height: 72px; display: grid; place-items: center; border: 1px solid var(--accent); border-radius: 50%; background: var(--paper); color: var(--accent-dark); font: 500 1.1rem/1 Georgia, serif; z-index: 1; }
-    .timeline-media { grid-column: 1; grid-row: 1; margin: 0; }
-    .timeline-item:nth-child(even) .timeline-media { grid-column: 3; }
-    .timeline-media a { display: block; padding: 8px; background: #f1eee8; border: 1px solid var(--line); }
-    .timeline-media img { width: 100%; height: clamp(220px, 30vw, 340px); display: block; object-fit: contain; background: #fffdf9; }
-    .timeline-copy { grid-column: 3; grid-row: 1; }
-    .timeline-item:nth-child(even) .timeline-copy { grid-column: 1; }
-    .timeline-source { display: block; margin-bottom: 6px; color: var(--accent-dark); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-    .timeline-copy h2 { margin: 0 0 10px; font: 500 clamp(1.5rem, 3vw, 2.35rem)/1.08 Georgia, serif; }
-    .timeline-copy p { margin: 0 0 14px; color: var(--ink-muted); line-height: 1.7; font-size: 14px; }
-    .timeline-link { display: inline-flex; align-items: center; min-height: 48px; padding-bottom: 2px; border-bottom: 1px solid var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-    .timeline-link:hover { color: var(--accent-dark); }
-    @media (max-width: 900px) {
-      .record-detail { grid-template-columns: 1fr; gap: 24px; }
-      .timeline::before { left: 35px; }
-      .timeline-item { grid-template-columns: 72px minmax(0, 1fr); gap: 20px; }
-      .timeline-year { grid-column: 1; grid-row: 1; }
-      .timeline-media, .timeline-item:nth-child(even) .timeline-media { grid-column: 2; grid-row: 1; }
-      .timeline-copy, .timeline-item:nth-child(even) .timeline-copy { grid-column: 2; grid-row: 2; }
-      .timeline-media img { height: clamp(240px, 58vw, 400px); }
+    body.life-work-page {
+      --lw-navy: #1d3147;
+      --lw-gold: #9a7445;
+      --lw-ivory: #f7f3ec;
+      --lw-ink: #211b17;
+      --lw-muted: #62594f;
+      --lw-line: rgba(29, 49, 71, 0.16);
+      background: var(--lw-ivory);
     }
-    @media (max-width: 600px) {
-      .press-page { padding-top: 88px; }
-      .timeline::before { left: 28px; }
-      .timeline-item { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding: 24px 0; }
-      .timeline-year { width: 56px; height: 56px; font-size: .95rem; }
-      .timeline-media img { height: 240px; }
-      .timeline-copy h2 { font-size: 1.65rem; }
+    .life-work-page .lw-page {
+      padding: clamp(72px, 9vw, 112px) 0 80px;
+    }
+    .life-work-page [id] { scroll-margin-top: 96px; }
+    .lw-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(420px, 1.05fr);
+      gap: clamp(32px, 7vw, 88px);
+      align-items: center;
+      margin-bottom: 48px;
+    }
+    .lw-title {
+      margin: 10px 0 18px;
+      color: var(--lw-navy);
+      font: 500 clamp(3.2rem, 7vw, 6.5rem)/0.92 Georgia, "Times New Roman", serif;
+      letter-spacing: -0.04em;
+    }
+    .lw-lead {
+      max-width: 34em;
+      color: var(--lw-muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.18rem, 2vw, 1.5rem);
+      line-height: 1.55;
+    }
+    .lw-portrait-grid {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 12px;
+      align-items: end;
+    }
+    .lw-portrait-grid figure {
+      margin: 0;
+      border: 1px solid var(--lw-line);
+      background: #fffdf9;
+      padding: 10px;
+    }
+    .lw-portrait-grid figure:first-child { align-self: stretch; }
+    .lw-portrait-grid img {
+      width: 100%;
+      height: 100%;
+      max-height: 430px;
+      object-fit: contain;
+      background: #eee7dc;
+    }
+    .lw-portrait-grid figure:first-child img { max-height: 360px; }
+    .lw-portrait-grid figcaption {
+      padding-top: 8px;
+      color: var(--lw-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .lw-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0 48px;
+      border-bottom: 1px solid var(--lw-line);
+      overflow-x: auto;
+    }
+    .lw-tab {
+      min-height: 54px;
+      padding: 12px 18px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--lw-muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .lw-tab[aria-selected="true"] {
+      border-bottom-color: var(--lw-gold);
+      color: var(--lw-navy);
+    }
+    .lw-panel[hidden] { display: none; }
+    .lw-milestones {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0 0 64px;
+      border-block: 1px solid var(--lw-line);
+    }
+    .lw-milestone {
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 28px;
+      border-right: 1px solid var(--lw-line);
+      background: transparent;
+      text-align: left;
+    }
+    .lw-milestone:last-child { border-right: 0; }
+    .lw-milestone-year {
+      color: var(--lw-gold);
+      font: 500 1.8rem/1 Georgia, serif;
+    }
+    .lw-milestone strong {
+      margin-top: 8px;
+      color: var(--lw-navy);
+      font: 500 1.25rem/1.2 Georgia, serif;
+    }
+    .lw-milestone span:last-child {
+      margin-top: 6px;
+      color: var(--lw-muted);
+      font-size: 13px;
+    }
+    .lw-section {
+      padding: 12px 0 64px;
+      border-bottom: 1px solid var(--lw-line);
+    }
+    .lw-section + .lw-section { padding-top: 64px; }
+    .lw-section:last-child { border-bottom: 0; }
+    .lw-section-head {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 760px);
+      gap: 32px;
+      align-items: start;
+    }
+    .lw-section h2 {
+      margin: 0;
+      color: var(--lw-navy);
+      font: 500 clamp(2rem, 4vw, 3.5rem)/1 Georgia, serif;
+    }
+    .lw-kicker {
+      color: var(--lw-gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .lw-prose {
+      color: var(--lw-muted);
+      line-height: 1.9;
+    }
+    .lw-prose p + p { margin-top: 18px; }
+    .lw-prose ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.85;
+    }
+    .lw-prose li + li { margin-top: 10px; }
+    .lw-two-column {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+      margin-top: 28px;
+    }
+    .lw-subhead {
+      margin: 0 0 12px;
+      color: var(--lw-navy);
+      font: 500 1.6rem/1.2 Georgia, serif;
+    }
+    .lw-gallery-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      margin-top: 18px;
+      border-bottom: 1px solid var(--lw-gold);
+      color: var(--lw-navy);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .lw-dubai-grid,
+    .lw-record-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .lw-dubai-grid figure,
+    .lw-record-card {
+      margin: 0;
+      border: 1px solid var(--lw-line);
+      background: #fffdf9;
+    }
+    .lw-dubai-grid figure { padding: 10px; }
+    .lw-dubai-grid img {
+      width: 100%;
+      height: 300px;
+      object-fit: contain;
+      background: #eee7dc;
+    }
+    .lw-dubai-grid figcaption {
+      padding: 12px 6px 4px;
+      color: var(--lw-muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .lw-timeline {
+      position: relative;
+      margin-top: 28px;
+    }
+    .lw-timeline-item {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 24px;
+      padding: 22px 0;
+      border-top: 1px solid var(--lw-line);
+    }
+    .lw-timeline-year {
+      color: var(--lw-gold);
+      font: 500 1.25rem/1.2 Georgia, serif;
+    }
+    .lw-timeline-item h3 {
+      margin: 0 0 6px;
+      color: var(--lw-navy);
+      font: 500 1.35rem/1.2 Georgia, serif;
+    }
+    .lw-timeline-item p {
+      margin: 0;
+      color: var(--lw-muted);
+      line-height: 1.75;
+    }
+    .lw-kalaratna {
+      margin: 28px 0;
+      padding: 28px 32px;
+      border-left: 3px solid var(--lw-gold);
+      background: #eee6d8;
+    }
+    .lw-kalaratna h3 {
+      margin: 0 0 8px;
+      color: var(--lw-navy);
+      font: 500 clamp(2rem, 4vw, 3.2rem)/1 Georgia, serif;
+    }
+    .lw-kalaratna p { margin: 0; color: var(--lw-muted); }
+    .lw-archive-toolbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto auto;
+      gap: 10px;
+      margin: 28px 0 24px;
+    }
+    .lw-search, .lw-select {
+      min-height: 48px;
+      width: 100%;
+      border: 1px solid var(--lw-line);
+      border-radius: 0;
+      background: #fffdf9;
+      color: var(--lw-ink);
+      padding: 10px 12px;
+    }
+    .lw-record-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lw-record-card { overflow: hidden; }
+    .lw-record-open {
+      width: 100%;
+      min-height: 0;
+      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+    }
+    .lw-record-image {
+      width: 100%;
+      height: 260px;
+      display: block;
+      object-fit: contain;
+      background: #eee7dc;
+    }
+    .lw-record-copy { padding: 18px; }
+    .lw-record-meta {
+      display: block;
+      min-height: 32px;
+      color: var(--lw-gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .lw-record-copy h3 {
+      margin: 4px 0 8px;
+      color: var(--lw-navy);
+      font: 500 1.35rem/1.15 Georgia, serif;
+    }
+    .lw-record-copy p {
+      margin: 0;
+      color: var(--lw-muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .lw-archive-status {
+      min-height: 24px;
+      margin: 12px 0 0;
+      color: var(--lw-muted);
+      font-size: 13px;
+    }
+    .lw-load-more {
+      display: block;
+      min-height: 48px;
+      margin: 28px auto 0;
+      padding: 12px 18px;
+      border: 1px solid var(--lw-navy);
+      background: transparent;
+      color: var(--lw-navy);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .lw-viewer {
+      width: min(1120px, calc(100% - 32px));
+      max-height: calc(100vh - 32px);
+      padding: 0;
+      border: 1px solid var(--lw-line);
+      background: #fffdf9;
+      color: var(--lw-ink);
+    }
+    .lw-viewer::backdrop { background: rgba(29, 49, 71, 0.88); }
+    .lw-viewer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--lw-line);
+    }
+    .lw-viewer-head h2 {
+      margin: 0;
+      color: var(--lw-navy);
+      font: 500 1.5rem/1.2 Georgia, serif;
+    }
+    .lw-viewer-close {
+      min-width: 48px;
+      min-height: 48px;
+      border: 1px solid var(--lw-line);
+      background: transparent;
+    }
+    .lw-viewer-stage {
+      height: min(68vh, 720px);
+      overflow: auto;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #eee7dc;
+    }
+    .lw-viewer-stage img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: none;
+      object-fit: contain;
+      transform-origin: center;
+    }
+    .lw-viewer-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 64px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--lw-line);
+    }
+    .lw-viewer-controls input { width: min(260px, 50vw); }
+    .lw-viewer-article {
+      margin-left: auto;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid var(--lw-gold);
+      color: var(--lw-navy);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 900px) {
+      .lw-intro { grid-template-columns: 1fr; }
+      .lw-portrait-grid { max-width: 680px; }
+      .lw-section-head { grid-template-columns: 160px minmax(0, 1fr); }
+      .lw-record-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lw-archive-toolbar { grid-template-columns: 1fr 1fr; }
+      .lw-search { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .life-work-page .lw-page { padding-top: 64px; }
+      .lw-intro { gap: 24px; }
+      .lw-title { font-size: clamp(3rem, 16vw, 4.8rem); }
+      .lw-portrait-grid { grid-template-columns: 1fr; }
+      .lw-portrait-grid img { max-height: 420px; }
+      .lw-tabs { margin-bottom: 36px; }
+      .lw-milestones { grid-template-columns: 1fr; }
+      .lw-milestone { border-right: 0; border-bottom: 1px solid var(--lw-line); }
+      .lw-milestone:last-child { border-bottom: 0; }
+      .lw-section-head { grid-template-columns: 1fr; gap: 14px; }
+      .lw-two-column, .lw-dubai-grid { grid-template-columns: 1fr; gap: 28px; }
+      .lw-timeline-item { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; }
+      .lw-archive-toolbar { grid-template-columns: 1fr; }
+      .lw-search { grid-column: auto; }
+      .lw-record-grid { grid-template-columns: 1fr; }
+      .lw-record-image { height: 320px; }
+      .lw-viewer-controls { align-items: stretch; flex-wrap: wrap; }
+      .lw-viewer-controls input { width: 100%; }
+      .lw-viewer-article { margin-left: 0; }
     }
   </style>
-<link rel="stylesheet" href="card-tilt.css">
-<link rel="stylesheet" href="curator-studio.css">
-<link rel="stylesheet" href="luxury-layout.css">
-<script src="artwork-numbers.js"></script>
+<link rel="stylesheet" href="machiraju-website-archive/archive-widget.css">
 </head>
-<body>
+<body class="life-work-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="site-header">
     <a class="brand" href="home.html" aria-label="Dr. Machiraju home">
-      <img class="brand-mark" src="https://i0.wp.com/drmachiraju.com/wp-content/uploads/2022/01/Machiraju-Logo-Medium.png?fit=500%2C350&ssl=1" alt="Dr. Machiraju logo">
+      <img class="brand-mark" src="https://i0.wp.com/drmachiraju.com/wp-content/uploads/2022/01/Machiraju-Logo-Medium.png?fit=500%2C350&amp;ssl=1" alt="Dr. Machiraju logo">
       <span class="brand-name">Dr. Machiraju</span>
     </a>
     <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
@@ -77,384 +439,416 @@
       <a class="nav-link" href="gallery.html">Gallery</a>
       <a class="nav-link" href="artworks.html">Artworks</a>
       <a class="nav-link" href="collect.html">Collect</a>
-      <a class="nav-link is-active" href="recognition.html" aria-current="page">Recognition</a>
+      <a class="nav-link is-active" href="recognition.html#professional" aria-current="page">Recognition</a>
       <a class="nav-link" href="about.html">About</a>
       <a class="nav-link nav-link--cta" href="contact.html">Contact</a>
     </nav>
   </header>
 
-  <main class="press-page" id="main">
+  <main class="lw-page" id="main">
     <div class="container">
-      <h1>Recognition</h1>
-      <p class="press-intro">A chronological view of the press coverage, exhibitions, certificates and photographs that mark Dr. Machiraju’s recognition.</p>
-      <section class="record-detail" id="record-detail" hidden aria-labelledby="record-detail-title"></section>
-      <div class="timeline" id="recognition-timeline" aria-label="Recognition timeline"></div>
+      <div class="lw-intro">
+        <div>
+          <p class="lw-kicker">Life &amp; Work</p>
+          <h1 class="lw-title">Life &amp; Work</h1>
+          <p class="lw-lead">A life devoted to medicine and art. Discover the person, the practice, and the achievements of Dr. Machiraju Ramachandra Rao.</p>
+        </div>
+        <div class="lw-portrait-grid" aria-label="Portrait and signature painting">
+          <figure>
+            <img src="assets/img/people/machiraju.png" alt="Portrait of Dr. Machiraju Ramachandra Rao" loading="eager">
+            <figcaption>Dr. Machiraju Ramachandra Rao</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/melakarta/Viswambhari.png" alt="Viswambhari, an oil painting from the Melakarta Raagalu series" loading="eager">
+            <figcaption>Viswambhari · Melakarta Raagalu · Oil on canvas</figcaption>
+          </figure>
+        </div>
+      </div>
 
-      <section class="profile-archive" aria-label="Artist Profile Archive" style="margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(0,0,0,0.12);">
-        <h2>Awards, Exhibitions &amp; Artist Profile</h2>
-        <p class="press-intro">Complete record of awards, exhibitions, recognition, education, and cultural contributions from Dr. Machiraju Ramachandra Rao’s Artist Profile.</p>
+      <div class="lw-tabs" role="tablist" aria-label="Life and work sections">
+        <button class="lw-tab" id="lw-tab-personal" type="button" role="tab" aria-controls="lw-panel-personal" aria-selected="true" data-tab="personal" tabindex="0">Personal Journey</button>
+        <button class="lw-tab" id="lw-tab-professional" type="button" role="tab" aria-controls="lw-panel-professional" aria-selected="false" data-tab="professional" tabindex="-1">Professional Work</button>
+      </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
-          <div>
-            <h3>Awards &amp; Honours</h3>
-            <ul style="line-height: 1.65; padding-left: 1.2rem;">
-              <li><strong>1969</strong> — First Prize, ‘The Snows of Yester Years’, Inter-Medical Collegiate Cultural Festival, Guntur</li>
-              <li><strong>1967–1973</strong> — First prizes in painting and sketching every year, Rangaraya Medical College</li>
-              <li><strong>1972</strong> — First Prize, ‘Revolt’, 7th All India Art Competition, Damarla Rama Rao Art Gallery</li>
-              <li><strong>1973</strong> — Best Outgoing Artist Award, Rangaraya Medical College</li>
-              <li><strong>1974</strong> — Best Exhibit Prize in Modern Styles, Cultural Federation, Kakinada</li>
-              <li><strong>1974</strong> — First Prize, JNTU College of Engineering, Kakinada</li>
-              <li><strong>1975</strong> — First Prize, Golden Jubilee Celebrations, Andhra University, Visakhapatnam</li>
-              <li><strong>1991</strong> — Title ‘Kalaratna’, conferred on District Formation Day by the then Health Minister of Andhra Pradesh, Sri Rosaiah</li>
-              <li><strong>2026</strong> — Runner-Up, Mazda Gallery 50 Online Show (selected for Calendar 2027)</li>
-              <li><strong>2026</strong> — Gold Certification, Manikarnika Art Gallery Online Show</li>
-            </ul>
+      <section class="lw-panel" id="lw-panel-personal" role="tabpanel" aria-labelledby="lw-tab-personal" data-panel="personal">
+        <div class="lw-section" id="personal-introduction">
+          <div class="lw-section-head">
+            <p class="lw-kicker">Personal Journey</p>
+            <div class="lw-prose">
+              <h2>Early life and introduction</h2>
+              <p>Dr. Machiraju began painting at the age of seven. His life and work connect painting with medicine, literature, music and community service.</p>
+              <p>He has described beauty as something the artist perceives and presents through colour. His own style has developed through independent observation and sustained practice.</p>
+            </div>
           </div>
+        </div>
+        <div class="lw-section" id="personal-education">
+          <div class="lw-section-head">
+            <p class="lw-kicker">Education &amp; Medicine</p>
+            <div class="lw-prose">
+              <h2>Education and medical background</h2>
+              <ul>
+                <li><strong>1964</strong> — SSLC, P.V.R.M. High School, Ongole; Pre-University, C.S.R. Sarma College, Ongole.</li>
+                <li><strong>1967–1973</strong> — M.B.B.S. and D.C.P. (Pathology), Rangaraya Medical College, Kakinada.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="lw-section" id="personal-literature">
+          <div class="lw-section-head">
+            <p class="lw-kicker">Literature &amp; Music</p>
+            <div class="lw-prose">
+              <h2>Poetry, writing and music</h2>
+              <div class="lw-two-column">
+                <div>
+                  <h3 class="lw-subhead">Literature</h3>
+                  <p>Short stories and poems; Pruchaka in Astavadhanams; a paper presented at Lakshadweep Sahitya Kala Akademi on Current Trends in Literature, with special reference to Telugu Literature.</p>
+                </div>
+                <div>
+                  <h3 class="lw-subhead">Music</h3>
+                  <p>Ghantasala songs and light music; association with Mangalampalli Balamurali Krishna.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lw-section" id="personal-life">
+          <div class="lw-section-head">
+            <p class="lw-kicker">Life Beyond the Studio</p>
+            <div class="lw-prose">
+              <h2>Community life and exhibition visits</h2>
+              <p>Existing photographs from the Dubai exhibition and gallery visits preserve moments of public display and family participation.</p>
+              <div class="lw-dubai-grid">
+                <figure><img src="assets/img/dubai/dubai-gallery-group.jpg" alt="Dr. Machiraju and family members beside large figurative canvases at a gallery" loading="lazy"><figcaption>Gallery walkthrough with family in front of large-format figurative works.</figcaption></figure>
+                <figure><img src="assets/img/dubai/dubai-exhibition-1.jpg" alt="Visitor beside framed works by Ramchandrarao Machiraju at the Dubai exhibition" loading="lazy"><figcaption>Framed works on paper presented at the Dubai exhibition.</figcaption></figure>
+                <figure><img src="assets/img/dubai/dubai-exhibition-family.jpg" alt="Family members at the Ramchandrarao Machiraju exhibition wall in Dubai" loading="lazy"><figcaption>Family visit at the Dubai exhibition showcase.</figcaption></figure>
+                <figure><img src="assets/img/dubai/dubai-exhibition-2.jpg" alt="Gallery visitor beside framed works in Dubai" loading="lazy"><figcaption>Exhibition installation view, Dubai.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <div>
-            <h3>Exhibitions</h3>
-            <ul style="line-height: 1.65; padding-left: 1.2rem;">
-              <li><strong>1969</strong> — First solo exhibition, District Library, Ongole</li>
-              <li><strong>1967–1970</strong> — Rangaraya Medical College, Kakinada</li>
-              <li><strong>1974</strong> — JNTU, Kakinada</li>
-              <li><strong>1975</strong> — Andhra University, Visakhapatnam</li>
-              <li><strong>1980</strong> — Rotarians of Ongole</li>
-              <li><strong>1988</strong> — State Doctors’ Conference, Ongole</li>
-              <li><strong>1992</strong> — Collectorate, Ongole</li>
-              <li><strong>1994</strong> — Kala Bhavan, Ravindra Bharati, Hyderabad</li>
-              <li><strong>1995</strong> — Kalamela, New Delhi</li>
-              <li><strong>1996</strong> — C.V. Sastry Memorial Society</li>
-              <li><strong>1998</strong> — Abburi Kalakendram, Visakhapatnam</li>
-              <li><strong>1998</strong> — England (Manchester, Cheshire, Wales, Liverpool)</li>
-              <li><strong>1999</strong> — State Writers’ Meet, Ongole</li>
-              <li><strong>2001</strong> — State Lions Meet, Kakinada</li>
-              <li><strong>2002</strong> — Rangaraya Medical College on the eve of TANA</li>
-              <li><strong>2005</strong> — Ambedkar Bhavan</li>
-              <li><strong>2024</strong> — International Art Show, Chitramayee State Art Gallery, Hyderabad (11–16 September)</li>
-            </ul>
+      <section class="lw-panel" id="lw-panel-professional" role="tabpanel" aria-labelledby="lw-tab-professional" data-panel="professional" hidden>
+        <nav class="lw-milestones" aria-label="Recognition milestones">
+          <button class="lw-milestone" type="button" data-milestone="1969" data-target="exhibitions"><span class="lw-milestone-year">1969</span><strong>First solo exhibition</strong><span>District Library, Ongole</span></button>
+          <button class="lw-milestone" type="button" data-milestone="1991" data-target="kalaratna"><span class="lw-milestone-year">1991</span><strong>Kalaratna</strong><span>District Formation Day</span></button>
+          <button class="lw-milestone" type="button" data-milestone="2026" data-target="recent-recognitions"><span class="lw-milestone-year">2026</span><strong>Recent recognitions</strong><span>Mazda Gallery and Manikarnika Art Gallery</span></button>
+        </nav>
+
+        <div class="lw-section" id="art-practice">
+          <div class="lw-section-head">
+            <p class="lw-kicker">Art Practice</p>
+            <div class="lw-prose">
+              <h2>Painting, colour and visual form</h2>
+              <p>The archive spans Indian classical music, devotion, abstract and figurative subjects, and the visual interpretation of the Melakarta ragas.</p>
+              <a class="lw-gallery-link" href="gallery.html">Explore the existing gallery →</a>
+            </div>
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
-          <div>
-            <h3>Recognition &amp; Painters’ Camps</h3>
-            <ul style="line-height: 1.65; padding-left: 1.2rem;">
-              <li><strong>1991</strong> — Presented the portrait ‘Light of India’ of Smt. Indira Gandhi to Sri Rajiv Gandhi at Ongole.</li>
-              <li><strong>Dr. Akkineni Nageswara Rao</strong>, veteran film artist, appreciated his ‘Devadas’ painting.</li>
-              <li><strong>Governor Sri Kona Prabhakara Rao</strong> appreciated a portrait at the Governor’s residence.</li>
-              <li><strong>Health Minister Sri Daggubati Venkateswara Rao</strong> visited and appreciated the 1988 exhibition at the State Doctors’ Conference, Ongole.</li>
-              <li><strong>Chief Minister Sri N. Janardhana Reddy</strong> appreciated a 1991 portrait.</li>
-              <li><strong>1992</strong> — National Level Painters’ Camp, Pondicherry — South Zone Cultural Centre, Chennai and Lalit Kala Akademi, Pondicherry.</li>
-              <li><strong>1996</strong> — All India Painters’ Camp, Hyderabad — by Surabhi Educational Society.</li>
-            </ul>
+        <div class="lw-section" id="exhibitions">
+          <div class="lw-section-head">
+            <p class="lw-kicker">Exhibitions &amp; Camps</p>
+            <div class="lw-prose">
+              <h2>Chronological exhibition record</h2>
+              <div class="lw-timeline">
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1969</div><div><h3>First solo exhibition</h3><p>District Library, Ongole.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1967–1970</div><div><h3>Rangaraya Medical College</h3><p>Kakinada.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1974</div><div><h3>JNTU</h3><p>Kakinada.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1975</div><div><h3>Andhra University</h3><p>Visakhapatnam.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1980</div><div><h3>Rotarians of Ongole</h3><p>Ongole.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1988</div><div><h3>State Doctors’ Conference</h3><p>Ongole.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1992</div><div><h3>Collectorate</h3><p>Ongole.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1994</div><div><h3>Kala Bhavan</h3><p>Ravindra Bharati, Hyderabad.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1995</div><div><h3>Kalamela</h3><p>New Delhi.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1996</div><div><h3>C.V. Sastry Memorial Society</h3><p>Exhibition record.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1998</div><div><h3>Abburi Kalakendram</h3><p>Visakhapatnam.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1998</div><div><h3>England</h3><p>Manchester, Cheshire, Wales and Liverpool.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1999</div><div><h3>State Writers’ Meet</h3><p>Ongole.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">2001</div><div><h3>State Lions Meet</h3><p>Kakinada.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">2002</div><div><h3>Rangaraya Medical College</h3><p>Exhibition on the eve of TANA.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">2005</div><div><h3>Ambedkar Bhavan</h3><p>Exhibition record.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">2024</div><div><h3>International Art Show</h3><p>Chitramayee State Art Gallery, Hyderabad, 11–16 September 2024.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1992</div><div><h3>National Level Painters’ Camp</h3><p>Pondicherry — South Zone Cultural Centre, Chennai and Lalit Kala Akademi.</p></div></article>
+                <article class="lw-timeline-item"><div class="lw-timeline-year">1996</div><div><h3>All India Painters’ Camp</h3><p>Hyderabad — Surabhi Educational Society.</p></div></article>
+              </div>
+            </div>
           </div>
+        </div>
 
-          <div>
-            <h3>Education, Literature, Music &amp; Service</h3>
-            <ul style="line-height: 1.65; padding-left: 1.2rem;">
-              <li><strong>Education (1964)</strong> — SSLC, P.V.R.M. High School, Ongole; Pre-University, C.S.R. Sarma College, Ongole.</li>
-              <li><strong>Education (1967–1973)</strong> — M.B.B.S. &amp; D.C.P. (Pathology), Rangaraya Medical College, Kakinada.</li>
-              <li><strong>Literature</strong> — Short stories and poems; Pruchaka in Astavadhanams; Paper presented at Lakshadweep Sahitya Kala Akademi on Current Trends in Literature, with special reference to Telugu Literature.</li>
-              <li><strong>Music</strong> — Ghantasala songs and light music; Association with Mangalampalli Balamurali Krishna.</li>
-              <li><strong>Service</strong> — Founder of ‘Picasso’ (2001); annual painting competitions and prizes for school students; Member of the five-member expert committee for the development of Alipiri, Tirumala Tirupati Devasthanams; Orthopaedic, blood donation and eye camps.</li>
-            </ul>
+        <div class="lw-section" id="kalaratna">
+          <div class="lw-section-head">
+            <p class="lw-kicker">Awards &amp; Honours</p>
+            <div class="lw-prose">
+              <div class="lw-kalaratna">
+                <h3>Kalaratna</h3>
+                <p>Conferred in 1991 on District Formation Day by the then Health Minister of Andhra Pradesh, Sri Rosaiah.</p>
+              </div>
+              <ul>
+                <li><strong>1969</strong> — First Prize, “The Snows of Yester Years”, Inter-Medical Collegiate Cultural Festival, Guntur.</li>
+                <li><strong>1967–1973</strong> — First prizes in painting and sketching every year at Rangaraya Medical College.</li>
+                <li><strong>1972</strong> — First Prize, “Revolt”, 7th All India Art Competition, Damarla Rama Rao Art Gallery.</li>
+                <li><strong>1973</strong> — Best Outgoing Artist Award, Rangaraya Medical College.</li>
+                <li><strong>1974</strong> — Best Exhibit Prize in Modern Styles, Cultural Federation, Kakinada.</li>
+                <li><strong>1974</strong> — First Prize, JNTU College of Engineering, Kakinada.</li>
+                <li><strong>1975</strong> — First Prize, Golden Jubilee Celebrations, Andhra University, Visakhapatnam.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="lw-section" id="recent-recognitions">
+          <div class="lw-section-head">
+            <p class="lw-kicker">2026 Recognitions</p>
+            <div class="lw-prose">
+              <h2>Recent public recognition</h2>
+              <ul>
+                <li>Runner-Up, Mazda Gallery 50 Online Show, selected for Calendar 2027.</li>
+                <li>Gold Certification, Manikarnika Art Gallery Online Show.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="lw-section" id="medical-service">
+          <div class="lw-section-head">
+            <p class="lw-kicker">Medical &amp; Community Service</p>
+            <div class="lw-prose">
+              <h2>Public and medical contributions</h2>
+              <p>Founder of “Picasso” in 2001; organiser of annual painting competitions and prizes for school students; member of the five-member expert committee for the development of Alipiri, Tirumala Tirupati Devasthanams; participation in orthopaedic, blood donation and eye camps.</p>
+              <p>Recognition in the archive also includes the 1990 AP Maheswari Co-operative Bank Certificate of Merit for service at an orthopaedically handicapped medical camp in Ongole.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lw-section" id="press-archive">
+          <div class="lw-section-head">
+            <p class="lw-kicker">Press Archive</p>
+            <div>
+              <h2>Certificates, features and photographs</h2>
+              <div class="lw-archive-toolbar" aria-label="Archive controls">
+                <input class="lw-search" id="lw-archive-search" type="search" placeholder="Search archive titles and descriptions" aria-label="Search archive">
+                <select class="lw-select" id="lw-year-filter" aria-label="Filter archive by year"><option value="all">All years</option></select>
+                <select class="lw-select" id="lw-sort" aria-label="Sort archive">
+                  <option value="desc">Newest first</option>
+                  <option value="asc">Oldest first</option>
+                </select>
+              </div>
+              <p class="lw-archive-status">“Archive” records are undated. Publication and event dates may differ; confirm details against the linked original scan.</p>
+              <p class="lw-archive-status" id="lw-archive-status" role="status" aria-live="polite"></p>
+              <div class="lw-record-grid" id="lw-record-grid"></div>
+              <button class="lw-load-more" id="lw-load-more" type="button">Load more</button>
+            </div>
           </div>
         </div>
       </section>
     </div>
-      <section class="dubai-gallery-section" aria-labelledby="dubai-gallery-heading" style="margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(36, 23, 52, 0.14);">
-        <p style="font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #62516d; margin: 0 0 0.4rem;">International Showcase</p>
-        <h2 id="dubai-gallery-heading" style="font-family: Georgia, serif; font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.25rem); margin: 0 0 0.75rem;">Dubai Exhibition &amp; Gallery Visits</h2>
-        <p style="max-width: 65ch; color: #4a3d55; margin: 0 0 1.75rem;">Family members and collectors visiting Dr. Machiraju Rama Chandra Rao’s exhibition showcase in Dubai.</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
-          <figure style="margin: 0; background: #fffdf9; border: 1px solid #decdbb; border-radius: 6px; overflow: hidden;">
-            <img src="assets/img/dubai/dubai-gallery-group.jpg" alt="Dr. Machiraju and family members in front of large figurative canvases at the gallery" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover;">
-            <figcaption style="padding: 0.85rem 1rem; font-size: 0.88rem; color: #4a3d55;">Gallery walkthrough with family in front of large-format figurative works.</figcaption>
-          </figure>
-          <figure style="margin: 0; background: #fffdf9; border: 1px solid #decdbb; border-radius: 6px; overflow: hidden;">
-            <img src="assets/img/dubai/dubai-exhibition-1.jpg" alt="Visitor in front of framed works by Ramchandrarao Machiraju at the Dubai exhibition" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover;">
-            <figcaption style="padding: 0.85rem 1rem; font-size: 0.88rem; color: #4a3d55;">Framed works on paper presented at the Dubai exhibition.</figcaption>
-          </figure>
-          <figure style="margin: 0; background: #fffdf9; border: 1px solid #decdbb; border-radius: 6px; overflow: hidden;">
-            <img src="assets/img/dubai/dubai-exhibition-family.jpg" alt="Family members visiting the Ramchandrarao Machiraju exhibition wall in Dubai" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover;">
-            <figcaption style="padding: 0.85rem 1rem; font-size: 0.88rem; color: #4a3d55;">Family visit at the Dubai exhibition showcase.</figcaption>
-          </figure>
-          <figure style="margin: 0; background: #fffdf9; border: 1px solid #decdbb; border-radius: 6px; overflow: hidden;">
-            <img src="assets/img/dubai/dubai-exhibition-2.jpg" alt="Gallery visitor standing beside framed works by Ramchandrarao Machiraju in Dubai" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover;">
-            <figcaption style="padding: 0.85rem 1rem; font-size: 0.88rem; color: #4a3d55;">Exhibition installation view, Dubai.</figcaption>
-          </figure>
-        </div>
-      </section>
-  </main>
+  
+<!-- Separated archive added below existing page content -->
+<section data-machiraju-archive></section>
+</main>
 
   <footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <a class="brand" href="home.html">
-        <span class="brand__mark" aria-hidden="true">M</span>
-        <span class="brand__text">
-          <span class="brand__name">Dr. Machiraju</span>
-          <span class="brand__sub">Digital Art Archive</span>
-        </span>
-      </a>
-      <p>
-        Design concept based on the public content of drmachiraju.com.
-        Images and text are used here for review only.
-      </p>
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="home.html"><span class="brand__mark" aria-hidden="true">M</span><span class="brand__text"><span class="brand__name">Dr. Machiraju</span><span class="brand__sub">Digital Art Archive</span></span></a>
+        <p>Design concept based on the public content of drmachiraju.com. Images and text are used here for review.</p>
+      </div>
+      <div><h3>Explore</h3><ul><li><a href="home.html">Home</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="artworks.html">Artworks</a></li><li><a href="collect.html">Collect</a></li><li><a href="recognition.html#professional">Recognition</a></li><li><a href="about.html">About Me</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h3>Source</h3><ul><li><a href="https://drmachiraju.com/about-me/" target="_blank" rel="noopener">Original About Me</a></li><li>18 collections</li><li>Ongole, Andhra Pradesh</li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="mailto:doctormachiraju@gmail.com">doctormachiraju@gmail.com</a></li><li><a href="tel:+918592232318">08592-232318</a></li><li><a href="tel:+919440676554">9440676554</a></li></ul></div>
     </div>
+    <div class="container footer-bottom"><span>© 2026 Dr. Machiraju Paintings</span><span class="footer-review">Digital Art Archive</span></div>
+  </footer>
 
-    <div>
-      <h3>Design review</h3>
-      <ul>
-        <li><a href="home.html">Home</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="artworks.html">Artworks</a></li>
-        <li><a href="collect.html">Collect</a></li>
-        <li><a href="recognition.html">Recognition</a></li>
-        <li><a href="about.html">About Me</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
+  <dialog class="lw-viewer" id="lw-viewer" aria-labelledby="lw-viewer-title">
+    <div class="lw-viewer-head">
+      <h2 id="lw-viewer-title">Archive record</h2>
+      <button class="lw-viewer-close" id="lw-viewer-close" type="button" aria-label="Close scan viewer">Close</button>
     </div>
-
-    <div>
-      <h3>Source</h3>
-      <ul>
-        <li>
-          <a href="https://drmachiraju.com/about-me/"
-             target="_blank" rel="noopener">Original About Me</a>
-        </li>
-        <li>18 collections</li>
-        <li>Ongole, Andhra Pradesh</li>
-      </ul>
+    <div class="lw-viewer-stage"><img id="lw-viewer-image" src="" alt=""></div>
+    <div class="lw-viewer-controls">
+      <label for="lw-viewer-zoom">Zoom</label>
+      <input id="lw-viewer-zoom" type="range" min="100" max="300" step="10" value="100">
+      <a class="lw-viewer-article" id="lw-viewer-article" href="#" target="_blank" rel="noopener">Open archive article</a>
     </div>
+  </dialog>
 
-    <div>
-      <h3>Contact</h3>
-      <ul>
-        <li>
-          <a href="mailto:doctormachiraju@gmail.com">doctormachiraju@gmail.com</a>
-        </li>
-        <li><a href="tel:+918592232318">08592-232318</a></li>
-        <li><a href="tel:+919440676554">9440676554</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="container footer-bottom">
-    <span>© 2026 Dr. Machiraju Paintings · Design preview</span>
-    <span class="footer-review">Approval required before publication</span>
-  </div>
-</footer>
   <script>
     (() => {
-      /* recognition-year-bar */
-      document.addEventListener('DOMContentLoaded', () => {
-        const normalize = text => text.trim().replace(/\s+/g, ' ');
-        const headings = [...document.querySelectorAll('main h2, main h3, main h4')];
-        const matches = milestones.map(milestone => ({
-          year: String(milestone.year).trim(),
-          heading: headings.find(heading =>
-            normalize(heading.textContent) === normalize(milestone.title))
-        }));
-
-        if (matches.length < 2 || matches.some(entry => !entry.heading)) {
-          console.warn('Recognition year bar: could not match the timeline headings.');
-          return;
-        }
-
-        // Find the timeline container and its individual entry elements.
-        let timeline = matches[0].heading.parentElement;
-        while (timeline && !matches.every(entry => timeline.contains(entry.heading))) {
-          timeline = timeline.parentElement;
-        }
-
-        const rows = matches.map(entry => {
-          let row = entry.heading;
-          while (row.parentElement !== timeline) row = row.parentElement;
-          return { year: entry.year, row };
-        });
-        if (new Set(rows.map(entry => entry.row)).size !== rows.length) {
-          console.warn('Recognition year bar: could not isolate the timeline entries.');
-          return;
-        }
-
-        const years = [...new Set(rows.map(entry => entry.year))]
-          .filter(year => /^\d{4}$/.test(year))
-          .sort((a, b) => Number(b) - Number(a));
-        if (!years.length) return;
-
-        const style = document.createElement('style');
-        style.textContent = `
-          #recognition-year-bar {
-            margin-block: 1.5rem 2rem;
-            padding: 1rem 1.25rem;
-            background: #f3ede2;
-            border-block: 1px solid #ded4c7;
-          }
-          #recognition-year-bar summary { cursor: pointer; font-weight: 600; }
-          #recognition-year-bar .year-options {
-            display: flex;
-            gap: .5rem;
-            overflow-x: auto;
-            padding: .75rem .25rem;
-          }
-          #recognition-year-bar button {
-            flex: 0 0 auto;
-            min-height: 44px;
-            padding: .45rem .85rem;
-            border: 1px solid #cbbfb0;
-            background: transparent;
-            color: inherit;
-            font: inherit;
-            cursor: pointer;
-          }
-          #recognition-year-bar button[aria-pressed="true"] {
-            background: #7a2d3a;
-            border-color: #7a2d3a;
-            color: white;
-          }
-          .recognition-year-filtered-out { display: none !important; }
-        `;
-        document.head.append(style);
-
-        const bar = document.createElement('details');
-        bar.id = 'recognition-year-bar';
-        bar.open = true;
-        const summary = document.createElement('summary');
-        summary.textContent = 'Filter by year';
-        const options = document.createElement('div');
-        options.className = 'year-options';
-        options.setAttribute('role', 'group');
-        options.setAttribute('aria-label', 'Recognition years');
-
-        for (const year of ['', ...years]) {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.textContent = year || 'All years';
-          button.setAttribute('aria-pressed', String(!year));
-          button.addEventListener('click', () => {
-            for (const option of options.children) {
-              option.setAttribute('aria-pressed', String(option === button));
-            }
-            for (const entry of rows) {
-              entry.row.classList.toggle(
-                'recognition-year-filtered-out', Boolean(year) && entry.year !== year
-              );
-            }
-          });
-          options.append(button);
-        }
-
-        bar.append(summary, options);
-        timeline.before(bar);
-      });
+      const page = document.querySelector(".life-work-page");
+      if (!page) return;
 
       const milestones = [
-        { year: "1981", source: "Anubhuti", title: "Anubhuti: A Study of Human Figures", id: "anubuthi", image: "assets/img/recognition/anubuthi.jpg", sentence: "Anubhuti featured Dr. Machiraju’s study of human figures for its expressive treatment of gesture and emotion." },
-        { year: "1989", source: "Telugu press", title: "Figures and Landscapes in Machiraju’s Paintings", id: "15-89", image: "assets/img/recognition/15-89.jpg", sentence: "A Telugu newspaper covered his figures and landscapes, highlighting the range of his visual language." },
-        { year: "1990", source: "AP Maheswari Co-operative Bank", title: "Certificate of Merit for Medical Service", id: "AP_Certificate", image: "assets/img/recognition/AP_Certificate.jpg", sentence: "The bank honored Dr. Machiraju for his service at an orthopaedically handicapped medical camp in Ongole." },
-        { year: "1990", source: "Telugu essay", title: "A Telugu Essay on Life and Art", id: "25-90", image: "assets/img/recognition/25-90.jpg", sentence: "A handwritten Telugu essay reflected on Dr. Machiraju’s creative process and the relationship between life and art." },
-        { year: "1991", source: "Telugu press", title: "Figures in Motion — A 1991 Feature", id: "23-91", image: "assets/img/recognition/23-91.jpg", sentence: "A 1991 newspaper feature recognized his expressive figures and the sense of movement in his paintings." },
-        { year: "1992", source: "Andhra Bhoomi", title: "Andhra Bhoomi Art Exhibition — 1992", id: "05-92", image: "assets/img/recognition/05-92.jpg", sentence: "Andhra Bhoomi covered Dr. Machiraju’s art exhibition, presenting his paintings to a wider regional audience." },
-        { year: "1992", source: "Prakasam press", title: "Exhibition and Conference in Prakasam", id: "PXL_20261211_052357627", image: "assets/img/recognition/PXL_20261211_052357627.jpg", sentence: "The Prakasam press documented his exhibition and conference, recognizing both his art and his public engagement." },
-        { year: "1994", source: "Andhra Jyothi", title: "Andhra Jyothi Profile — 1994", id: "PXL_20261211_052246171", image: "assets/img/recognition/PXL_20261211_052246171.jpg", sentence: "Andhra Jyothi profiled Dr. Machiraju’s life and work, bringing his paintings and artistic journey to readers." },
-        { year: "1994", source: "Telugu arts page", title: "Two Figures in Silhouette", id: "PXL_20261211_052327864", image: "assets/img/recognition/PXL_20261211_052327864.jpg", sentence: "A Telugu arts page highlighted his expressive silhouettes and his ability to create drama through form and contrast." },
-        { year: "1994", source: "Press article", title: "Dr. Machiraju’s Service to the Community", id: "Dr.Machiraju_seva", image: "assets/img/recognition/Dr.Machiraju_seva.jpg", sentence: "A press article recognized his community service and the public role he played as a medical professional." },
-        { year: "1996", source: "Telugu press", title: "A Telugu Press Portrait of Dr. Machiraju", id: "12-96", image: "assets/img/recognition/12-96.jpg", sentence: "A Telugu newspaper published an extended portrait of his work as an artist, physician and creative thinker." },
-        { year: "1996", source: "Telugu press", title: "The Artist’s Portrait and a Painted Figure", id: "28-96", image: "assets/img/recognition/28-96.jpg", sentence: "A 1996 press feature paired his portrait with a painted figure to introduce his career and visual style." },
-        { year: "1996", source: "Telugu arts page", title: "Four Illustrations on a Telugu Arts Page", id: "PXL_20261211_052214922", image: "assets/img/recognition/PXL_20261211_052214922.jpg", sentence: "A Telugu arts page presented four illustrations, showing the breadth of his subjects and creative themes." },
-        { year: "1996", source: "Newspaper feature", title: "A Painting Takes Shape", id: "A_painting_takes_shape", image: "assets/img/recognition/A_painting_takes_shape.jpg", sentence: "A newspaper feature documented his painting process, recognizing the discipline behind a work in progress." },
-        { year: "1997", source: "Telugu arts feature", title: "Colour, Form and the Human Figure", id: "23-97", image: "assets/img/recognition/23-97.jpg", sentence: "A Telugu arts feature examined how colour, form and the human figure shape his paintings." },
-        { year: "1998", source: "Telugu press", title: "Three Paintings in a Telugu Press Feature", id: "24-98", image: "assets/img/recognition/24-98.jpg", sentence: "A Telugu press feature presented three paintings and discussed the themes running through his work." },
-        { year: "1998", source: "Prakasam press", title: "Prakasam Press Feature — 1998", id: "25-98", image: "assets/img/recognition/25-98.jpg", sentence: "The Prakasam press published a personal feature about his paintings and artistic outlook." },
-        { year: "1998", source: "Exhibition report", title: "Visitors in Conversation at an Exhibition", id: "26-98", image: "assets/img/recognition/26-98.jpg", sentence: "An exhibition report showed visitors engaging with his paintings and recognized the public response to his work." },
-        { year: "1998", source: "Telugu profile", title: "A Profile Illustrated with Two Paintings", id: "27-98", image: "assets/img/recognition/27-98.jpg", sentence: "A Telugu profile illustrated his artistic journey with two paintings, connecting his life to his visual practice." },
-        { year: "1998", source: "Telugu newspaper", title: "The Artist and the Doctor", id: "artish_doc_26-98", image: "assets/img/recognition/artish_doc_26-98.jpg", sentence: "A newspaper feature recognized both sides of his identity: a devoted doctor and a committed artist." },
-        { year: "1998", source: "Prakasam press", title: "Kanche Raju and Machiraju in the Prakasam Press", id: "kanche_raju_manchiraju", image: "assets/img/recognition/kanche_raju_manchiraju.jpg", sentence: "The regional press placed his work within local cultural coverage and recognized his growing public profile." },
-        { year: "1998", source: "Telugu newspaper", title: "Machiraju’s Chariot: A Telugu Feature", id: "machiraju_rathalu", image: "assets/img/recognition/machiraju_rathalu.jpg", sentence: "A Telugu feature used a striking headline and figure drawing to introduce readers to his art." },
-        { year: "1998", source: "Press feature", title: "Presenting a Painting to Rajiv Gandhi", id: "rajiv_gandhi", image: "assets/img/recognition/rajiv_gandhi.jpg", sentence: "A press feature recorded his presentation of a painting to Rajiv Gandhi as a mark of artistic and public recognition." },
-        { year: "2001", source: "Congress press report", title: "Congress Leaders Welcome Rajiv Gandhi", id: "24-01", image: "assets/img/recognition/24-01.jpg", sentence: "A Congress press report recorded the Ongole welcome and Dr. Machiraju’s presentation of a painting to Rajiv Gandhi." },
-        { year: "2004", source: "Newspaper feature", title: "Art, Colour and the Creative Journey", id: "15-2004", image: "assets/img/recognition/15-2004.jpg", sentence: "A 2004 newspaper feature explored his long creative journey and the role of colour in his paintings." },
-        { year: "2006", source: "Press profile", title: "Dr. Machiraju: Artist and Doctor", id: "13", image: "assets/img/recognition/13.jpeg", sentence: "A press profile presented his dual life as a medical professional and painter, recognizing both paths." },
-        { year: "Archive", source: "Rangaraya Medical College alumni", title: "Rangaraya Medical College Alumni Felicitation", id: "3", image: "assets/img/recognition/3.jpeg", sentence: "The Rangaraya Medical College Old Students’ Association honored him for his contribution to the medical community." },
-        { year: "Archive", source: "Archive photograph", title: "Dr. Machiraju at His Desk", id: "PXL_20261211_052126650", image: "assets/img/recognition/PXL_20261211_052126650.jpg", sentence: "An archival photograph preserves the workspace where he developed his ideas and paintings." },
-        { year: "Archive", source: "Archive photograph", title: "Medical Camp and Felicitation", id: "14", image: "assets/img/recognition/14.jpeg", sentence: "A photographic record documents a medical camp and the felicitation he received for his service." },
-        { year: "Archive", source: "Swa", title: "Swa: A Telugu Arts Feature", id: "swa", image: "assets/img/recognition/swa.jpg", sentence: "Swa published a Telugu arts feature that presented his paintings and broader creative story." },
-        { year: "Archive", source: "Vibhavamga Prakasam", title: "Vibhavamga Prakasam: Life and Art", id: "vibhavamga_prakasham", image: "assets/img/recognition/vibhavamga_prakasham.jpg", sentence: "Vibhavamga Prakasam featured his life and art, recognizing the link between his medical career and painting." },
-        { year: "Archive", source: "Paintings and colour feature", title: "Paintings, Colour and Creative Expression", id: "PXL_20261211_052315555", image: "assets/img/recognition/PXL_20261211_052315555.jpg", sentence: "A Telugu arts feature explored his use of colour and creative expression through several reproduced works." }
+        { year: "1981", source: "Anubhuti", title: "Anubhuti: A Study of Human Figures", id: "anubuthi", image: "assets/img/recognition/anubuthi.jpg", description: "Anubhuti featured Dr. Machiraju’s study of human figures for its expressive treatment of gesture and emotion." },
+        { year: "1989", source: "Telugu press", title: "Figures and Landscapes in Machiraju’s Paintings", id: "15-89", image: "assets/img/recognition/15-89.jpg", description: "A Telugu newspaper covered his figures and landscapes, highlighting the range of his visual language." },
+        { year: "1990", source: "AP Maheswari Co-operative Bank", title: "Certificate of Merit for Medical Service", id: "AP_Certificate", image: "assets/img/recognition/AP_Certificate.jpg", description: "The bank honored Dr. Machiraju for his service at an orthopaedically handicapped medical camp in Ongole." },
+        { year: "1990", source: "Telugu essay", title: "A Telugu Essay on Life and Art", id: "25-90", image: "assets/img/recognition/25-90.jpg", description: "A handwritten Telugu essay reflected on Dr. Machiraju’s creative process and the relationship between life and art." },
+        { year: "1991", source: "Telugu press", title: "Figures in Motion — A 1991 Feature", id: "23-91", image: "assets/img/recognition/23-91.jpg", description: "A 1991 newspaper feature recognized his expressive figures and the sense of movement in his paintings." },
+        { year: "1992", source: "Andhra Bhoomi", title: "Andhra Bhoomi Art Exhibition — 1992", id: "05-92", image: "assets/img/recognition/05-92.jpg", description: "Andhra Bhoomi covered Dr. Machiraju’s art exhibition, presenting his paintings to a wider regional audience." },
+        { year: "1992", source: "Prakasam press", title: "Exhibition and Conference in Prakasam", id: "PXL_20261211_052357627", image: "assets/img/recognition/PXL_20261211_052357627.jpg", description: "The Prakasam press documented his exhibition and conference, recognizing both his art and his public engagement." },
+        { year: "1994", source: "Andhra Jyothi", title: "Andhra Jyothi Profile — 1994", id: "PXL_20261211_052246171", image: "assets/img/recognition/PXL_20261211_052246171.jpg", description: "Andhra Jyothi profiled Dr. Machiraju’s life and work, bringing his paintings and artistic journey to readers." },
+        { year: "1994", source: "Telugu arts page", title: "Two Figures in Silhouette", id: "PXL_20261211_052327864", image: "assets/img/recognition/PXL_20261211_052327864.jpg", description: "A Telugu arts page highlighted his expressive silhouettes and his ability to create drama through form and contrast." },
+        { year: "1994", source: "Press article", title: "Dr. Machiraju’s Service to the Community", id: "Dr.Machiraju_seva", image: "assets/img/recognition/Dr.Machiraju_seva.jpg", description: "A press article recognized his community service and the public role he played as a medical professional." },
+        { year: "1996", source: "Telugu press", title: "A Telugu Press Portrait of Dr. Machiraju", id: "12-96", image: "assets/img/recognition/12-96.jpg", description: "A Telugu newspaper published an extended portrait of his work as an artist, physician and creative thinker." },
+        { year: "1996", source: "Telugu press", title: "The Artist’s Portrait and a Painted Figure", id: "28-96", image: "assets/img/recognition/28-96.jpg", description: "A 1996 press feature paired his portrait with a painted figure to introduce his career and visual style." },
+        { year: "1996", source: "Telugu arts page", title: "Four Illustrations on a Telugu Arts Page", id: "PXL_20261211_052214922", image: "assets/img/recognition/PXL_20261211_052214922.jpg", description: "A Telugu arts page presented four illustrations, showing the breadth of his subjects and creative themes." },
+        { year: "1996", source: "Newspaper feature", title: "A Painting Takes Shape", id: "A_painting_takes_shape", image: "assets/img/recognition/A_painting_takes_shape.jpg", description: "A newspaper feature documented his painting process, recognizing the discipline behind a work in progress." },
+        { year: "1997", source: "Telugu arts feature", title: "Colour, Form and the Human Figure", id: "23-97", image: "assets/img/recognition/23-97.jpg", description: "A Telugu arts feature examined how colour, form and the human figure shape his paintings." },
+        { year: "1998", source: "Telugu press", title: "Three Paintings in a Telugu Press Feature", id: "24-98", image: "assets/img/recognition/24-98.jpg", description: "A Telugu press feature presented three paintings and discussed the themes running through his work." },
+        { year: "1998", source: "Prakasam press", title: "Prakasam Press Feature — 1998", id: "25-98", image: "assets/img/recognition/25-98.jpg", description: "The Prakasam press published a personal feature about his paintings and artistic outlook." },
+        { year: "1998", source: "Exhibition report", title: "Visitors in Conversation at an Exhibition", id: "26-98", image: "assets/img/recognition/26-98.jpg", description: "An exhibition report showed visitors engaging with his paintings and recognized the public response to his work." },
+        { year: "1998", source: "Telugu profile", title: "A Profile Illustrated with Two Paintings", id: "27-98", image: "assets/img/recognition/27-98.jpg", description: "A Telugu profile illustrated his artistic journey with two paintings, connecting his life to his visual practice." },
+        { year: "1998", source: "Telugu newspaper", title: "The Artist and the Doctor", id: "artish_doc_26-98", image: "assets/img/recognition/artish_doc_26-98.jpg", description: "A newspaper feature recognized both sides of his identity: a devoted doctor and a committed artist." },
+        { year: "1998", source: "Prakasam press", title: "Kanche Raju and Machiraju in the Prakasam Press", id: "kanche_raju_manchiraju", image: "assets/img/recognition/kanche_raju_manchiraju.jpg", description: "The regional press placed his work within local cultural coverage and recognized his growing public profile." },
+        { year: "1998", source: "Telugu newspaper", title: "Machiraju’s Chariot: A Telugu Feature", id: "machiraju_rathalu", image: "assets/img/recognition/machiraju_rathalu.jpg", description: "A Telugu feature used a striking headline and figure drawing to introduce readers to his art." },
+        { year: "1998", source: "Press feature", title: "Presenting a Painting to Rajiv Gandhi", id: "rajiv_gandhi", image: "assets/img/recognition/rajiv_gandhi.jpg", description: "A press feature recorded his presentation of a painting to Rajiv Gandhi as a mark of artistic and public recognition." },
+        { year: "2001", source: "Congress press report", title: "Congress Leaders Welcome Rajiv Gandhi", id: "24-01", image: "assets/img/recognition/24-01.jpg", description: "A Congress press report recorded the Ongole welcome and Dr. Machiraju’s presentation of a painting to Rajiv Gandhi." },
+        { year: "2004", source: "Newspaper feature", title: "Art, Colour and the Creative Journey", id: "15-2004", image: "assets/img/recognition/15-2004.jpg", description: "A 2004 newspaper feature explored his long creative journey and the role of colour in his paintings." },
+        { year: "2006", source: "Press profile", title: "Dr. Machiraju: Artist and Doctor", id: "13", image: "assets/img/recognition/13.jpeg", description: "A press profile presented his dual life as a medical professional and painter, recognizing both paths." },
+        { year: "Archive", source: "Rangaraya Medical College alumni", title: "Rangaraya Medical College Alumni Felicitation", id: "3", image: "assets/img/recognition/3.jpeg", description: "The Rangaraya Medical College Old Students’ Association honored him for his contribution to the medical community." },
+        { year: "Archive", source: "Archive photograph", title: "Dr. Machiraju at His Desk", id: "PXL_20261211_052126650", image: "assets/img/recognition/PXL_20261211_052126650.jpg", description: "An archival photograph preserves the workspace where he developed his ideas and paintings." },
+        { year: "Archive", source: "Archive photograph", title: "Medical Camp and Felicitation", id: "14", image: "assets/img/recognition/14.jpeg", description: "A photographic record documents a medical camp and the felicitation he received for his service." },
+        { year: "Archive", source: "Swa", title: "Swa: A Telugu Arts Feature", id: "swa", image: "assets/img/recognition/swa.jpg", description: "Swa published a Telugu arts feature that presented his paintings and broader creative story." },
+        { year: "Archive", source: "Vibhavamga Prakasam", title: "Vibhavamga Prakasam: Life and Art", id: "vibhavamga_prakasham", image: "assets/img/recognition/vibhavamga_prakasham.jpg", description: "Vibhavamga Prakasam featured his life and art, recognizing the link between his medical career and painting." },
+        { year: "Archive", source: "Paintings and colour feature", title: "Paintings, Colour and Creative Expression", id: "PXL_20261211_052315555", image: "assets/img/recognition/PXL_20261211_052315555.jpg", description: "A Telugu arts feature explored his use of colour and creative expression through several reproduced works." }
       ];
 
-      const timeline = document.getElementById("recognition-timeline");
-      const recordDetail = document.getElementById("record-detail");
-      const recordId = new URLSearchParams(window.location.search).get("record");
-
-      if (recordId) {
-        const selected = milestones.find((milestone) => milestone.id === recordId);
-        if (selected) {
-          recordDetail.hidden = false;
-          recordDetail.innerHTML =
-            '<figure class="record-detail-media">' +
-              '<img src="' + selected.image + '" alt="' + selected.title + '">' +
-            '</figure>' +
-            '<div class="record-detail-copy">' +
-              '<span class="record-detail-date">' + selected.year + ' · ' + selected.source + '</span>' +
-              '<h2 id="record-detail-title">' + selected.title + '</h2>' +
-              '<p>' + selected.sentence + '</p>' +
-              '<a class="record-detail-link" href="recognition-article.html?id=' +
-                encodeURIComponent(selected.id) + '">View full scan / photograph →</a>' +
-            '</div>';
-          window.setTimeout(function () {
-            recordDetail.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 100);
+      const tabs = [...page.querySelectorAll("[data-tab]")];
+      const panels = [...page.querySelectorAll("[data-panel]")];
+      function selectTab(name, updateUrl = true) {
+        tabs.forEach(tab => {
+          const active = tab.dataset.tab === name;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach(panel => { panel.hidden = panel.dataset.panel !== name; });
+        if (updateUrl) {
+          history.pushState({ tab: name }, "", "#"+name);
         }
       }
-
-      milestones.forEach((milestone) => {
-        const item = document.createElement("article");
-        item.className = "timeline-item";
-
-        const year = document.createElement("div");
-        year.className = "timeline-year";
-        year.textContent = milestone.year;
-
-        const media = document.createElement("figure");
-        media.className = "timeline-media";
-        const mediaLink = document.createElement("a");
-        mediaLink.href = `recognition-article.html?id=${encodeURIComponent(milestone.id)}`;
-        mediaLink.setAttribute("aria-label", `View ${milestone.title}`);
-        const image = document.createElement("img");
-        image.src = milestone.image;
-        image.alt = milestone.title;
-        image.loading = "lazy";
-        image.decoding = "async";
-        mediaLink.append(image);
-        media.append(mediaLink);
-
-        const copy = document.createElement("div");
-        copy.className = "timeline-copy";
-        const source = document.createElement("span");
-        source.className = "timeline-source";
-        source.textContent = milestone.source;
-        const title = document.createElement("h2");
-        title.textContent = milestone.title;
-        const sentence = document.createElement("p");
-        sentence.textContent = milestone.sentence;
-        const link = document.createElement("a");
-        link.className = "timeline-link";
-        link.href = `recognition-article.html?id=${encodeURIComponent(milestone.id)}`;
-        link.textContent = "View full scan →";
-        copy.append(source, title, sentence, link);
-
-        item.append(year, media, copy);
-        timeline.append(item);
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectTab(tab.dataset.tab));
+        tab.addEventListener("keydown", event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          let next = index;
+          if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+          if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === "Home") next = 0;
+          if (event.key === "End") next = tabs.length - 1;
+          tabs[next].focus();
+          selectTab(tabs[next].dataset.tab);
+        });
       });
+      function hashTab() {
+        const hash = location.hash.replace("#", "");
+        selectTab(hash === "personal" ? "personal" : "professional", false);
+      }
+      hashTab();
+      window.addEventListener("popstate", hashTab);
+      window.addEventListener("hashchange", hashTab);
+
+      page.querySelectorAll("[data-milestone]").forEach(button => {
+        button.addEventListener("click", () => {
+          selectTab("professional", true);
+          const target = document.getElementById(button.dataset.target);
+          if (target) target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        });
+      });
+
+      const grid = document.getElementById("lw-record-grid");
+      const yearFilter = document.getElementById("lw-year-filter");
+      const sort = document.getElementById("lw-sort");
+      const search = document.getElementById("lw-archive-search");
+      const loadMore = document.getElementById("lw-load-more");
+      const status = document.getElementById("lw-archive-status");
+      let visibleCount = 6;
+
+      [...new Set(milestones.map(item => /^\d{4}$/.test(item.year) ? item.year : "undated"))]
+        .sort((a, b) => a === "undated" ? 1 : b === "undated" ? -1 : Number(b) - Number(a))
+        .forEach(year => {
+          const option = document.createElement("option");
+          option.value = year;
+          option.textContent = year === "undated" ? "Undated" : year;
+          yearFilter.append(option);
+        });
+
+      function filteredRecords() {
+        const query = search.value.trim().toLowerCase();
+        const year = yearFilter.value;
+        const records = milestones.filter(item => {
+          const undated = !/^\d{4}$/.test(item.year);
+          if (year !== "all" && (year === "undated" ? !undated : item.year !== year)) return false;
+          if (!query) return true;
+          return [item.title, item.source, item.description, item.year].some(value => String(value).toLowerCase().includes(query));
+        });
+        return records.sort((a, b) => {
+          const ay = /^\d{4}$/.test(a.year) ? Number(a.year) : -1;
+          const by = /^\d{4}$/.test(b.year) ? Number(b.year) : -1;
+          return sort.value === "asc" ? ay - by : by - ay;
+        });
+      }
+      function renderArchive() {
+        const records = filteredRecords();
+        grid.innerHTML = "";
+        records.slice(0, visibleCount).forEach(record => {
+          const card = document.createElement("article");
+          card.className = "lw-record-card";
+          const publication = record.year === "Archive" ? "Undated" : record.year;
+          card.innerHTML =
+            '<button class="lw-record-open" type="button" data-record="' + record.id + '" aria-label="Open scan: ' + record.title.replace(/"/g, "&quot;") + '">' +
+              '<img class="lw-record-image" src="' + record.image + '" alt="' + record.title.replace(/"/g, "&quot;") + '" loading="lazy" decoding="async">' +
+              '<div class="lw-record-copy"><span class="lw-record-meta">' + record.source + ' · ' + publication + '</span>' +
+              '<h3>' + record.title + '</h3><p>' + record.description + '</p></div></button>';
+          grid.append(card);
+        });
+        status.textContent = records.length ? "Showing " + Math.min(visibleCount, records.length) + " of " + records.length + " archive records" : "No archive records match this filter.";
+        loadMore.hidden = visibleCount >= records.length;
+        grid.querySelectorAll("[data-record]").forEach(button => {
+          button.addEventListener("click", () => openViewer(milestones.find(record => record.id === button.dataset.record), button));
+        });
+      }
+      [search, yearFilter, sort].forEach(control => control.addEventListener(control === search ? "input" : "change", () => { visibleCount = 6; renderArchive(); }));
+      loadMore.addEventListener("click", () => { visibleCount += 6; renderArchive(); });
+
+      const viewer = document.getElementById("lw-viewer");
+      const viewerTitle = document.getElementById("lw-viewer-title");
+      const viewerImage = document.getElementById("lw-viewer-image");
+      const viewerZoom = document.getElementById("lw-viewer-zoom");
+      const viewerArticle = document.getElementById("lw-viewer-article");
+      const viewerClose = document.getElementById("lw-viewer-close");
+      let viewerReturnFocus = null;
+      function openViewer(record, trigger) {
+        viewerReturnFocus = trigger;
+        viewerTitle.textContent = record.title;
+        viewerImage.src = record.image;
+        viewerImage.alt = record.title;
+        viewerZoom.value = "100";
+        viewerImage.style.width = "100%";
+        viewerArticle.href = "recognition-article.html?id=" + encodeURIComponent(record.id);
+        viewer.showModal();
+        viewerClose.focus();
+      }
+      viewerZoom.addEventListener("input", () => {
+        viewerImage.style.width = viewerZoom.value + "%";
+      });
+      function closeViewer() {
+        if (!viewer.open) return;
+        viewer.close();
+        if (viewerReturnFocus) viewerReturnFocus.focus();
+      }
+      viewerClose.addEventListener("click", closeViewer);
+      viewer.addEventListener("cancel", event => { event.preventDefault(); closeViewer(); });
+      viewer.addEventListener("click", event => {
+        if (event.target === viewer) closeViewer();
+      });
+      renderArchive();
     })();
   </script>
-  <script src="app.js"></script>
-  <script src="site-search.js"></script>
-  <script src="card-tilt.js"></script>
-<!-- Curator Studio disabled -->
-<script src="luxury-layout.js"></script>
-<script src="navigation-repair.js"></script>
+  <script src="navigation-repair.js"></script>
+
+<script src="machiraju-website-archive/archive-data.js"></script>
+<script src="machiraju-website-archive/archive-widget.js"></script>
 </body>
 </html>

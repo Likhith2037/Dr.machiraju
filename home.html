@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="luxury-gallery.css">
   <link rel="stylesheet" href="home.css">
   <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="card-tilt.css">
@@ -63,6 +64,53 @@
             <button type="button" id="hero-carousel-next" aria-label="Next painting">→</button>
           </div>
         </figure>
+      </div>
+    </section>
+
+    <section class="studio-story" aria-labelledby="studio-story-title">
+      <div class="container">
+        <div class="studio-story__header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span>Artist in motion</span></p>
+            <h2 id="studio-story-title">A lifetime shaped by art</h2>
+          </div>
+          <div class="studio-story__controls" aria-label="Studio story scenes">
+            <button class="studio-story__tab is-active" type="button" data-studio-stage="welcome" aria-pressed="true">
+              <span>01</span> Welcome
+            </button>
+            <button class="studio-story__tab" type="button" data-studio-stage="collection" aria-pressed="false">
+              <span>02</span> Collection
+            </button>
+            <button class="studio-story__tab" type="button" data-studio-stage="philosophy" aria-pressed="false">
+              <span>03</span> Philosophy
+            </button>
+            <button class="studio-story__tab" type="button" data-studio-stage="inquiry" aria-pressed="false">
+              <span>04</span> Exhibition
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-story__stage" id="studio-story-stage" data-stage="welcome" aria-live="polite">
+          <div class="studio-story__art" aria-hidden="true">
+            <span class="studio-story__brush studio-story__brush--one"></span>
+            <span class="studio-story__brush studio-story__brush--two"></span>
+            <span class="studio-story__monogram">M</span>
+          </div>
+          <div class="studio-story__portrait">
+            <img src="assets/img/people/machiraju.png" alt="Dr. Machiraju in the artist studio">
+          </div>
+          <div class="studio-story__copy">
+            <p class="studio-story__kicker" id="studio-story-kicker">The studio</p>
+            <h3 id="studio-story-heading">Welcome to the world of Dr. Machiraju</h3>
+            <p id="studio-story-text">A creative practice shaped by music, memory, devotion and a lifelong devotion to the painted image.</p>
+            <a class="btn btn-primary" id="studio-story-link" href="gallery.html">View the collection</a>
+          </div>
+          <div class="studio-story__metrics" id="studio-story-metrics" hidden>
+            <article><strong>18</strong><span>Collections</span></article>
+            <article><strong>72</strong><span>Melakarta works</span></article>
+            <article><strong>7</strong><span>Began painting at age</span></article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -229,11 +277,82 @@
   </div>
 
   <div class="container footer-bottom">
-    <span>© 2026 Dr. Machiraju Paintings · Design preview</span>
-    <span class="footer-review">Approval required before publication</span>
+    <span>© 2026 Dr. Machiraju Paintings</span>
+    <span class="footer-review">Digital Art Archive</span>
   </div>
 </footer>
   <script src="app.js"></script>
+<script>
+  (() => {
+    const stages = {
+      welcome: {
+        kicker: "The studio",
+        heading: "Welcome to the world of Dr. Machiraju",
+        text: "A creative practice shaped by music, memory, devotion and a lifelong devotion to the painted image.",
+        link: "gallery.html",
+        label: "View the collection"
+      },
+      collection: {
+        kicker: "Gallery & expertise",
+        heading: "Explore the works across 18 collections",
+        text: "From the 72 Melakarta ragas to devotional, abstract and figurative paintings, every work offers a distinct visual language.",
+        link: "gallery.html",
+        label: "Open the gallery"
+      },
+      philosophy: {
+        kicker: "Creative philosophy",
+        heading: "Where memory becomes visual form",
+        text: "Indian classical music, spiritual inquiry and the observation of everyday beauty guide a lifetime of painting.",
+        link: "about.html",
+        label: "Meet the artist"
+      },
+      inquiry: {
+        kicker: "Exhibition & contact",
+        heading: "Discover a work or begin a conversation",
+        text: "Browse the catalogue, enquire about an artwork or request information about exhibitions and commissions.",
+        link: "contact.html",
+        label: "Make an enquiry"
+      }
+    };
+
+    const stage = document.getElementById("studio-story-stage");
+    const kicker = document.getElementById("studio-story-kicker");
+    const heading = document.getElementById("studio-story-heading");
+    const text = document.getElementById("studio-story-text");
+    const link = document.getElementById("studio-story-link");
+    const metrics = document.getElementById("studio-story-metrics");
+    const tabs = [...document.querySelectorAll("[data-studio-stage]")];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function showStage(name) {
+      const scene = stages[name];
+      if (!scene) return;
+
+      tabs.forEach(tab => {
+        const active = tab.dataset.studioStage === name;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-pressed", String(active));
+      });
+
+      stage.dataset.stage = name;
+      metrics.hidden = name !== "collection";
+      kicker.textContent = scene.kicker;
+      heading.textContent = scene.heading;
+      text.textContent = scene.text;
+      link.href = scene.link;
+      link.textContent = scene.label;
+
+      if (!reducedMotion.matches) {
+        stage.animate(
+          [{ filter: "brightness(.96)", transform: "scale(.995)" }, { filter: "brightness(1)", transform: "scale(1)" }],
+          { duration: 520, easing: "cubic-bezier(.22,1,.36,1)" }
+        );
+      }
+    }
+
+    tabs.forEach(tab => tab.addEventListener("click", () => showStage(tab.dataset.studioStage)));
+  })();
+</script>
   <script>
     (() => {
       const paintings = [

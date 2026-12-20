@@ -23,3 +23,9 @@ Desktop.ini
 
 # Logs
 *.log
+
+# Eleventy output
+_site/
+
+# Local-only editor and private maintenance files
+_local/

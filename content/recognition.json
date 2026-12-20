@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "year": "1990",
+      "type": "Certificate",
+      "title": "Certificate of Merit for Medical Service",
+      "source": "AP Maheswari Co-operative Bank",
+      "image": "assets/img/recognition/AP_Certificate.jpg",
+      "verified": true
+    },
+    {
+      "year": "1992",
+      "type": "Exhibition",
+      "title": "Andhra Bhoomi Art Exhibition",
+      "source": "Andhra Bhoomi",
+      "image": "assets/img/recognition/05-92.jpg",
+      "verified": true
+    }
+  ]
+}

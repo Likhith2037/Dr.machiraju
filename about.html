@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="about.css?v=2">
+  <link rel="stylesheet" href="luxury-gallery.css">
   <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="card-tilt.css">
 <link rel="stylesheet" href="curator-studio.css">
@@ -18,7 +19,6 @@
 </head>
 <body data-page="about">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="preview-banner"><strong>Design preview</strong> · For review and approval only · Not for publication</div>
 
     <header class="site-header" id="site-header">
     <a class="brand" href="home.html" aria-label="Dr. Machiraju home">
@@ -48,10 +48,15 @@
         <span class="eyebrow">Indispensables in aesthetics</span>
         <h1>Dr. Machiraju</h1>
         <p class="lead">Painter, poet and pathologist — an artist of the inner world, based in Ongole, Andhra Pradesh. He began painting at the age of seven.</p>
+        <div class="about-tabs" role="tablist" aria-label="Artist profile sections">
+          <button class="about-tab" id="tab-personal" type="button" role="tab" aria-controls="panel-personal" aria-selected="true" data-about-tab="personal">Personal Journey</button>
+          <button class="about-tab" id="tab-artistic" type="button" role="tab" aria-controls="panel-artistic" aria-selected="false" data-about-tab="artistic">Artistic Journey</button>
+          <button class="about-tab" id="tab-recognition" type="button" role="tab" aria-controls="panel-recognition" aria-selected="false" data-about-tab="recognition">Recognition</button>
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section about-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal" data-about-panel="personal">
       <div class="container split">
         <div class="split__media reveal"><img src="assets/img/people/machiraju.png" alt="Dr. Machiraju, artist" loading="lazy"></div>
         <div class="split__body reveal">
@@ -66,9 +71,9 @@
       </div>
     </section>
 
-    <section class="section section--tint">
+    <section class="section section--tint about-panel" id="panel-artistic" role="tabpanel" aria-labelledby="tab-artistic" data-about-panel="artistic" hidden>
       <div class="container">
-        <div class="section-head reveal"><div><span class="eyebrow">A life in colour</span><h2>Achievements</h2></div><p>Biography text is drawn from the artist's published About Me page and will be edited for final approval.</p></div>
+        <div class="section-head reveal"><div><span class="eyebrow">A life in colour</span><h2>Artistic Practice</h2></div><p>A career shaped by music, visual form and public recognition.</p></div>
         <div class="guide-grid">
           <article class="guide-card reveal"><h3>Exhibitions</h3><p>Conducted many solo art exhibitions in India and abroad. Attended numerous all-Indian painters' camps.</p></article>
           <article class="guide-card reveal"><h3>Collections</h3><p>Paintings have decorated the walls of prime ministers, presidents, chief ministers, industrialists, great poets, musicians and other celebrities.</p></article>
@@ -80,11 +85,53 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section about-panel" id="panel-artistic-personal" role="tabpanel" aria-labelledby="tab-personal" data-about-panel="personal" hidden>
       <div class="container quote-band reveal">
         <span class="eyebrow">From the artist's writing</span>
         <blockquote>“It is nothing but an illusion — invading and catapulting one into the world of the subconscious culminated in the superconscious.”</blockquote>
         <cite>Dr. Machiraju</cite>
+      </div>
+    </section>
+
+    <section class="section about-panel" id="panel-recognition" role="tabpanel" aria-labelledby="tab-recognition" data-about-panel="recognition" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Recognition</span>
+            <h2>Exhibitions, honours and press</h2>
+          </div>
+          <p>Verified records are presented separately from the personal biography and remain open to confirmation as original documents are supplied.</p>
+        </div>
+        <div class="recognition-summary">
+          <article>
+            <h3>Exhibitions</h3>
+            <p>Solo exhibitions and participation in painters’ camps are documented in the Recognition archive.</p>
+            <p><a class="text-link" href="recognition.html">View chronological records →</a></p>
+          </article>
+          <article>
+            <h3>Awards &amp; press</h3>
+            <p>Certificates, newspaper features and event photographs are presented with their source and year when confirmed.</p>
+            <p><a class="text-link" href="recognition.html">Browse recognition →</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-panel" aria-labelledby="personal-background-title" data-about-panel="personal" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Personal Background</span>
+            <h2 id="personal-background-title">Education, Literature, Music &amp; Service</h2>
+          </div>
+        </div>
+        <ul style="line-height: 1.75; padding-left: 1.25rem; max-width: 72ch;">
+          <li><strong>Education (1964)</strong> — SSLC, P.V.R.M. High School, Ongole; Pre-University, C.S.R. Sarma College, Ongole.</li>
+          <li><strong>Education (1967–1973)</strong> — M.B.B.S. &amp; D.C.P. (Pathology), Rangaraya Medical College, Kakinada.</li>
+          <li><strong>Literature</strong> — Short stories and poems; Pruchaka in Astavadhanams; Paper presented at Lakshadweep Sahitya Kala Akademi on Current Trends in Literature, with special reference to Telugu Literature.</li>
+          <li><strong>Music</strong> — Ghantasala songs and light music; Association with Mangalampalli Balamurali Krishna.</li>
+          <li><strong>Service</strong> — Founder of ‘Picasso’ (2001); annual painting competitions and prizes for school students; Member of the five-member expert committee for the development of Alipiri, Tirumala Tirupati Devasthanams; Orthopaedic, blood donation and eye camps.</li>
+        </ul>
       </div>
     </section>
 
@@ -145,6 +192,37 @@
 
 <script>
   (() => {
+    const tabs = [...document.querySelectorAll("[data-about-tab]")];
+    const panels = [...document.querySelectorAll("[data-about-panel]")];
+
+    function selectPanel(name) {
+      tabs.forEach(tab => {
+        const selected = tab.dataset.aboutTab === name;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach(panel => {
+        panel.hidden = panel.dataset.aboutPanel !== name;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectPanel(tab.dataset.aboutTab));
+      tab.addEventListener("keydown", event => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        let nextIndex = index;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = tabs.length - 1;
+        tabs[nextIndex].focus();
+        tabs[nextIndex].click();
+      });
+    });
+
+    selectPanel("personal");
+
     const track = document.getElementById("artist-track");
     const controls = document.querySelector("#artist-paintings .artist-controls");
     const previous = document.getElementById("artist-prev");
@@ -236,8 +314,8 @@
   </div>
 
   <div class="container footer-bottom">
-    <span>© 2026 Dr. Machiraju Paintings · Design preview</span>
-    <span class="footer-review">Approval required before publication</span>
+    <span>© 2026 Dr. Machiraju Paintings</span>
+    <span class="footer-review">Digital Art Archive</span>
   </div>
 </footer>
   <script src="assets/js/design.js"></script>
