@@ -5,7 +5,10 @@
     "dev": "eleventy --serve --port=8080",
     "build": "eleventy",
     "preview": "eleventy --serve --port=8080",
-    "check": "eleventy --dryrun"
+    "check": "eleventy --dryrun",
+    "admin": "node tools/export-artworks-json.js && node tools/local-admin-server.js",
+    "export-artworks": "node tools/export-artworks-json.js",
+    "sync-artworks": "node tools/sync-artworks.js"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8"

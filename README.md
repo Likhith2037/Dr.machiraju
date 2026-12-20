@@ -19,6 +19,28 @@ npm.cmd run dev
 
 Open `http://localhost:8080`. Local changes appear in the preview.
 
+## Local Curator Studio
+
+Run:
+
+```powershell
+npm.cmd run admin
+```
+
+Open `http://127.0.0.1:4177/`.
+
+This interface is local-only and is never included in the public Eleventy output. It manages:
+
+- artworks and collection assignments
+- recognition records
+- artist profile text
+- site identity and contact details
+- local image uploads
+- dated project backups
+- static `_site/` builds
+
+Edits remain local until **Build website** is clicked and `_site/` is uploaded to the static host. Use the backup button before major changes.
+
 ## Build and publish
 
 Run:

@@ -64,6 +64,26 @@ npm.cmd run dev
 
 Open `http://localhost:8080`.
 
+## Curator Studio
+
+```powershell
+npm.cmd run admin
+```
+
+Open `http://127.0.0.1:4177/`. The studio is available only on this computer.
+
+Use it to:
+
+- create, edit or delete artworks
+- change collection assignments
+- upload JPEG, PNG or WebP artwork images
+- create, edit or delete recognition records
+- edit artist profile and site contact details
+- create a dated local backup
+- rebuild the static website
+
+Artwork edits update `content/artworks.json`, synchronize `data.js`, and become public only after the Build website action and publication upload.
+
 ## Build
 
 ```powershell
