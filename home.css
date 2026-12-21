@@ -186,6 +186,34 @@ body {
   transition: opacity 220ms ease, transform 220ms ease;
 }
 
+.dm-hero-canvas {
+  display: block;
+  transform-origin: center;
+  isolation: isolate;
+}
+
+.dm-hero-canvas::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -14px;
+  height: 22px;
+  z-index: -1;
+  background: rgba(33, 27, 23, 0.14);
+  filter: blur(14px);
+  transform: translateZ(-30px) scaleX(var(--dm-glow, 0.92));
+  transition: opacity 250ms ease, transform 250ms ease;
+  opacity: 0.7;
+}
+
+.dm-hero-canvas img {
+  position: relative;
+  z-index: 1;
+  transform: translateZ(18px);
+  box-shadow: 0 18px 38px rgba(33, 27, 23, 0.10);
+}
+
 .home-hero-figure img.is-changing {
   opacity: 0;
   transform: scale(0.985);

@@ -1,6 +1,7 @@
 @media (hover: hover) and (pointer: fine) {
   .dm-tilt-surface {
     position: relative;
+    transform-style: preserve-3d;
     transform: perspective(900px)
       rotateX(var(--dm-rx, 0deg))
       rotateY(var(--dm-ry, 0deg))

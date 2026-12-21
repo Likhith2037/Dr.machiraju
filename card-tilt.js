@@ -9,6 +9,7 @@
   const selector = [
     '.art-card-media',
     '.art-card-image',
+    '.dm-hero-canvas',
     '.work-media',
     '.featured-work-media',
     '.collection-media',
