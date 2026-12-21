@@ -1,0 +1,422 @@
+/* Reference appearance only: existing website content is preserved. */
+:root {
+  --paper: #FFFBF5;
+  --paper-tint-warm: #FFF0E5;
+  --paper-tint-teal: #E9F7F5;
+  --paper-tint-plum: #F8EFFA;
+  --card: #FFFFFF;
+  --ink: #1C1033;
+  --ink-muted: #4A3B63;
+  --ink-soft: #756590;
+  --rose: #E63956;
+  --rose-dark: #C21F3B;
+  --gold: #F4A226;
+  --gold-dark: #C97D0C;
+  --teal: #0B8E82;
+  --teal-dark: #076D63;
+  --line: rgba(28,16,51,.12);
+  --line-strong: rgba(28,16,51,.24);
+  --accent: var(--rose);
+  --accent-dark: var(--rose-dark);
+  --accent-pale: #FDECEF;
+  --accent-alt: var(--teal);
+  --paper-warm: var(--paper-tint-warm);
+  --white: #FFFFFF;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --home-paper: var(--paper);
+  --home-card: var(--card);
+  --home-warm: var(--paper-tint-warm);
+  --home-ink: var(--ink);
+  --home-muted: var(--ink-muted);
+  --home-soft: var(--ink-soft);
+  --home-line: var(--line);
+  --home-accent: var(--rose);
+  --home-accent-deep: var(--rose-dark);
+  --home-serif: var(--serif);
+  --home-sans: var(--sans);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+::selection {
+  background: var(--rose);
+  color: white;
+}
+
+body :focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 4px;
+}
+
+/* Navigation: preserve existing desktop/mobile menu behavior. */
+body .site-header {
+  background: rgba(255,251,245,.95);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: box-shadow 260ms ease;
+}
+
+body .site-header.reference-scrolled {
+  box-shadow: 0 10px 30px rgba(28,16,51,.09);
+}
+
+body .brand-name {
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+body .site-header .nav-link {
+  color: var(--ink-muted);
+}
+
+body .site-header .nav-link::after {
+  background: linear-gradient(90deg,var(--rose),var(--gold));
+  height: 2px;
+  border-radius: 2px;
+}
+
+body .site-header .nav-link:hover,
+body .site-header .nav-link.is-active {
+  color: var(--rose-dark);
+}
+
+body .site-header .nav-link--cta {
+  padding: 10px 18px;
+  border: 1px solid var(--rose-dark);
+  border-radius: 6px;
+  background: linear-gradient(135deg,var(--rose),var(--rose-dark));
+  color: white;
+  box-shadow: 0 8px 20px rgba(230,57,86,.22);
+}
+
+body .site-header .nav-link--cta:hover {
+  background: var(--rose-dark);
+  color: white;
+}
+
+body .site-header .nav-link--cta::after {
+  display: none;
+}
+
+/* Reference hero background and typography. */
+body .home-hero,
+body .hero-section,
+body .page-hero {
+  background:
+    radial-gradient(circle at 12% 18%,rgba(244,162,38,.14),transparent 44%),
+    radial-gradient(circle at 88% 15%,rgba(11,142,130,.12),transparent 42%),
+    radial-gradient(circle at 75% 85%,rgba(230,57,86,.10),transparent 46%),
+    var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+body main h1,
+body main h2,
+body main h3 {
+  font-family: var(--serif);
+}
+
+body .home-hero h1 em,
+body .italic-accent {
+  color: var(--rose);
+}
+
+body .eyebrow {
+  color: var(--teal-dark);
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+body .home-section--tint,
+body .section--tint {
+  background: var(--paper-tint-warm);
+}
+
+/* Rose primary buttons. */
+body .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 12px 24px;
+  border: 1px solid var(--rose-dark);
+  border-radius: 6px;
+  background: linear-gradient(135deg,var(--rose),var(--rose-dark));
+  color: white;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: normal;
+  box-shadow: 0 8px 20px rgba(230,57,86,.23);
+  transition:
+    translate 240ms ease,
+    box-shadow 240ms ease,
+    background-color 240ms ease,
+    border-color 240ms ease;
+}
+
+/* Gold variants already used by your website. */
+body .btn.btn--gold,
+body .btn.btn-gold {
+  background: linear-gradient(135deg,var(--gold),#E08A0B);
+  color: var(--ink);
+  border-color: var(--gold-dark);
+  box-shadow: 0 8px 20px rgba(244,162,38,.25);
+}
+
+/* Teal and outlined variants. */
+body .btn.btn-teal,
+body .btn.btn--teal {
+  background: linear-gradient(135deg,var(--teal),var(--teal-dark));
+  color: white;
+  border-color: var(--teal-dark);
+  box-shadow: 0 8px 20px rgba(11,142,130,.22);
+}
+
+body .btn.btn-outline,
+body .btn.btn--outline {
+  background: white;
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+
+body .btn.btn-outline:hover,
+body .btn.btn--outline:hover {
+  background: var(--paper-tint-plum);
+  border-color: var(--ink);
+}
+
+body .text-link {
+  color: var(--teal-dark);
+  border-bottom-color: var(--rose);
+}
+
+/* White gallery cards with rounded frames. */
+body main :is(
+  .art-card,
+  .work-card,
+  .collection-card,
+  .featured-work,
+  .press-card,
+  .guide-card,
+  .practice-card,
+  .curator-local-card
+) {
+  min-width: 0;
+  padding: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 34px rgba(28,16,51,.08);
+  transition:
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+body main :is(
+  .art-card,
+  .work-card,
+  .collection-card,
+  .featured-work
+):hover {
+  border-color: var(--gold);
+  box-shadow: 0 18px 42px rgba(28,16,51,.14);
+}
+
+body main .press-card:hover {
+  border-color: var(--teal);
+}
+
+body main :is(
+  .art-card-media,
+  .work-media,
+  .collection-media,
+  .featured-work-media,
+  .press-card-media,
+  .work-media-box,
+  .collection-thumb-wrap
+) {
+  border-radius: 6px;
+  background: var(--paper-tint-warm);
+}
+
+/* Keep complete artwork visible rather than cropping it. */
+body main :is(
+  .art-card-media,
+  .work-media,
+  .collection-media,
+  .featured-work-media,
+  .work-media-box,
+  .collection-thumb-wrap
+) img {
+  object-fit: contain;
+  object-position: center;
+}
+
+body .home-hero-figure {
+  background: white;
+  border: 2px solid rgba(244,162,38,.5);
+  border-radius: 10px;
+  box-shadow: 0 22px 54px rgba(28,16,51,.14);
+}
+
+body .home-hero-figure img {
+  border-radius: 6px;
+}
+
+/* Forms retain their existing actions and validation. */
+body main :is(
+  .field input,
+  .field textarea,
+  .field select,
+  .curator-input
+) {
+  background: white;
+  border-color: var(--line-strong);
+  border-radius: 6px;
+}
+
+body main :is(
+  .field input,
+  .field textarea,
+  .field select
+):focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(230,57,86,.12);
+}
+
+/* Match the Curator controls if they are installed. */
+body .curator-fab {
+  background: linear-gradient(135deg,var(--ink),#3A1F6A);
+  color: var(--gold);
+  border-color: rgba(244,162,38,.55);
+}
+
+body .curator-tab.is-active,
+body .curator-pill.is-active,
+body .curator-btn--primary {
+  background: linear-gradient(135deg,var(--rose),var(--rose-dark));
+  color: white;
+  border-color: var(--rose-dark);
+}
+
+/* Dark plum footer with gold detail. */
+body .site-footer {
+  background: var(--ink);
+  color: rgba(255,251,245,.84);
+  border-top: 4px solid var(--gold);
+}
+
+body .site-footer :is(h2,h3,h4,.footer-heading) {
+  color: var(--gold);
+}
+
+body .site-footer :is(p,li,a,.brand-name) {
+  color: rgba(255,251,245,.84);
+}
+
+body .site-footer a:hover {
+  color: var(--gold);
+}
+
+/* Decorative reading-progress indicator. */
+#reference-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 900;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(
+    90deg,var(--rose),var(--gold),var(--teal)
+  );
+}
+
+/* New reveals use translate independently of existing tilt transforms. */
+body main .reference-reveal {
+  transition:
+    opacity 600ms cubic-bezier(.22,1,.36,1),
+    translate 600ms cubic-bezier(.22,1,.36,1);
+}
+
+body main .reference-pending {
+  opacity: 0;
+  translate: 0 22px;
+}
+
+body main .reference-reveal:not(.reference-pending),
+body main .reference-reveal:focus-within {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Fallback tilt when the earlier card-tilt script is absent. */
+.reference-tilt {
+  transform: perspective(900px)
+    rotateX(var(--reference-rx,0deg))
+    rotateY(var(--reference-ry,0deg));
+  transition: transform 240ms cubic-bezier(.22,1,.36,1);
+}
+
+@media (hover:hover) and (pointer:fine) {
+  body .btn:hover {
+    translate: 0 -2px;
+    box-shadow: 0 12px 26px rgba(28,16,51,.18);
+  }
+}
+
+@media (max-width:600px) {
+  body .btn {
+    max-width: 100%;
+    padding: 12px 18px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+
+  body main .reference-reveal,
+  body main .reference-pending {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .reference-tilt {
+    transform: none;
+    transition: none;
+  }
+
+  body .btn:hover {
+    translate: none;
+  }
+}
+
+@media print {
+  #reference-progress { display: none; }
+
+  body main .reference-pending {
+    opacity: 1;
+    translate: none;
+  }
+}

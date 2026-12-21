@@ -1,0 +1,18 @@
+{
+  "name": "dr-machiraju-static-gallery",
+  "private": true,
+  "scripts": {
+    "dev": "eleventy --serve --port=8080",
+    "build": "eleventy",
+    "preview": "eleventy --serve --port=8080",
+    "check": "eleventy --dryrun",
+    "admin": "node tools/export-artworks-json.js && node tools/local-admin-server.js",
+    "export-artworks": "node tools/export-artworks-json.js",
+    "sync-artworks": "node tools/sync-artworks.js",
+    "deploy": "npm.cmd run build && gh-pages -d _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "gh-pages": "^6.3.0"
+  }
+}

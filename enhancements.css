@@ -1,0 +1,154 @@
+body main .reveal:not(.motion-pending),
+body main .art-reveal:not(.motion-pending) {
+  opacity: 1;
+  transform: none;
+}
+body main .motion-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+body main .motion-ready {
+  transition: opacity 600ms ease, transform 600ms cubic-bezier(.22,1,.36,1);
+  transition-delay: var(--motion-delay, 0ms);
+}
+body main .motion-ready:not(.motion-pending) {
+  opacity: 1;
+  transform: none;
+}
+body main .motion-ready:focus-within {
+  opacity: 1;
+  transform: none;
+}
+/* Match or exceed existing selectors, including gallery.html's inline CSS. */
+body main.gallery-page .painting-grid,
+body main .art-grid,
+body main .featured-grid,
+body main .collections-grid,
+body main .works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: clamp(18px, 2vw, 32px);
+}
+body main .art-card,
+body main .work-card,
+body main .featured-work,
+body main .collection-card {
+  min-width: 0;
+}
+body main .art-card .art-card-media,
+body main .work-card .work-media,
+body main .featured-work .featured-work-media,
+body main .collection-card .collection-media {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f2ede7;
+}
+body main .art-card .art-card-media img,
+body main .work-card .work-media img,
+body main .featured-work .featured-work-media img,
+body main .collection-card .collection-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
+/* Preserve printed image edges on hover instead of zooming and cropping. */
+body main .art-card:hover .art-card-media img,
+body main .work-card:hover .work-media img,
+body main .work-card:focus-visible .work-media img,
+body main .featured-work:hover .featured-work-media img,
+body main .featured-work:focus-visible .featured-work-media img,
+body main .collection-card:hover .collection-media img,
+body main .collection-card:focus-visible .collection-media img {
+  transform: none;
+}
+body main .art-card h2,
+body main .art-card h3,
+body main .work-card h3,
+body main .featured-work h3 {
+  font-size: clamp(1.45rem, 2.1vw, 2.15rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+body main .art-card:focus-visible,
+body main .work-card:focus-visible,
+body main .featured-work:focus-visible,
+body main .collection-card:focus-visible {
+  outline: 2px solid var(--ink, #241734);
+  outline-offset: 5px;
+}
+body main .home-hero-grid > *,
+body main .work-layout > * {
+  min-width: 0;
+}
+body main .home-hero-figure img {
+  display: block;
+  width: 100%;
+  height: 66vh;
+  height: clamp(220px, 66svh, 720px);
+  object-fit: contain;
+  object-position: center;
+}
+body main .home-hero h1 {
+  font-size: clamp(2.6rem, 7vw, 7rem);
+  overflow-wrap: anywhere;
+}
+body main .work-frame {
+  min-height: 0;
+}
+body main .work-figure {
+  min-height: 0;
+  padding: clamp(12px, 2vw, 28px);
+}
+body main .work-image-wrap {
+  min-height: 0;
+}
+body main .work-image {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 72vh;
+  max-height: 72svh;
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  body main .home-hero-grid,
+  body main .work-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  body main.gallery-page .painting-grid,
+  body main .art-grid,
+  body main .featured-grid,
+  body main .collections-grid,
+  body main .works-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body main .home-hero-figure img {
+    height: 55vh;
+    height: clamp(200px, 55svh, 520px);
+  }
+  body main .work-image {
+    max-height: 60vh;
+    max-height: 60svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body main .motion-ready,
+  body main .motion-pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,47 @@
+
+/* Uniform frames, with each painting's original proportions preserved. */
+.art-card[data-collection="culture"],
+.art-card[data-category="culture"] {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  align-self: stretch !important;
+  box-sizing: border-box;
+}
+
+.art-card[data-collection="culture"] img,
+.art-card[data-category="culture"] img {
+  display: block !important;
+  width: 100% !important;
+  height: 360px !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #f6f3ec;
+}
+
+.art-card[data-collection="culture"] .art-card-image,
+.art-card[data-category="culture"] .art-card-image {
+  height: 360px !important;
+  flex: 0 0 360px !important;
+  overflow: hidden;
+}
+
+.art-card[data-collection="culture"] h3,
+.art-card[data-category="culture"] h3 {
+  min-height: 2.6em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .art-card[data-collection="culture"] img,
+  .art-card[data-category="culture"] img {
+    height: 280px !important;
+  }
+  .art-card[data-collection="culture"] .art-card-image,
+  .art-card[data-category="culture"] .art-card-image {
+    height: 280px !important;
+    flex-basis: 280px !important;
+  }
+}

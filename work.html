@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Artwork detail — Dr. Machiraju's paintings.">
+  <title>Artwork — Dr. Machiraju</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="luxury-gallery.css">
+<link rel="stylesheet" href="curator-studio.css">
+<link rel="stylesheet" href="luxury-layout.css">
+<script src="artwork-numbers.js"></script>
+</head>
+<body class="page-work">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <a class="brand" href="home.html" aria-label="Dr. Machiraju home">
+      <img class="brand-mark" src="https://i0.wp.com/drmachiraju.com/wp-content/uploads/2022/01/Machiraju-Logo-Medium.png?fit=500%2C350&ssl=1" alt="Dr. Machiraju logo">
+      <span class="brand-name">Dr. Machiraju</span>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="artworks.html">Artworks</a>
+      <a class="nav-link" href="collect.html">Collect</a>
+      <a class="nav-link" href="recognition.html">Recognition</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link nav-link--cta" href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="work-page-main" id="main">
+    <div class="work-page-top">
+      <a class="back-link" id="back-to-collection" href="gallery.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-5-5 5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Back to collection</span>
+      </a>
+      <div class="work-page-top-right">
+        <p class="work-page-breadcrumb" id="work-breadcrumb"><a href="gallery.html">Collections</a> <span class="breadcrumb-sep">/</span> <span id="breadcrumb-collection">Collection</span></p>
+        <button class="share-btn" id="share-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3.54-3.54a4 4 0 0 0-5.66-5.66l-2.03 2.02" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.66 0l-3.54 3.54a4 4 0 1 0 5.66 5.66l2.02-2.02" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span id="share-btn-label">Copy link</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="work-layout" id="work-layout">
+      <div class="work-media-col">
+        <div class="work-frame">
+          <button class="work-nav work-nav--prev" id="work-prev" type="button" aria-label="Previous artwork">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 6l-6 6 6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <figure class="work-figure">
+            <div class="work-image-wrap" id="work-image-wrap">
+              <img id="work-image" class="work-image" src="" alt="" referrerpolicy="no-referrer">
+              <div class="work-image-fallback" id="work-image-fallback">
+                <p class="work-image-fallback-title" id="work-fallback-title">Artwork</p>
+                <p class="work-image-fallback-sub">Image could not be loaded</p>
+              </div>
+            </div>
+          </figure>
+
+          <button class="work-nav work-nav--next" id="work-next" type="button" aria-label="Next artwork">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 6l6 6-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="work-media-footer">
+          <p class="work-counter" id="work-counter">1 / 1</p>
+          <a id="work-open-original" class="work-open-original" href="#" target="_blank" rel="noopener">Open original image</a>
+        </div>
+      </div>
+
+      <aside class="work-detail-col" aria-label="Artwork details">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span>Artwork details</span></p>
+        <h1 class="work-page-title" id="work-title">Artwork</h1>
+        <p class="work-page-collection" id="work-collection">Collection</p>
+
+        <dl class="detail-list" id="detail-list">
+          <!-- Populated by JS -->
+        </dl>
+
+        <p class="work-page-note" id="work-note"></p>
+
+        <div class="work-detail-actions">
+          <a id="work-enquire" class="btn btn-primary btn-small" href="contact.html">Enquire about this work</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="work-share-bottom" id="work-share-bottom" aria-label="Share this artwork" style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(26,24,22,.12);">
+      <p class="eyebrow"><span class="eyebrow-line"></span><span>Share this artwork</span></p>
+      <p class="work-page-note" style="margin-top:10px;">Copy the link to share this artwork page.</p>
+      <div class="work-detail-actions" style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <button class="btn btn-outline btn-small" id="share-btn" type="button"><span id="share-btn-label">Copy link</span></button>
+        <button class="btn btn-outline btn-small" id="native-share-btn" type="button">Share</button>
+      </div>
+      <p class="share-feedback" id="share-feedback" role="status" aria-live="polite" style="margin-top:10px;"></p>
+      <div class="share-url-row" id="share-url-wrap" hidden style="margin-top:12px;display:flex;gap:8px;align-items:center;max-width:720px;">
+        <input id="share-url-input" class="share-url-input" type="text" readonly value="" aria-label="Artwork link" style="flex:1;min-width:0;padding:10px 12px;border:1px solid rgba(26,24,22,.2);background:#fff;">
+        <button class="share-copy-icon" id="share-copy-icon" type="button" aria-label="Copy link" style="padding:10px 12px;border:1px solid rgba(26,24,22,.2);background:#fff;cursor:pointer;">Copy</button>
+      </div>
+    </section>
+
+    <div class="work-not-found" id="work-not-found" hidden style="display:none">
+      <p class="eyebrow"><span class="eyebrow-line"></span><span>Artwork not found</span></p>
+      <h1 class="work-page-title">This artwork could not be found.</h1>
+      <p class="section-lead" id="work-not-found-msg" style="margin-top:16px;">The link may be incomplete, or the artwork may have moved.</p>
+      <div style="margin-top:28px;">
+        <a class="btn btn-primary" id="work-not-found-back" href="gallery.html">Browse collections</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="home.html">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">
+          <span class="brand__name">Dr. Machiraju</span>
+          <span class="brand__sub">Digital Art Archive</span>
+        </span>
+      </a>
+      <p>
+        Design concept based on the public content of drmachiraju.com.
+        Images and text are used here for review only.
+      </p>
+    </div>
+
+    <div>
+      <h3>Design review</h3>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="artworks.html">Artworks</a></li>
+        <li><a href="collect.html">Collect</a></li>
+        <li><a href="recognition.html">Recognition</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Source</h3>
+      <ul>
+        <li>
+          <a href="https://drmachiraju.com/about-me/"
+             target="_blank" rel="noopener">Original About Me</a>
+        </li>
+        <li>18 collections</li>
+        <li>Ongole, Andhra Pradesh</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>
+          <a href="mailto:doctormachiraju@gmail.com">doctormachiraju@gmail.com</a>
+        </li>
+        <li><a href="tel:+918592232318">08592-232318</a></li>
+        <li><a href="tel:+919440676554">9440676554</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 Dr. Machiraju Paintings</span>
+    <span class="footer-review">Digital Art Archive</span>
+  </div>
+</footer>
+
+  <script src="data.js"></script>
+  <script src="work.js"></script>
+<script src="artwork-details.js" defer></script>
+  <script src="site-search.js"></script>
+  <!-- Curator Studio disabled -->
+<script src="luxury-layout.js"></script>
+<script src="navigation-repair.js"></script>
+</body>
+</html>

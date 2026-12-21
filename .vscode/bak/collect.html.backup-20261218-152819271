@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Preview — Collect | Dr. Machiraju</title>
+  <meta name="description" content="Design concept only. Collector guide and enquiry experience for the Dr. Machiraju digital art archive.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/design.css">
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="card-tilt.css">
+<link rel="stylesheet" href="curator-studio.css">
+<link rel="stylesheet" href="luxury-layout.css">
+<script src="artwork-numbers.js"></script>
+</head>
+<body data-page="collect">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="preview-banner"><strong>Design preview</strong> · For review and approval only · Not for publication</div>
+
+    <header class="site-header" id="site-header">
+    <a class="brand" href="home.html" aria-label="Dr. Machiraju home">
+      <img class="brand-mark" src="https://i0.wp.com/drmachiraju.com/wp-content/uploads/2022/01/Machiraju-Logo-Medium.png?fit=500%2C350&ssl=1" alt="Dr. Machiraju logo">
+      <span class="brand-name">Dr. Machiraju</span>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="artworks.html">Artworks</a>
+      <a class="nav-link" href="collect.html">Collect</a>
+      <a class="nav-link" href="recognition.html">Recognition</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link nav-link--cta" href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><span>/</span>Collect</nav>
+        <div class="page-hero__row">
+          <div><span class="eyebrow">For collectors</span><h1>Collect</h1><p class="lead">Original works are handled as personal enquiries, not instant purchases. This keeps pricing, framing and provenance accurate for every painting.</p></div>
+          <a class="btn btn--gold" href="#enquiry">Ask about a painting</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="eyebrow">The process</span><h2>How an enquiry works</h2></div><p>Enquiries are recorded separately from completed sales. A sold work stays in the archive, marked clearly, so the history of the collection is preserved.</p></div>
+        <div class="process">
+          <article class="step reveal"><h3>Find the work</h3><p>Browse the gallery or search the artwork catalogue. Note the permanent archive reference — for example DM-000001 — so there is no confusion between similarly titled works.</p></article>
+          <article class="step reveal"><h3>Send an enquiry</h3><p>Tell the studio which work interests you. Include the archive reference and any question about size, framing, condition or delivery. You will receive a direct response.</p></article>
+          <article class="step reveal"><h3>Confirm the details</h3><p>Availability, price, certificate and shipping are confirmed in writing. Once a sale is agreed, the archive record is updated and the work is marked accordingly.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="eyebrow">Two routes</span><h2>Original works and prints</h2></div></div>
+        <div class="guide-grid">
+          <article class="guide-card reveal"><h3>Original artworks</h3><p>One-of-one paintings from the studio. Each has a permanent archive reference, provenance note and condition record. Availability is confirmed by the artist before any price is agreed.</p><ul class="guide-list"><li>Enquiry-based, with no online checkout</li><li>Framing and delivery discussed with the studio</li><li>Certificate available on request</li><li>Sold works remain in the archive with a Sold status</li></ul><a class="text-link" href="artworks.html">Browse original works</a></article>
+          <article class="guide-card reveal"><h3>Fine-art prints</h3><p>A future extension of the archive: selected works offered as open or limited editions, with size, paper, signature and edition number recorded against the original artwork.</p><ul class="guide-list"><li>Limited editions with unique serial numbers</li><li>Open editions for wider access</li><li>Stock reserved during checkout, never oversold</li><li>Certificate and edition details with every order</li></ul><p class="form-note">Design stage only — print sales are not active in this preview.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="eyebrow">Catalogue standard</span><h2>What every record should hold</h2></div><p>A consistent record means a work can be identified decades from now, even if the website changes completely.</p></div>
+        <div class="guide-grid">
+          <article class="guide-card reveal"><h3>Identity</h3><ul class="guide-list"><li>Permanent archive reference</li><li>Title and collection</li><li>Creation year — blank if unverified</li><li>SEO-friendly page address</li></ul></article>
+          <article class="guide-card reveal"><h3>Physical detail</h3><ul class="guide-list"><li>Medium and surface</li><li>Height, width and unit</li><li>Framing and condition</li><li>Edition or original status</li></ul></article>
+          <article class="guide-card reveal"><h3>Record</h3><ul class="guide-list"><li>Provenance and certificate</li><li>Copyright owner</li><li>Verification state</li><li>Primary image and file reference</li></ul></article>
+          <article class="guide-card reveal"><h3>Availability</h3><ul class="guide-list"><li>Available, reserved or sold</li><li>Enquiry history kept separate</li><li>Price confirmed by the studio</li><li>Change log for every edit</li></ul></article>
+          <article class="guide-card reveal"><h3>Recognition</h3><ul class="guide-list"><li>Awards and honours with presenter and year</li><li>Newspaper name, date, edition and page</li><li>Scanned original plus OCR text</li><li>Permission status before publication</li></ul><a class="text-link" href="recognition.html">See the recognition design</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="enquiry" aria-labelledby="enquiry-heading">
+  <div class="container">
+    <h2 id="enquiry-heading">Ask about a painting</h2>
+    <p>
+      Interested in a work? Ask the studio about its availability, price,
+      dimensions, framing, or delivery.
+    </p>
+
+    <form id="artwork-enquiry-form" hidden>
+      <p>
+        <label for="enquiry-painting">Painting title or artwork ID (optional)</label>
+        <br>
+        <input
+          type="text"
+          id="enquiry-painting"
+          placeholder="For example, Viswambhari or #002"
+          maxlength="180"
+          style="width: 100%; max-width: 38rem; box-sizing: border-box; padding: 0.75rem;"
+        >
+      </p>
+
+      <p>
+        <label for="enquiry-topic">What would you like to know?</label>
+        <br>
+        <select id="enquiry-topic" style="max-width: 100%; padding: 0.75rem;">
+          <option>Availability and price</option>
+          <option>Size and medium</option>
+          <option>Framing and delivery</option>
+          <option>Story behind the painting</option>
+          <option>General enquiry</option>
+        </select>
+      </p>
+
+      <p>
+        <label for="enquiry-message">Your question</label>
+        <br>
+        <textarea
+          id="enquiry-message"
+          rows="5"
+          maxlength="1500"
+          required
+          placeholder="What would you like to ask the studio?"
+          style="width: 100%; max-width: 38rem; box-sizing: border-box; padding: 0.75rem;"
+        ></textarea>
+      </p>
+
+      <p>This opens a draft in your email app. Review it and press Send there.</p>
+      <button class="btn btn--gold" type="submit">Open email draft</button>
+    </form>
+
+    <p>
+      You can also email the studio directly at
+      <a href="mailto:doctormachiraju@gmail.com">doctormachiraju@gmail.com</a>.
+    </p>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const form = document.getElementById("artwork-enquiry-form");
+    const painting = document.getElementById("enquiry-painting");
+    const topic = document.getElementById("enquiry-topic");
+    const message = document.getElementById("enquiry-message");
+    const params = new URLSearchParams(window.location.search);
+
+    // Fill in the painting when a visitor arrives from an artwork page.
+    painting.value = [params.get("artwork"), params.get("ref")]
+      .filter(Boolean)
+      .join(" · ");
+
+    message.addEventListener("input", () => {
+      message.setCustomValidity("");
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const question = message.value.trim();
+      if (!question) {
+        message.setCustomValidity("Please enter your question for the studio.");
+        message.reportValidity();
+        return;
+      }
+
+      const title = painting.value.trim();
+      const subject = title
+        ? `${topic.value} — ${title}`
+        : `Artwork enquiry — ${topic.value}`;
+
+      const lines = ["Hello Dr. Machiraju's studio,", ""];
+      if (title) lines.push(`Painting: ${title}`);
+      lines.push(`Topic: ${topic.value}`, "", question);
+
+      const emailLink = "mailto:doctormachiraju@gmail.com"
+        + "?subject=" + encodeURIComponent(subject)
+        + "&body=" + encodeURIComponent(lines.join("\r\n"));
+
+      window.location.href = emailLink;
+    });
+
+    form.hidden = false;
+  })();
+</script>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="home.html">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">
+          <span class="brand__name">Dr. Machiraju</span>
+          <span class="brand__sub">Digital Art Archive</span>
+        </span>
+      </a>
+      <p>
+        Design concept based on the public content of drmachiraju.com.
+        Images and text are used here for review only.
+      </p>
+    </div>
+
+    <div>
+      <h3>Design review</h3>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="artworks.html">Artworks</a></li>
+        <li><a href="collect.html">Collect</a></li>
+        <li><a href="recognition.html">Recognition</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Source</h3>
+      <ul>
+        <li>
+          <a href="https://drmachiraju.com/about-me/"
+             target="_blank" rel="noopener">Original About Me</a>
+        </li>
+        <li>18 collections</li>
+        <li>Ongole, Andhra Pradesh</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>
+          <a href="mailto:doctormachiraju@gmail.com">doctormachiraju@gmail.com</a>
+        </li>
+        <li><a href="tel:+918592232318">08592-232318</a></li>
+        <li><a href="tel:+919440676554">9440676554</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 Dr. Machiraju Paintings · Design preview</span>
+    <span class="footer-review">Approval required before publication</span>
+  </div>
+</footer>
+  <script src="assets/js/design.js"></script>
+  <script>
+  (function(){
+    var toggle=document.getElementById('nav-toggle');
+    var nav=document.getElementById('site-nav');
+    var header=document.getElementById('site-header');
+    if(!toggle||!nav||!header) return;
+    function handleScroll(){ if(window.scrollY>10) header.classList.add('is-scrolled'); else header.classList.remove('is-scrolled'); }
+    window.addEventListener('scroll', handleScroll, {passive:true}); handleScroll();
+    toggle.addEventListener('click', function(){
+      var isOpen = toggle.classList.toggle('is-open');
+      nav.classList.toggle('is-open', isOpen);
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    nav.querySelectorAll('.nav-link').forEach(function(link){
+      link.addEventListener('click', function(){
+        toggle.classList.remove('is-open'); nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded','false');
+      });
+    });
+    document.addEventListener('click', function(e){
+      if(!nav.classList.contains('is-open')) return;
+      if(header.contains(e.target)) return;
+      toggle.classList.remove('is-open'); nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded','false');
+    });
+  })();
+  </script>
+
+  <script src="site-search.js"></script>
+<script src="card-tilt.js"></script>
+<script src="curator-studio.js"></script>
+<script src="luxury-layout.js"></script>
+<script src="navigation-repair.js"></script>
+</body>
+</html>

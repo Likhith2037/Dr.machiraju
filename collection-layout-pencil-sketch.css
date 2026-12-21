@@ -1,0 +1,30 @@
+
+.art-card[data-collection="pencil-sketch"] {
+  display:flex!important;
+  flex-direction:column!important;
+  height:100%!important;
+  align-self:stretch!important;
+}
+.art-card[data-collection="pencil-sketch"] .art-card-media {
+  height:360px!important;
+  flex:0 0 360px!important;
+  overflow:hidden;
+}
+.art-card[data-collection="pencil-sketch"] img {
+  display:block!important;
+  width:100%!important;
+  height:360px!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#f6f3ec;
+}
+@media(max-width:600px) {
+  .art-card[data-collection="pencil-sketch"] .art-card-media {
+    height:280px!important;
+    flex-basis:280px!important;
+  }
+  .art-card[data-collection="pencil-sketch"] img {
+    height:280px!important;
+  }
+}

@@ -1,0 +1,53 @@
+/* Curator Studio: local additions, separate from the published catalogue. */
+.curator-fab{position:fixed;right:20px;bottom:20px;z-index:180;border:1px solid #ddd0bf;border-radius:999px;padding:14px 20px;background:#241734;color:#fff9f1;font:600 14px system-ui;box-shadow:0 6px 24px #24173426;cursor:pointer}
+.curator-drawer,.curator-detail{color:#241734;background:#fff9f1;border:1px solid #decdbb;box-sizing:border-box;font:15px/1.55 system-ui,sans-serif}
+.curator-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(560px,100%);max-width:100%;height:100%;max-height:100%;padding:24px;overflow-y:auto;overscroll-behavior:contain}
+.curator-drawer[open]{animation:curator-enter 240ms ease-out}
+.curator-drawer::backdrop,.curator-detail::backdrop{background:#20192b80}
+.curator-drawer *, .curator-detail *{box-sizing:border-box}
+.curator-header{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:16px}
+.curator-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 4px;color:#62516d}
+.curator-title{font:500 32px/1.1 Georgia,serif;margin:0}
+.curator-close{font-size:28px;background:transparent;border:1px solid #decdbb;width:44px;height:44px;cursor:pointer;color:inherit;flex-shrink:0}
+.curator-note{color:#62516d;font-size:13px;margin:10px 0 16px}
+.curator-tabs,.curator-filters,.curator-backup,.curator-item-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.curator-tab,.curator-pill,.curator-btn{font:inherit;font-size:13px;border:1px solid #d8cbbb;background:#fffdf9;color:#241734;padding:10px 12px;min-height:44px;cursor:pointer;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.curator-tab.is-active,.curator-pill.is-active,.curator-btn--primary{background:#241734;color:#fff9f1;border-color:#241734}
+.curator-btn--danger{color:#952d40;border-color:#dcb4bd}
+.curator-form{display:grid;gap:16px}.curator-form label{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}
+.curator-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.curator-input{width:100%;min-width:0;min-height:44px;border:1px solid #c9bda9;background:#fffdf9;color:#241734;padding:10px;font:400 15px system-ui;border-radius:4px}
+textarea.curator-input{resize:vertical}.curator-input[type=file]{font-size:12px}
+.curator-preview{max-width:100%;max-height:190px;object-fit:contain;justify-self:start}
+.curator-item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid #decdbb}
+.curator-thumb{width:64px;height:80px;object-fit:contain;background:#efe7da}
+.curator-item-title{margin:0;font-weight:600;overflow-wrap:anywhere}.curator-item-meta{font-size:12px;color:#62516d;margin:4px 0;overflow-wrap:anywhere}
+.curator-item-actions{grid-column:2;margin:0}.curator-status{font-size:13px;min-height:24px;color:#62516d}.curator-status[data-error=true]{color:#952d40;font-weight:600}
+.curator-drawer [hidden],.curator-detail [hidden]{display:none!important}
+.curator-drawer :focus-visible,.curator-detail :focus-visible,.curator-fab:focus-visible,.curator-local-card:focus-visible{outline:3px solid #8a5a32;outline-offset:3px}
+.curator-local-section{margin:48px auto;padding:24px clamp(16px,3vw,40px);border-top:1px solid #decdbb;max-width:1440px}
+.curator-local-section h2{font:500 clamp(26px,4vw,40px) Georgia,serif;margin:0 0 12px}
+.curator-local-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:24px}
+.curator-local-card{display:block;width:100%;padding:0;text-align:left;color:inherit;background:transparent;border:0;font:inherit;cursor:pointer;min-width:0}
+.curator-local-card .art-card-media{display:grid;place-items:center;aspect-ratio:4/5;background:#efe7da;overflow:hidden}
+.curator-local-card img{display:block;width:100%;height:100%;object-fit:contain}.curator-local-card h3{font:500 25px/1.2 Georgia,serif;margin:12px 0 6px;overflow-wrap:anywhere}
+.curator-local-card p{font-size:13px;color:#62516d;margin:0;overflow-wrap:anywhere}
+.curator-detail{position:fixed;inset:0;width:min(900px,calc(100% - 24px));max-height:90vh;margin:auto;padding:24px;overflow:auto}
+.curator-detail img{display:block;max-width:100%;max-height:55vh;object-fit:contain;margin:16px auto}.curator-detail dl{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:10px 16px}.curator-detail dd{margin:0;overflow-wrap:anywhere}.curator-detail dt{font-weight:600}.curator-detail p{white-space:pre-wrap;overflow-wrap:anywhere}
+.curator-auth{display:grid;gap:14px;padding:16px;border:1px solid #decdbb;border-radius:6px;background:#fffdf9}
+.curator-remember{display:flex!important;align-items:center;gap:8px;font-weight:500!important;cursor:pointer}
+.curator-remember input{width:18px;height:18px;accent-color:#241734}
+.curator-auth-hint{font-size:12px;color:#62516d;margin:0;padding:8px 10px;background:#f5ede1;border-radius:4px}
+.curator-auth-hint code{font-family:ui-monospace,monospace;background:#fffdf9;padding:1px 5px;border-radius:3px}
+.curator-admin-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;background:#f5ede1;border:1px solid #decdbb;border-radius:6px;margin-bottom:12px;font-size:13px}
+.curator-admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.curator-admin-actions .curator-btn{min-height:36px;padding:6px 10px;font-size:12px}
+.curator-sso-box{display:grid;gap:10px;justify-items:start}
+.curator-sso-fallback{width:100%;font-weight:600}
+.curator-divider{display:flex;align-items:center;gap:10px;color:#62516d;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.curator-divider::before,.curator-divider::after{content:"";flex:1;height:1px;background:#decdbb}
+.curator-password-box{padding:14px;border:1px solid #decdbb;border-radius:6px;background:#fffdf9;margin-bottom:14px}
+@keyframes curator-enter{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:420px){.curator-drawer{padding:16px}.curator-row{grid-template-columns:1fr}.curator-fab{right:12px;bottom:12px;padding:12px 16px}.curator-detail dl{grid-template-columns:1fr;gap:5px}.curator-detail dd{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.curator-drawer[open]{animation:none}}
+@media print{.curator-fab,.curator-drawer,.curator-detail{display:none!important}}

@@ -1,0 +1,22 @@
+/* Gallery: collection index -> selected collection -> artwork details. */
+html.gallery-tiles-index body main#main > :not(#gallery-collection-index) {display:none!important}
+html.gallery-tiles-detail body main#main :is(#collection-switcher,.gallery-slider) {display:none!important}
+html.gallery-tiles-detail body main#main .gallery-intro-grid {grid-template-columns:minmax(0,1fr)}
+html.gallery-tiles-detail body main#main .gallery-category {margin-top:28px;padding-top:24px}
+html.gallery-tiles-detail body main#main #gallery-status {margin:12px 0 24px}
+html body #gallery-collection-index {width:100%;padding-bottom:48px}
+html body #gallery-collection-index h1 {margin:0 0 16px;font-family:var(--serif,Georgia,serif);font-size:clamp(2.7rem,5vw,4.5rem);line-height:1.05;color:var(--ink,#1c1033)}
+html body #gallery-collection-index > p {max-width:60ch;color:var(--ink-muted,#4a3b63);margin:0 0 28px;line-height:1.8}
+html body #gallery-collection-index .gallery-collection-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:26px;min-width:0;margin-top:28px}
+html body #gallery-collection-index .gallery-collection-tile {display:flex;flex-direction:column;gap:0;min-width:0;padding:12px;background:#fff;border:1px solid var(--line,#e1d9cf);border-radius:12px;box-shadow:0 8px 26px #1c10330c;color:var(--ink,#1c1033);text-decoration:none;transition:translate 240ms ease,box-shadow 240ms ease,border-color 240ms ease}
+html body #gallery-collection-index .gallery-collection-cover {display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:7px;background:#f5f0e8}
+html body #gallery-collection-index .gallery-collection-cover img {display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;background:#f5f0e8}
+html body #gallery-collection-index .gallery-collection-tile h2 {margin:18px 6px 8px;font:500 clamp(1.55rem,2vw,2rem)/1.15 var(--serif,Georgia,serif);color:var(--ink,#1c1033);overflow-wrap:anywhere}
+html body #gallery-collection-index .gallery-collection-meta {display:flex;gap:12px;justify-content:space-between;align-items:center;padding:0 6px 8px;margin-top:auto;font:500 12px/1.6 var(--sans,system-ui,sans-serif);color:var(--teal-dark,#076d63)}
+html body #gallery-collection-index .gallery-collection-tile:focus-visible {outline:3px solid var(--teal,#0b8e82);outline-offset:4px}
+html body .gallery-collection-back {display:inline-flex;align-items:center;min-height:44px;margin:0 0 22px;font:600 13px/1.5 var(--sans,system-ui,sans-serif);color:var(--teal-dark,#076d63);text-decoration:none}
+html body .gallery-collection-back:hover {text-decoration:underline}
+@media(hover:hover) and (pointer:fine) {html body #gallery-collection-index .gallery-collection-tile:hover {translate:0 -4px;box-shadow:0 16px 35px #1c103316;border-color:var(--gold,#f4a226)}}
+@media(max-width:900px) {html body #gallery-collection-index .gallery-collection-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px) {html body #gallery-collection-index .gallery-collection-grid {grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce) {html body #gallery-collection-index .gallery-collection-tile {transition:none}html body #gallery-collection-index .gallery-collection-tile:hover {translate:none}}
