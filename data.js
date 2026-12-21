@@ -342,7 +342,8 @@
       "thumb": "assets/img/melakarta/Yaagapriya.png",
       "explicitId": "melakarta-yaagapriya",
       "medium": "Oil on canvas",
-      "dimensions": "24 × 30 in"
+      "dimensions": "24 × 30 in",
+      "year": "2024"
     },
     {
       "title": "Viswambhari",
@@ -1087,7 +1088,6 @@
       "medium": "Pastels on Art Paper",
       "dimensions": "12*14 inches",
       "year": "1987",
-      "availability": "Available for Sale Unframed",
       "notes": "Ganapathi Paintings · Pastels on Art Paper · 12×14 in · 1987 (per live caption). Availability to be confirmed by the studio.",
       "size": {
         "w": 2384,
@@ -1101,6 +1101,9 @@
       "title": "Abhaya Ganapthi",
       "full": "assets/img/ganapathi/ganesha/Abhya_Ganapathi.jpg",
       "thumb": "assets/img/ganapathi/ganesha/Abhya_Ganapathi.jpg",
+      "medium": "Oil paint on cardboard",
+      "dimensions": "11*15 inches",
+      "year": "1998",
       "notes": "Ganapathi Paintings · Oil paint on cardboard · 11×15 in · 1998. Availability to be confirmed by the studio.",
       "size": {
         "w": 11,
@@ -1143,7 +1146,6 @@
       "medium": "Oil on art paper",
       "dimensions": "22*27 inches",
       "year": "1987",
-      "availability": "Available for Sale Unframed",
       "notes": "Ganapathi Paintings · Oil on art paper · 22×27 in · 1987 (per live caption). Availability to be confirmed by the studio.",
       "size": {
         "w": 3465,
@@ -1160,7 +1162,6 @@
       "medium": "Oil on Art Paper",
       "dimensions": "12*14 inches",
       "year": "1986",
-      "availability": "Available for Sale Unframed",
       "notes": "Ganapathi Paintings · Oil on Art Paper · 12×14 in · 1986 (per live caption). Availability to be confirmed by the studio.",
       "size": {
         "w": 3145,
@@ -1177,7 +1178,6 @@
       "medium": "Oil on Art Paper",
       "dimensions": "22*28 inches",
       "year": "1988",
-      "availability": "Available for Sale Unframed",
       "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
       "size": {
         "w": 2938,
@@ -1261,13 +1261,14 @@
       "title": "Bala Ganapathi",
       "full": "assets/img/ganapathi/ganesha/Bala_Ganapathi.jpg",
       "thumb": "assets/img/ganapathi/ganesha/Bala_Ganapathi.jpg",
+      "medium": "Oil on Art Paper",
+      "dimensions": "22*27 inches",
       "explicitId": "bala-ganapathi",
       "catalogueId": "6",
       "recordStatus": "verified",
       "medium": "Oil on art paper",
       "dimensions": "22 × 27 in",
-      "notes": "Ganapathi Paintings · details provided by the owner. Availability to be confirmed by the studio."
-    },
+      "year": "2017",},
     {
       "title": "BALA SAREEA",
       "full": "assets/img/ganapathi/other/BALA_SAREEA.jpg",
@@ -4318,6 +4319,18 @@
       "catalogueId": "DM-000013",
       "recordStatus": "verified",
       "notes": "Places · source image 3330 × 3177 px"
+    },
+    {
+      "title": "Standing Musician",
+      "full": "assets/img/melakarta/Img-1.png",
+      "thumb": "assets/img/melakarta/Img-1.png",
+      "year": ""
+    },
+    {
+      "title": "Img-2",
+      "full": "assets/img/melakarta/Img-2.png",
+      "thumb": "assets/img/melakarta/Img-2.png",
+      "year": ""
     }
   ],
   "ism": [

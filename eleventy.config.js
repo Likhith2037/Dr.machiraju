@@ -1,13 +1,37 @@
-module.exports = function (eleventyConfig) {
+﻿module.exports = function (eleventyConfig) {
   eleventyConfig.setTemplateFormats([]);
   eleventyConfig.addPassthroughCopy("*.html");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
+  eleventyConfig.addPassthroughCopy("ai-search.js");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
   eleventyConfig.addPassthroughCopy("*.css");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
+  eleventyConfig.addPassthroughCopy("ai-search.js");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
   eleventyConfig.addPassthroughCopy("*.js");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
+  eleventyConfig.addPassthroughCopy("ai-search.js");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
   eleventyConfig.addPassthroughCopy("*.json");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
+  eleventyConfig.addPassthroughCopy("ai-search.js");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
   eleventyConfig.addPassthroughCopy("*.xml");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
+  eleventyConfig.addPassthroughCopy("ai-search.js");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
   eleventyConfig.addPassthroughCopy("*.txt");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
+  eleventyConfig.addPassthroughCopy("ai-search.js");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
   eleventyConfig.addPassthroughCopy("assets");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
+  eleventyConfig.addPassthroughCopy("ai-search.js");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
   eleventyConfig.addPassthroughCopy("content");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
+  eleventyConfig.addPassthroughCopy("ai-search.js");
+  eleventyConfig.addPassthroughCopy("artwork-details.json");
   eleventyConfig.ignores.add("_local/**");
   eleventyConfig.ignores.add("_site/**");
   eleventyConfig.ignores.add("node_modules/**");
@@ -26,3 +50,5 @@ module.exports = function (eleventyConfig) {
     }
   };
 };
+
+

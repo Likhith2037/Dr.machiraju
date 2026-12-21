@@ -49,6 +49,43 @@
     return match ? match[1] : card.dataset.order || "";
   }
 
+  
+  var aiDebounceTimer = null;
+  function triggerAISearchFallback(query) {
+    if (!paintings.length) return;
+    if (!window.MachirajuAISearch) {
+      results.innerHTML = '<div class="site-search-empty">Loading Hugging Face AI model...</div>';
+      window.addEventListener("machiraju-ai-ready", function () {
+        if (input.value.trim() === query) triggerAISearchFallback(query);
+      }, { once: true });
+      return;
+    }
+    clearTimeout(aiDebounceTimer);
+    results.innerHTML = '<div class="site-search-empty" style="padding:12px 16px;opacity:0.75;">Searching with AI semantic model...</div>';
+    aiDebounceTimer = setTimeout(async function () {
+      try {
+        var matches = await window.MachirajuAISearch.search(query, paintings, 6);
+        if (!matches || !matches.length) {
+          results.innerHTML = '<div class="site-search-empty">No matches found.</div>';
+          return;
+        }
+        results.innerHTML = '<div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;padding:8px 14px;opacity:0.65;">AI Semantic Matches</div>' +
+          matches.map(function (m) {
+            var href = m.href || m.url || "artworks.html";
+            var title = m.title || "Untitled";
+            var sub = m.tag || m.collection || m.category || "";
+            return '<a class="site-search-item" href="' + href + '" style="display:block;padding:10px 14px;text-decoration:none;color:inherit;border-top:1px solid rgba(0,0,0,0.06);">' +
+              '<div style="font-weight:600;">' + title + '</div>' +
+              (sub ? '<div style="font-size:12px;opacity:0.7;">' + sub + '</div>' : '') +
+              '</a>';
+          }).join("");
+      } catch (err) {
+        console.warn("AI search fallback error:", err);
+        results.innerHTML = '<div class="site-search-empty">No matches found.</div>';
+      }
+    }, 350);
+  }
+
   function loadPaintings() {
     return fetch("artworks.html")
       .then(function (response) {
@@ -201,6 +238,7 @@
       var empty = document.createElement("p");
       empty.className = "site-search-empty";
       empty.textContent = "No matches found.";
+      triggerAISearchFallback(input.value.trim());
       results.appendChild(empty);
     }
 

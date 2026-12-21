@@ -135,7 +135,8 @@
         "thumb": "assets/img/melakarta/Yaagapriya.png",
         "explicitId": "melakarta-yaagapriya",
         "medium": "Oil on canvas",
-        "dimensions": "24 × 30 in"
+        "dimensions": "24 × 30 in",
+        "year": "2024"
       },
       {
         "title": "Viswambhari",
@@ -4111,6 +4112,18 @@
         "catalogueId": "DM-000013",
         "recordStatus": "verified",
         "notes": "Places · source image 3330 × 3177 px"
+      },
+      {
+        "title": "Standing Musician",
+        "full": "assets/img/melakarta/Img-1.png",
+        "thumb": "assets/img/melakarta/Img-1.png",
+        "year": ""
+      },
+      {
+        "title": "Img-2",
+        "full": "assets/img/melakarta/Img-2.png",
+        "thumb": "assets/img/melakarta/Img-2.png",
+        "year": ""
       }
     ],
     "ism": [

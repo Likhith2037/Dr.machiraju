@@ -24,7 +24,7 @@
 
       const label = document.createElement(list.tagName === "DL" ? "dt" : "span");
       label.className = "detail-term";
-      label.textContent = "Year created";
+      label.textContent = "Year";
 
       const value = document.createElement(list.tagName === "DL" ? "dd" : "span");
       value.className = "detail-desc";
@@ -32,7 +32,7 @@
       list.append(yearRow);
     }
 
-    const year = String(record?.year ?? "").trim() || "Year not documented";
+    const year = String(record?.year ?? "").trim() || "Year";
     const value = yearRow.querySelector(".detail-desc");
     if (value.textContent !== year) value.textContent = year;
 
