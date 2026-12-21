@@ -3293,24 +3293,854 @@
       "notes": "Abstract · oil on canvas · framed · 1970 · 2-212 as supplied"
     },
     {
-      "title": "Untitled (Abstract) — 2022",
-      "full": "assets/img/works/abstract-2022-cubist.jpg",
-      "thumb": "assets/img/works/abstract-2022-cubist.jpg",
-      "year": "2022",
-      "explicitId": "dm-000021",
-      "catalogueId": "DM-000021",
-      "recordStatus": "verified",
-      "notes": "Abstract · signed Machiraju 2022"
+      "title": "DSC03805",
+      "full": "assets/img/abstract/DSC03805.jpg",
+      "thumb": "assets/img/abstract/DSC03805.jpg",
+      "size": {
+        "w": 3536,
+        "h": 4680
+      },
+      "explicitId": "dsc03805"
     },
     {
-      "title": "Untitled (Abstract) — 2021",
-      "full": "assets/img/works/abstract-2021-figure.jpg",
-      "thumb": "assets/img/works/abstract-2021-figure.jpg",
-      "year": "2021",
-      "explicitId": "dm-000022",
-      "catalogueId": "DM-000022",
-      "recordStatus": "verified",
-      "notes": "Abstract · signed Machiraju 2021"
+      "title": "DSC03811",
+      "full": "assets/img/abstract/DSC03811.jpg",
+      "thumb": "assets/img/abstract/DSC03811.jpg",
+      "size": {
+        "w": 4832,
+        "h": 3880
+      },
+      "explicitId": "dsc03811"
+    },
+    {
+      "title": "DSC03813",
+      "full": "assets/img/abstract/DSC03813.jpg",
+      "thumb": "assets/img/abstract/DSC03813.jpg",
+      "size": {
+        "w": 4296,
+        "h": 5361
+      },
+      "explicitId": "dsc03813"
+    },
+    {
+      "title": "DSC03816",
+      "full": "assets/img/abstract/DSC03816.jpg",
+      "thumb": "assets/img/abstract/DSC03816.jpg",
+      "size": {
+        "w": 6048,
+        "h": 4856
+      },
+      "explicitId": "dsc03816"
+    },
+    {
+      "title": "DSC03820",
+      "full": "assets/img/abstract/DSC03820.jpg",
+      "thumb": "assets/img/abstract/DSC03820.jpg",
+      "size": {
+        "w": 3648,
+        "h": 4712
+      },
+      "explicitId": "dsc03820"
+    },
+    {
+      "title": "DSC03822",
+      "full": "assets/img/abstract/DSC03822.jpg",
+      "thumb": "assets/img/abstract/DSC03822.jpg",
+      "size": {
+        "w": 5648,
+        "h": 4488
+      },
+      "explicitId": "dsc03822"
+    },
+    {
+      "title": "Great Psyfer",
+      "full": "assets/img/abstract/GREAT_PSYFER.jpg",
+      "thumb": "assets/img/abstract/GREAT_PSYFER.jpg",
+      "size": {
+        "w": 4326,
+        "h": 2457
+      },
+      "explicitId": "great-psyfer"
+    },
+    {
+      "title": "IMG_6995",
+      "full": "assets/img/abstract/IMG_6995.jpg",
+      "thumb": "assets/img/abstract/IMG_6995.jpg",
+      "size": {
+        "w": 2344,
+        "h": 3464
+      },
+      "explicitId": "img-6995"
+    },
+    {
+      "title": "IMG_6999",
+      "full": "assets/img/abstract/IMG_6999.jpg",
+      "thumb": "assets/img/abstract/IMG_6999.jpg",
+      "size": {
+        "w": 2619,
+        "h": 3108
+      },
+      "explicitId": "img-6999"
+    },
+    {
+      "title": "IMG_7002",
+      "full": "assets/img/abstract/IMG_7002.jpg",
+      "thumb": "assets/img/abstract/IMG_7002.jpg",
+      "size": {
+        "w": 2331,
+        "h": 3492
+      },
+      "explicitId": "img-7002"
+    },
+    {
+      "title": "IMG_7004",
+      "full": "assets/img/abstract/IMG_7004.jpg",
+      "thumb": "assets/img/abstract/IMG_7004.jpg",
+      "size": {
+        "w": 3018,
+        "h": 3780
+      },
+      "explicitId": "img-7004"
+    },
+    {
+      "title": "IMG_7007",
+      "full": "assets/img/abstract/IMG_7007.jpg",
+      "thumb": "assets/img/abstract/IMG_7007.jpg",
+      "size": {
+        "w": 3353,
+        "h": 4211
+      },
+      "explicitId": "img-7007"
+    },
+    {
+      "title": "IMG_7027",
+      "full": "assets/img/abstract/IMG_7027.jpg",
+      "thumb": "assets/img/abstract/IMG_7027.jpg",
+      "size": {
+        "w": 3305,
+        "h": 4786
+      },
+      "explicitId": "img-7027"
+    },
+    {
+      "title": "IMG_7033",
+      "full": "assets/img/abstract/IMG_7033.jpg",
+      "thumb": "assets/img/abstract/IMG_7033.jpg",
+      "size": {
+        "w": 2843,
+        "h": 3492
+      },
+      "explicitId": "img-7033"
+    },
+    {
+      "title": "IMG_7034",
+      "full": "assets/img/abstract/IMG_7034.jpg",
+      "thumb": "assets/img/abstract/IMG_7034.jpg",
+      "size": {
+        "w": 3465,
+        "h": 5202
+      },
+      "explicitId": "img-7034"
+    },
+    {
+      "title": "IMG_7035",
+      "full": "assets/img/abstract/IMG_7035.jpg",
+      "thumb": "assets/img/abstract/IMG_7035.jpg",
+      "size": {
+        "w": 2843,
+        "h": 3540
+      },
+      "explicitId": "img-7035"
+    },
+    {
+      "title": "IMG_7057",
+      "full": "assets/img/abstract/IMG_7057.jpg",
+      "thumb": "assets/img/abstract/IMG_7057.jpg",
+      "size": {
+        "w": 5202,
+        "h": 2266
+      },
+      "explicitId": "img-7057"
+    },
+    {
+      "title": "IMG_7064",
+      "full": "assets/img/abstract/IMG_7064.jpg",
+      "thumb": "assets/img/abstract/IMG_7064.jpg",
+      "size": {
+        "w": 2204,
+        "h": 5042
+      },
+      "explicitId": "img-7064"
+    },
+    {
+      "title": "IMG_7065",
+      "full": "assets/img/abstract/IMG_7065.jpg",
+      "thumb": "assets/img/abstract/IMG_7065.jpg",
+      "size": {
+        "w": 2092,
+        "h": 5042
+      },
+      "explicitId": "img-7065"
+    },
+    {
+      "title": "IMG_7073",
+      "full": "assets/img/abstract/IMG_7073.jpg",
+      "thumb": "assets/img/abstract/IMG_7073.jpg",
+      "size": {
+        "w": 2156,
+        "h": 5042
+      },
+      "explicitId": "img-7073"
+    },
+    {
+      "title": "IMG_7074",
+      "full": "assets/img/abstract/IMG_7074.jpg",
+      "thumb": "assets/img/abstract/IMG_7074.jpg",
+      "size": {
+        "w": 5046,
+        "h": 2170
+      },
+      "explicitId": "img-7074"
+    },
+    {
+      "title": "IMG_7075",
+      "full": "assets/img/abstract/IMG_7075.jpg",
+      "thumb": "assets/img/abstract/IMG_7075.jpg",
+      "size": {
+        "w": 5202,
+        "h": 2229
+      },
+      "explicitId": "img-7075"
+    },
+    {
+      "title": "IMG_7136",
+      "full": "assets/img/abstract/IMG_7136.jpg",
+      "thumb": "assets/img/abstract/IMG_7136.jpg",
+      "size": {
+        "w": 2132,
+        "h": 4970
+      },
+      "explicitId": "img-7136"
+    },
+    {
+      "title": "IMG_7141",
+      "full": "assets/img/abstract/IMG_7141.jpg",
+      "thumb": "assets/img/abstract/IMG_7141.jpg",
+      "size": {
+        "w": 3177,
+        "h": 4243
+      },
+      "explicitId": "img-7141"
+    },
+    {
+      "title": "IMG_7142",
+      "full": "assets/img/abstract/IMG_7142.jpg",
+      "thumb": "assets/img/abstract/IMG_7142.jpg",
+      "size": {
+        "w": 5106,
+        "h": 2254
+      },
+      "explicitId": "img-7142"
+    },
+    {
+      "title": "IMG_7145",
+      "full": "assets/img/abstract/IMG_7145.jpg",
+      "thumb": "assets/img/abstract/IMG_7145.jpg",
+      "size": {
+        "w": 5202,
+        "h": 2182
+      },
+      "explicitId": "img-7145"
+    },
+    {
+      "title": "IMG_7146",
+      "full": "assets/img/abstract/IMG_7146.jpg",
+      "thumb": "assets/img/abstract/IMG_7146.jpg",
+      "size": {
+        "w": 2060,
+        "h": 4930
+      },
+      "explicitId": "img-7146"
+    },
+    {
+      "title": "IMG_7147",
+      "full": "assets/img/abstract/IMG_7147.jpg",
+      "thumb": "assets/img/abstract/IMG_7147.jpg",
+      "size": {
+        "w": 4914,
+        "h": 2086
+      },
+      "explicitId": "img-7147"
+    },
+    {
+      "title": "IMG_7148",
+      "full": "assets/img/abstract/IMG_7148.jpg",
+      "thumb": "assets/img/abstract/IMG_7148.jpg",
+      "size": {
+        "w": 5202,
+        "h": 2194
+      },
+      "explicitId": "img-7148"
+    },
+    {
+      "title": "IMG_7149",
+      "full": "assets/img/abstract/IMG_7149.jpg",
+      "thumb": "assets/img/abstract/IMG_7149.jpg",
+      "size": {
+        "w": 4926,
+        "h": 2122
+      },
+      "explicitId": "img-7149"
+    },
+    {
+      "title": "IMG_7156",
+      "full": "assets/img/abstract/IMG_7156.jpg",
+      "thumb": "assets/img/abstract/IMG_7156.jpg",
+      "size": {
+        "w": 5118,
+        "h": 2194
+      },
+      "explicitId": "img-7156"
+    },
+    {
+      "title": "IMG_7157",
+      "full": "assets/img/abstract/IMG_7157.jpg",
+      "thumb": "assets/img/abstract/IMG_7157.jpg",
+      "size": {
+        "w": 4926,
+        "h": 2110
+      },
+      "explicitId": "img-7157"
+    },
+    {
+      "title": "IMG_7163",
+      "full": "assets/img/abstract/IMG_7163.jpg",
+      "thumb": "assets/img/abstract/IMG_7163.jpg",
+      "size": {
+        "w": 2092,
+        "h": 5202
+      },
+      "explicitId": "img-7163"
+    },
+    {
+      "title": "IMG_7165",
+      "full": "assets/img/abstract/IMG_7165.jpg",
+      "thumb": "assets/img/abstract/IMG_7165.jpg",
+      "size": {
+        "w": 5058,
+        "h": 2158
+      },
+      "explicitId": "img-7165"
+    },
+    {
+      "title": "IMG_7166",
+      "full": "assets/img/abstract/IMG_7166.jpg",
+      "thumb": "assets/img/abstract/IMG_7166.jpg",
+      "size": {
+        "w": 4962,
+        "h": 2074
+      },
+      "explicitId": "img-7166"
+    },
+    {
+      "title": "IMG_7167",
+      "full": "assets/img/abstract/IMG_7167.jpg",
+      "thumb": "assets/img/abstract/IMG_7167.jpg",
+      "size": {
+        "w": 4998,
+        "h": 2098
+      },
+      "explicitId": "img-7167"
+    },
+    {
+      "title": "IMG_7184",
+      "full": "assets/img/abstract/IMG_7184.jpg",
+      "thumb": "assets/img/abstract/IMG_7184.jpg",
+      "size": {
+        "w": 4854,
+        "h": 1991
+      },
+      "explicitId": "img-7184"
+    },
+    {
+      "title": "IMG_7186",
+      "full": "assets/img/abstract/IMG_7186.jpg",
+      "thumb": "assets/img/abstract/IMG_7186.jpg",
+      "size": {
+        "w": 2044,
+        "h": 4882
+      },
+      "explicitId": "img-7186"
+    },
+    {
+      "title": "IMG_7188",
+      "full": "assets/img/abstract/IMG_7188.jpg",
+      "thumb": "assets/img/abstract/IMG_7188.jpg",
+      "size": {
+        "w": 4782,
+        "h": 1979
+      },
+      "explicitId": "img-7188"
+    },
+    {
+      "title": "IMG_7201",
+      "full": "assets/img/abstract/IMG_7201.jpg",
+      "thumb": "assets/img/abstract/IMG_7201.jpg",
+      "size": {
+        "w": 3270,
+        "h": 2613
+      },
+      "explicitId": "img-7201"
+    },
+    {
+      "title": "IMG_7203",
+      "full": "assets/img/abstract/IMG_7203.jpg",
+      "thumb": "assets/img/abstract/IMG_7203.jpg",
+      "size": {
+        "w": 4278,
+        "h": 2889
+      },
+      "explicitId": "img-7203"
+    },
+    {
+      "title": "IMG_7205",
+      "full": "assets/img/abstract/IMG_7205.jpg",
+      "thumb": "assets/img/abstract/IMG_7205.jpg",
+      "size": {
+        "w": 4266,
+        "h": 2805
+      },
+      "explicitId": "img-7205"
+    },
+    {
+      "title": "IMG_7229",
+      "full": "assets/img/abstract/IMG_7229.jpg",
+      "thumb": "assets/img/abstract/IMG_7229.jpg",
+      "size": {
+        "w": 4074,
+        "h": 2949
+      },
+      "explicitId": "img-7229"
+    },
+    {
+      "title": "IMG_7270",
+      "full": "assets/img/abstract/IMG_7270.jpg",
+      "thumb": "assets/img/abstract/IMG_7270.jpg",
+      "size": {
+        "w": 4098,
+        "h": 3465
+      },
+      "explicitId": "img-7270"
+    },
+    {
+      "title": "IMG_7280",
+      "full": "assets/img/abstract/IMG_7280.jpg",
+      "thumb": "assets/img/abstract/IMG_7280.jpg",
+      "size": {
+        "w": 3337,
+        "h": 4323
+      },
+      "explicitId": "img-7280"
+    },
+    {
+      "title": "IMG_7524",
+      "full": "assets/img/abstract/IMG_7524.jpg",
+      "thumb": "assets/img/abstract/IMG_7524.jpg",
+      "size": {
+        "w": 3894,
+        "h": 2853
+      },
+      "explicitId": "img-7524"
+    },
+    {
+      "title": "IMG_7530",
+      "full": "assets/img/abstract/IMG_7530.jpg",
+      "thumb": "assets/img/abstract/IMG_7530.jpg",
+      "size": {
+        "w": 3930,
+        "h": 3153
+      },
+      "explicitId": "img-7530"
+    },
+    {
+      "title": "IMG_7542",
+      "full": "assets/img/abstract/IMG_7542.jpg",
+      "thumb": "assets/img/abstract/IMG_7542.jpg",
+      "size": {
+        "w": 4662,
+        "h": 3405
+      },
+      "explicitId": "img-7542"
+    },
+    {
+      "title": "IMG_7576",
+      "full": "assets/img/abstract/IMG_7576.jpg",
+      "thumb": "assets/img/abstract/IMG_7576.jpg",
+      "size": {
+        "w": 3193,
+        "h": 4435
+      },
+      "explicitId": "img-7576"
+    },
+    {
+      "title": "IMG_7578",
+      "full": "assets/img/abstract/IMG_7578.jpg",
+      "thumb": "assets/img/abstract/IMG_7578.jpg",
+      "size": {
+        "w": 4122,
+        "h": 2997
+      },
+      "explicitId": "img-7578"
+    },
+    {
+      "title": "IMG_7582",
+      "full": "assets/img/abstract/IMG_7582.jpg",
+      "thumb": "assets/img/abstract/IMG_7582.jpg",
+      "size": {
+        "w": 4806,
+        "h": 3465
+      },
+      "explicitId": "img-7582"
+    },
+    {
+      "title": "IMG_7583",
+      "full": "assets/img/abstract/IMG_7583.jpg",
+      "thumb": "assets/img/abstract/IMG_7583.jpg",
+      "size": {
+        "w": 3241,
+        "h": 4418
+      },
+      "explicitId": "img-7583"
+    },
+    {
+      "title": "IMG_7588",
+      "full": "assets/img/abstract/IMG_7588.jpg",
+      "thumb": "assets/img/abstract/IMG_7588.jpg",
+      "size": {
+        "w": 4638,
+        "h": 3141
+      },
+      "explicitId": "img-7588"
+    },
+    {
+      "title": "IMG_7593",
+      "full": "assets/img/abstract/IMG_7593.jpg",
+      "thumb": "assets/img/abstract/IMG_7593.jpg",
+      "size": {
+        "w": 3465,
+        "h": 4626
+      },
+      "explicitId": "img-7593"
+    },
+    {
+      "title": "IMG_7594",
+      "full": "assets/img/abstract/IMG_7594.jpg",
+      "thumb": "assets/img/abstract/IMG_7594.jpg",
+      "size": {
+        "w": 3241,
+        "h": 4578
+      },
+      "explicitId": "img-7594"
+    },
+    {
+      "title": "IMG_7596",
+      "full": "assets/img/abstract/IMG_7596.jpg",
+      "thumb": "assets/img/abstract/IMG_7596.jpg",
+      "size": {
+        "w": 3353,
+        "h": 4515
+      },
+      "explicitId": "img-7596"
+    },
+    {
+      "title": "IMG_7598",
+      "full": "assets/img/abstract/IMG_7598.jpg",
+      "thumb": "assets/img/abstract/IMG_7598.jpg",
+      "size": {
+        "w": 4866,
+        "h": 2925
+      },
+      "explicitId": "img-7598"
+    },
+    {
+      "title": "IMG_7604",
+      "full": "assets/img/abstract/IMG_7604.jpg",
+      "thumb": "assets/img/abstract/IMG_7604.jpg",
+      "size": {
+        "w": 4110,
+        "h": 3189
+      },
+      "explicitId": "img-7604"
+    },
+    {
+      "title": "IMG_7618",
+      "full": "assets/img/abstract/IMG_7618.jpg",
+      "thumb": "assets/img/abstract/IMG_7618.jpg",
+      "size": {
+        "w": 4326,
+        "h": 3213
+      },
+      "explicitId": "img-7618"
+    },
+    {
+      "title": "IMG_7621",
+      "full": "assets/img/abstract/IMG_7621.jpg",
+      "thumb": "assets/img/abstract/IMG_7621.jpg",
+      "size": {
+        "w": 3177,
+        "h": 4514
+      },
+      "explicitId": "img-7621"
+    },
+    {
+      "title": "IMG_7626",
+      "full": "assets/img/abstract/IMG_7626.jpg",
+      "thumb": "assets/img/abstract/IMG_7626.jpg",
+      "size": {
+        "w": 4374,
+        "h": 3297
+      },
+      "explicitId": "img-7626"
+    },
+    {
+      "title": "IMG_7721",
+      "full": "assets/img/abstract/IMG_7721.jpg",
+      "thumb": "assets/img/abstract/IMG_7721.jpg",
+      "size": {
+        "w": 3990,
+        "h": 3345
+      },
+      "explicitId": "img-7721"
+    },
+    {
+      "title": "IMG_7722",
+      "full": "assets/img/abstract/IMG_7722.jpg",
+      "thumb": "assets/img/abstract/IMG_7722.jpg",
+      "size": {
+        "w": 5070,
+        "h": 3057
+      },
+      "explicitId": "img-7722"
+    },
+    {
+      "title": "IMG_7724",
+      "full": "assets/img/abstract/IMG_7724.jpg",
+      "thumb": "assets/img/abstract/IMG_7724.jpg",
+      "size": {
+        "w": 5070,
+        "h": 3249
+      },
+      "explicitId": "img-7724"
+    },
+    {
+      "title": "IMG_7725",
+      "full": "assets/img/abstract/IMG_7725.jpg",
+      "thumb": "assets/img/abstract/IMG_7725.jpg",
+      "size": {
+        "w": 4230,
+        "h": 3357
+      },
+      "explicitId": "img-7725"
+    },
+    {
+      "title": "IMG_7726",
+      "full": "assets/img/abstract/IMG_7726.jpg",
+      "thumb": "assets/img/abstract/IMG_7726.jpg",
+      "size": {
+        "w": 4458,
+        "h": 3465
+      },
+      "explicitId": "img-7726"
+    },
+    {
+      "title": "IMG_7728",
+      "full": "assets/img/abstract/IMG_7728.jpg",
+      "thumb": "assets/img/abstract/IMG_7728.jpg",
+      "size": {
+        "w": 4986,
+        "h": 2517
+      },
+      "explicitId": "img-7728"
+    },
+    {
+      "title": "IMG_7729",
+      "full": "assets/img/abstract/IMG_7729.jpg",
+      "thumb": "assets/img/abstract/IMG_7729.jpg",
+      "size": {
+        "w": 3369,
+        "h": 4946
+      },
+      "explicitId": "img-7729"
+    },
+    {
+      "title": "IMG_7733",
+      "full": "assets/img/abstract/IMG_7733.jpg",
+      "thumb": "assets/img/abstract/IMG_7733.jpg",
+      "size": {
+        "w": 4386,
+        "h": 3285
+      },
+      "explicitId": "img-7733"
+    },
+    {
+      "title": "IMG_7774",
+      "full": "assets/img/abstract/IMG_7774.jpg",
+      "thumb": "assets/img/abstract/IMG_7774.jpg",
+      "size": {
+        "w": 4302,
+        "h": 3465
+      },
+      "explicitId": "img-7774"
+    },
+    {
+      "title": "IMG_7895",
+      "full": "assets/img/abstract/IMG_7895.jpg",
+      "thumb": "assets/img/abstract/IMG_7895.jpg",
+      "size": {
+        "w": 4554,
+        "h": 3465
+      },
+      "explicitId": "img-7895"
+    },
+    {
+      "title": "IMG_7904",
+      "full": "assets/img/abstract/IMG_7904.jpg",
+      "thumb": "assets/img/abstract/IMG_7904.jpg",
+      "size": {
+        "w": 4566,
+        "h": 3465
+      },
+      "explicitId": "img-7904"
+    },
+    {
+      "title": "IMG_7906",
+      "full": "assets/img/abstract/IMG_7906.jpg",
+      "thumb": "assets/img/abstract/IMG_7906.jpg",
+      "size": {
+        "w": 4794,
+        "h": 3465
+      },
+      "explicitId": "img-7906"
+    },
+    {
+      "title": "IMG_7908",
+      "full": "assets/img/abstract/IMG_7908.jpg",
+      "thumb": "assets/img/abstract/IMG_7908.jpg",
+      "size": {
+        "w": 4746,
+        "h": 3465
+      },
+      "explicitId": "img-7908"
+    },
+    {
+      "title": "IMG_7909",
+      "full": "assets/img/abstract/IMG_7909.jpg",
+      "thumb": "assets/img/abstract/IMG_7909.jpg",
+      "size": {
+        "w": 4830,
+        "h": 3465
+      },
+      "explicitId": "img-7909"
+    },
+    {
+      "title": "IMG_7911",
+      "full": "assets/img/abstract/IMG_7911.jpg",
+      "thumb": "assets/img/abstract/IMG_7911.jpg",
+      "size": {
+        "w": 4794,
+        "h": 3465
+      },
+      "explicitId": "img-7911"
+    },
+    {
+      "title": "IMG_7912",
+      "full": "assets/img/abstract/IMG_7912.jpg",
+      "thumb": "assets/img/abstract/IMG_7912.jpg",
+      "size": {
+        "w": 4998,
+        "h": 3465
+      },
+      "explicitId": "img-7912"
+    },
+    {
+      "title": "IMG_7913",
+      "full": "assets/img/abstract/IMG_7913.jpg",
+      "thumb": "assets/img/abstract/IMG_7913.jpg",
+      "size": {
+        "w": 4542,
+        "h": 3465
+      },
+      "explicitId": "img-7913"
+    },
+    {
+      "title": "IMG_7915",
+      "full": "assets/img/abstract/IMG_7915.jpg",
+      "thumb": "assets/img/abstract/IMG_7915.jpg",
+      "size": {
+        "w": 4746,
+        "h": 3465
+      },
+      "explicitId": "img-7915"
+    },
+    {
+      "title": "The Enchanting",
+      "full": "assets/img/abstract/THE_ENCHANTING.jpg",
+      "thumb": "assets/img/abstract/THE_ENCHANTING.jpg",
+      "size": {
+        "w": 5202,
+        "h": 3465
+      },
+      "explicitId": "the-enchanting"
+    },
+    {
+      "title": "The Enterity",
+      "full": "assets/img/abstract/THE_ENTERITY.jpg",
+      "thumb": "assets/img/abstract/THE_ENTERITY.jpg",
+      "size": {
+        "w": 3465,
+        "h": 5202
+      },
+      "explicitId": "the-enterity"
+    },
+    {
+      "title": "The Fact",
+      "full": "assets/img/abstract/THE_FACT.jpg",
+      "thumb": "assets/img/abstract/THE_FACT.jpg",
+      "size": {
+        "w": 2859,
+        "h": 4099
+      },
+      "explicitId": "the-fact"
+    },
+    {
+      "title": "The Mair Of Thougths",
+      "full": "assets/img/abstract/THE_MAIR_OF_THOUGTHS.jpg",
+      "thumb": "assets/img/abstract/THE_MAIR_OF_THOUGTHS.jpg",
+      "size": {
+        "w": 3990,
+        "h": 2602
+      },
+      "explicitId": "the-mair-of-thougths"
+    },
+    {
+      "title": "The Swiftness",
+      "full": "assets/img/abstract/THE_SWIFTNESS.jpg",
+      "thumb": "assets/img/abstract/THE_SWIFTNESS.jpg",
+      "size": {
+        "w": 5082,
+        "h": 2661
+      },
+      "explicitId": "the-swiftness"
+    },
+    {
+      "title": "Twins",
+      "full": "assets/img/abstract/TWINS.jpg",
+      "thumb": "assets/img/abstract/TWINS.jpg",
+      "size": {
+        "w": 3465,
+        "h": 4099
+      },
+      "explicitId": "twins"
     }
   ],
   "colors": [
