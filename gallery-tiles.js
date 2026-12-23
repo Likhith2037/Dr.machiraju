@@ -48,32 +48,61 @@
     const grid=make('div','gallery-collection-grid');
     section.append(title,lead,status,grid);main.append(section);
     document.title='Gallery — Collections — Dr. Machiraju';
-    try {
-      const response=await fetch('artworks.html');if(!response.ok)throw new Error('HTTP '+response.status);
-      const catalog=new DOMParser().parseFromString(await response.text(),'text/html');
-      const groups=new Map((window.SITE_DATA?.COLLECTIONS||[]).map(c=>[c.id,[]]));
-      catalog.querySelectorAll('.art-card').forEach(card=>{
-        const id=card.dataset.collection||card.dataset.category;if(!id)return;
-        if(!groups.has(id))groups.set(id,[]);groups.get(id).push(card);
+    try {      /* main-gallery-catalogue-fast-path */
+      const groups = new Map();
+      const data = window.SITE_DATA;
+      if (data?.CATALOGUE && Array.isArray(data.COLLECTIONS)) {
+        for (const collection of data.COLLECTIONS) {
+          const works = data.WORKS[collection.id] || [];
+          const first = works[0];
+          groups.set(collection.id, {
+            name: collection.name,
+            cover: first?.thumb || first?.full || collection.cover,
+            count: works.length
+          });
+        }
+      } else {
+        const response = await fetch('artworks.html');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const catalog = new DOMParser().parseFromString(await response.text(), 'text/html');
+        for (const card of catalog.querySelectorAll('.art-card')) {
+          const id = card.dataset.collection || card.dataset.category;
+          if (!id) continue;
+          if (!groups.has(id)) {
+            const tag = card.querySelector('.art-card-tag')?.textContent.split('·')[0].trim();
+            groups.set(id, {name: names[id] || tag || id, cover: card.querySelector('img')?.getAttribute('src'), count: 0});
+          }
+          groups.get(id).count++;
+        }
+      }
+      if (!groups.size) throw new Error('No collections found in the catalogue.');
+      let firstCover = true;
+      groups.forEach(({name, cover: source, count}, id) => {
+        const anchor = make('a', 'gallery-collection-tile');
+        anchor.href = 'gallery.html?collection=' + encodeURIComponent(id);
+        anchor.setAttribute('aria-label', 'Open ' + name + ' collection');
+        const cover = make('span', 'gallery-collection-cover');
+        if (source) {
+          const image = make('img');
+          image.alt = name + ' collection cover';
+          image.loading = firstCover ? 'eager' : 'lazy';
+          image.decoding = 'async';
+          if (firstCover) image.setAttribute('fetchpriority', 'high');
+          firstCover = false;
+          image.addEventListener('error', () => {
+            image.hidden = true;
+            cover.append(make('span', '', 'Preview unavailable'));
+          }, {once: true});
+          image.src = source;
+          cover.append(image);
+        } else cover.append(make('span', '', 'Preview unavailable'));
+        const heading = make('h2', '', name);
+        const meta = make('span', 'gallery-collection-meta');
+        meta.append(make('span', '', count + ' ' + (count === 1 ? 'painting' : 'paintings')), make('span', '', 'Explore →'));
+        anchor.append(cover, heading, meta);
+        grid.append(anchor);
       });
-      if(!groups.size)throw new Error('No collections found in the catalogue.');
-      groups.forEach((cards,id)=>{
-        const tag=cards[0]?.querySelector('.art-card-tag')?.textContent.split('·')[0].trim();
-        const name=names[id]||tag||id;
-        const anchor=make('a','gallery-collection-tile');
-        anchor.href='gallery.html?collection='+encodeURIComponent(id);
-        anchor.setAttribute('aria-label','Open '+name+' collection');
-        const cover=make('span','gallery-collection-cover');
-        const source=cards[0]?.querySelector('img')?.getAttribute('src') || window.SITE_DATA?.collectionById(id)?.cover;
-        if(source) {
-          const image=make('img');image.src=source;image.alt=name+' collection cover';image.loading='lazy';image.decoding='async';
-          image.addEventListener('error',()=>{image.hidden=true;cover.append(make('span','','Preview unavailable'));},{once:true});cover.append(image);
-        } else cover.append(make('span','','Preview unavailable'));
-        const heading=make('h2','',name),meta=make('span','gallery-collection-meta');
-        meta.append(make('span','',cards.length+' '+(cards.length===1?'painting':'paintings')),make('span','','Explore →'));
-        anchor.append(cover,heading,meta);grid.append(anchor);
-      });
-      status.textContent=groups.size+' collections';
+      status.textContent = groups.size + ' collections';
     } catch(error) {
       status.textContent='Collections could not load. Refresh the page or open the full catalogue.';
       const fallback=make('a','gallery-collection-back','Browse all artworks →');fallback.href='artworks.html';section.append(fallback);

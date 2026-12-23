@@ -583,24 +583,6 @@
         "id": "melakarta-nagaanandini"
       },
       {
-        "title": "Nama-Narayana",
-        "full": "assets/img/melakarta/Nama-Narayana.png",
-        "thumb": "assets/img/melakarta/Nama-Narayana.png",
-        "explicitId": "melakarta-nama-narayana",
-        "medium": "Oil on canvas",
-        "dimensions": "24 × 30 in",
-        "id": "melakarta-nama-narayana"
-      },
-      {
-        "title": "Natabhiravi",
-        "full": "assets/img/melakarta/Natabhiravi.png",
-        "thumb": "assets/img/melakarta/Natabhiravi.png",
-        "explicitId": "melakarta-natabhiravi",
-        "medium": "Oil on canvas",
-        "dimensions": "24 × 30 in",
-        "id": "melakarta-natabhiravi"
-      },
-      {
         "title": "Navaneetam",
         "full": "assets/img/melakarta/Navaneetam.png",
         "thumb": "assets/img/melakarta/Navaneetam.png",
@@ -786,6 +768,34 @@
         "notes": "",
         "image": "assets/img/melakarta/Yaagapriya.png",
         "id": "melakarta-yaagapriya"
+      },
+      {
+        "title": "Nama",
+        "full": "assets/img/melakarta/Nama-Narayana.png",
+        "thumb": "assets/img/melakarta/Nama-Narayana.png",
+        "explicitId": "melakarta-nama-narayana",
+        "medium": "Oil on canvas",
+        "dimensions": "24 × 30 in",
+        "id": "melakarta-nama-narayana",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/melakarta/Nama-Narayana.png"
+      },
+      {
+        "title": "Nama",
+        "full": "assets/img/melakarta/Nama-Narayana.png",
+        "thumb": "assets/img/melakarta/Nama-Narayana.png",
+        "explicitId": "melakarta-c69eff87e5288c1b0f54c7fd",
+        "medium": "Oil on canvas",
+        "dimensions": "24 × 30 in",
+        "id": "melakarta-c69eff87e5288c1b0f54c7fd",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/melakarta/Nama-Narayana.png"
       }
     ],
     "spiritual": [
@@ -1158,151 +1168,74 @@
     ],
     "ganapathi": [
       {
-        "title": "Abhayam",
-        "full": "assets/img/ganapathi/other/Abhayam.jpg",
-        "thumb": "assets/img/ganapathi/other/Abhayam.jpg",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "size": {
-          "w": 3241,
-          "h": 4818
-        },
-        "explicitId": "abhayam",
-        "catalogueId": "DM-000012",
-        "recordStatus": "verified",
-        "id": "abhayam"
-      },
-      {
-        "title": "Varna Hela",
-        "full": "assets/img/ganapathi/ganesha/Abhayam-2.jpg",
-        "thumb": "assets/img/ganapathi/ganesha/Abhayam-2.jpg",
-        "medium": "Pastels on Art Paper",
-        "dimensions": "12*14 inches",
-        "year": "1987",
-        "availability": "Available for Sale Unframed",
-        "notes": "Ganapathi Paintings · Pastels on Art Paper · 12×14 in · 1987 (per live caption). Availability to be confirmed by the studio.",
-        "size": {
-          "w": 2384,
-          "h": 3369
-        },
-        "explicitId": "varna-hela",
-        "catalogueId": "GP-52",
-        "recordStatus": "verified",
-        "id": "varna-hela"
-      },
-      {
-        "title": "Abhaya Ganapthi",
-        "full": "assets/img/ganapathi/ganesha/Abhya_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/ganesha/Abhya_Ganapathi.jpg",
-        "notes": "Ganapathi Paintings · Oil paint on cardboard · 11×15 in · 1998. Availability to be confirmed by the studio.",
-        "size": {
-          "w": 11,
-          "h": 15
-        },
-        "explicitId": "abhya-ganapathi",
-        "catalogueId": "27",
-        "recordStatus": "verified",
-        "id": "abhya-ganapathi"
+        "title": "Tanu Nanu",
+        "full": "assets/img/ganapathi/Tanu_Nanu.jpg",
+        "thumb": "assets/img/ganapathi/Tanu_Nanu.jpg",
+        "id": "ganapathi-a1cf7af5eb0e0e7e4a190b84",
+        "explicitId": "ganapathi-a1cf7af5eb0e0e7e4a190b84"
       },
       {
         "title": "Lakshmi Ganapathi",
-        "full": "assets/img/ganapathi/other/Lakshmi_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/other/Lakshmi_Ganapathi.jpg",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "size": {
-          "w": 2154,
-          "h": 2998
-        },
-        "explicitId": "lakshmi-ganapathi",
-        "catalogueId": "GP-43",
-        "recordStatus": "verified",
-        "id": "lakshmi-ganapathi"
+        "full": "assets/img/ganapathi/Lakshmi_Ganapathi.jpg",
+        "thumb": "assets/img/ganapathi/Lakshmi_Ganapathi.jpg",
+        "id": "ganapathi-512414399c5e99e88688d61c",
+        "explicitId": "ganapathi-512414399c5e99e88688d61c",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Lakshmi_Ganapathi.jpg"
       },
       {
         "title": "Nathhya Hela",
-        "full": "assets/img/ganapathi/other/Nathhya_Hela.jpg",
-        "thumb": "assets/img/ganapathi/other/Nathhya_Hela.jpg",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "size": {
-          "w": 4902,
-          "h": 3465
-        },
-        "explicitId": "nathhya-hela",
-        "catalogueId": "GP-01",
-        "recordStatus": "verified",
-        "id": "nathhya-hela"
-      },
-      {
-        "title": "Natya Ganapati",
-        "full": "assets/img/ganapathi/ganesha/Dancing-Force-1.jpg",
-        "thumb": "assets/img/ganapathi/ganesha/Dancing-Force-1.jpg",
-        "medium": "Oil on art paper",
-        "dimensions": "22*27 inches",
-        "year": "1987",
-        "availability": "Available for Sale Unframed",
-        "notes": "Ganapathi Paintings · Oil on art paper · 22×27 in · 1987 (per live caption). Availability to be confirmed by the studio.",
-        "size": {
-          "w": 3465,
-          "h": 5202
-        },
-        "explicitId": "natya-ganapati",
-        "catalogueId": "8",
-        "recordStatus": "verified",
-        "id": "natya-ganapati"
-      },
-      {
-        "title": "Sindhuram Lambotaram",
-        "full": "assets/img/ganapathi/other/Sindhuram_Lambotaram.jpg",
-        "thumb": "assets/img/ganapathi/other/Sindhuram_Lambotaram.jpg",
-        "medium": "Oil on Art Paper",
-        "dimensions": "12*14 inches",
-        "year": "1986",
-        "availability": "Available for Sale Unframed",
-        "notes": "Ganapathi Paintings · Oil on Art Paper · 12×14 in · 1986 (per live caption). Availability to be confirmed by the studio.",
-        "size": {
-          "w": 3145,
-          "h": 4706
-        },
-        "explicitId": "sindhuram-lambotaram",
-        "catalogueId": "GP-SL",
-        "recordStatus": "verified",
-        "id": "sindhuram-lambotaram"
+        "full": "assets/img/ganapathi/Nathhya_Hela.jpg",
+        "thumb": "assets/img/ganapathi/Nathhya_Hela.jpg",
+        "id": "ganapathi-fc3b5a7fda5347150542b3c8",
+        "explicitId": "ganapathi-fc3b5a7fda5347150542b3c8",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Nathhya_Hela.jpg"
       },
       {
         "title": "VILASA GANAPATHI",
-        "full": "assets/img/ganapathi/other/VILASA_GANAPATHI.jpg",
-        "thumb": "assets/img/ganapathi/other/VILASA_GANAPATHI.jpg",
+        "full": "assets/img/ganapathi/VILASA_GANAPATHI.jpg",
+        "thumb": "assets/img/ganapathi/VILASA_GANAPATHI.jpg",
+        "id": "ganapathi-cca8b2fbbd3467f22c8a7d19",
+        "explicitId": "ganapathi-cca8b2fbbd3467f22c8a7d19",
+        "catalogueId": "GP-53",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
         "medium": "Oil on Art Paper",
         "dimensions": "22*28 inches",
         "year": "1988",
-        "availability": "Available for Sale Unframed",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "size": {
-          "w": 2938,
-          "h": 4068
-        },
-        "explicitId": "vilasa-ganapathi",
-        "catalogueId": "GP-53",
-        "recordStatus": "verified",
-        "id": "vilasa-ganapathi"
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/VILASA_GANAPATHI.jpg"
       },
       {
         "title": "Yoga Ganapathi",
-        "full": "assets/img/ganapathi/other/Yoga_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/other/Yoga_Ganapathi.jpg",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "size": {
-          "w": 3465,
-          "h": 5202
-        },
-        "explicitId": "yoga-ganapathi",
+        "full": "assets/img/ganapathi/Yoga_Ganapathi.jpg",
+        "thumb": "assets/img/ganapathi/Yoga_Ganapathi.jpg",
+        "id": "ganapathi-0cd9d930d69917441a4e42c0",
+        "explicitId": "ganapathi-0cd9d930d69917441a4e42c0",
         "catalogueId": "GP-54",
-        "recordStatus": "verified",
-        "id": "yoga-ganapathi"
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Yoga_Ganapathi.jpg"
       },
       {
         "title": "The Mystic Force",
-        "full": "assets/img/ganapathi/other/The-Mystic-Force.jpg",
-        "thumb": "assets/img/ganapathi/other/The-Mystic-Force.jpg",
+        "full": "assets/img/ganapathi/upload-bd940284c46202a2e271b7d69069aa4edf48c768c336fe0e7bf2a4b33ad33d00.jpg",
+        "thumb": "assets/img/ganapathi/upload-bd940284c46202a2e271b7d69069aa4edf48c768c336fe0e7bf2a4b33ad33d00.jpg",
         "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
         "size": {
           "w": 3337,
@@ -1311,835 +1244,576 @@
         "explicitId": "the-mystic-force",
         "catalogueId": "GP-50",
         "recordStatus": "verified",
-        "id": "the-mystic-force"
-      },
-      {
-        "title": "Krishna Ganapathi",
-        "full": "assets/img/ganapathi/other/Krishna_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/other/Krishna_Ganapathi.jpg",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "size": {
-          "w": 4613,
-          "h": 3084
-        },
-        "explicitId": "krishna-ganapathi",
-        "catalogueId": "GP-42",
-        "recordStatus": "verified",
-        "id": "krishna-ganapathi"
-      },
-      {
-        "title": "Sasya Ganapathi",
-        "full": "assets/img/ganapathi/other/Sasya_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/other/Sasya_Ganapathi.jpg",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "size": {
-          "w": 2757,
-          "h": 4040
-        },
-        "explicitId": "sasya-ganapathi",
-        "catalogueId": "GP-46",
-        "recordStatus": "verified",
-        "id": "sasya-ganapathi"
-      },
-      {
-        "title": "Abhya Varna Ganapathi",
-        "full": "assets/img/ganapathi/other/Abhya_Varna_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/other/Abhya_Varna_Ganapathi.jpg",
-        "explicitId": "abhya-varna-ganapathi",
-        "catalogueId": "GP-05",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "abhya-varna-ganapathi"
-      },
-      {
-        "title": "ANALIZED GOLD",
-        "full": "assets/img/ganapathi/other/ANALIZED_GOLD.jpg",
-        "thumb": "assets/img/ganapathi/other/ANALIZED_GOLD.jpg",
-        "explicitId": "analized-gold",
-        "catalogueId": "GP-06",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "analized-gold"
-      },
-      {
-        "title": "Bala Ganapathi",
-        "full": "assets/img/ganapathi/ganesha/Bala_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/ganesha/Bala_Ganapathi.jpg",
-        "explicitId": "bala-ganapathi",
-        "catalogueId": "6",
-        "recordStatus": "verified",
-        "medium": "Oil on art paper",
-        "dimensions": "22 × 27 in",
-        "notes": "Ganapathi Paintings · details provided by the owner. Availability to be confirmed by the studio.",
-        "id": "bala-ganapathi"
-      },
-      {
-        "title": "BALA SAREEA",
-        "full": "assets/img/ganapathi/other/BALA_SAREEA.jpg",
-        "thumb": "assets/img/ganapathi/other/BALA_SAREEA.jpg",
-        "explicitId": "bala-sareea",
-        "catalogueId": "GP-08",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "bala-sareea"
-      },
-      {
-        "title": "Divinity in greens",
-        "full": "assets/img/ganapathi/other/Divinity-in-greens.jpg",
-        "thumb": "assets/img/ganapathi/other/Divinity-in-greens.jpg",
-        "explicitId": "divinity-in-greens",
-        "catalogueId": "GP-10",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "divinity-in-greens"
-      },
-      {
-        "title": "Ganesha",
-        "full": "assets/img/ganapathi/ganesha/DSC03865-copy.jpg",
-        "thumb": "assets/img/ganapathi/ganesha/DSC03865-copy.jpg",
-        "explicitId": "ganesha-dsc03865-copy",
-        "catalogueId": "33",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · 6×4 ft · 2020 · Pastels on Canvas. Availability to be confirmed by the studio.",
-        "id": "ganesha-dsc03865-copy"
-      },
-      {
-        "title": "DUNDHI GANAPATHI",
-        "full": "assets/img/ganapathi/other/DUNDHI_GANAPATHI.jpg",
-        "thumb": "assets/img/ganapathi/other/DUNDHI_GANAPATHI.jpg",
-        "explicitId": "dundhi-ganapathi",
-        "catalogueId": "GP-12",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "dundhi-ganapathi"
-      },
-      {
-        "title": "Ganapathi In Baboles",
-        "full": "assets/img/ganapathi/other/Ganapathi_In_Baboles.jpg",
-        "thumb": "assets/img/ganapathi/other/Ganapathi_In_Baboles.jpg",
-        "explicitId": "ganapathi-in-baboles",
-        "catalogueId": "GP-13",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "ganapathi-in-baboles"
-      },
-      {
-        "title": "Ganapathi in Scarlet",
-        "full": "assets/img/ganapathi/other/Ganapathi_In_Scarlet.jpg",
-        "thumb": "assets/img/ganapathi/other/Ganapathi_In_Scarlet.jpg",
-        "explicitId": "ganapathi-in-scarlet",
-        "catalogueId": "GP-16",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "ganapathi-in-scarlet"
-      },
-      {
-        "title": "Ganapathi In Yellows",
-        "full": "assets/img/ganapathi/other/Ganapathi_In_Yellows.jpg",
-        "thumb": "assets/img/ganapathi/other/Ganapathi_In_Yellows.jpg",
-        "explicitId": "ganapathi-in-yellows",
-        "catalogueId": "GP-15",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "ganapathi-in-yellows"
-      },
-      {
-        "title": "IMG_6890",
-        "full": "assets/img/ganapathi/other/IMG_6890.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_6890.jpg",
-        "explicitId": "img-6890",
-        "catalogueId": "GP-17",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-6890"
-      },
-      {
-        "title": "IMG_6918",
-        "full": "assets/img/ganapathi/other/IMG_6918.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_6918.jpg",
-        "explicitId": "img-6918",
-        "catalogueId": "GP-19",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-6918"
-      },
-      {
-        "title": "IMG_6919",
-        "full": "assets/img/ganapathi/other/IMG_6919.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_6919.jpg",
-        "explicitId": "img-6919",
-        "catalogueId": "GP-20",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-6919"
-      },
-      {
-        "title": "IMG_6923",
-        "full": "assets/img/ganapathi/other/IMG_6923.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_6923.jpg",
-        "explicitId": "img-6923",
-        "catalogueId": "GP-21",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-6923"
-      },
-      {
-        "title": "IMG_6998",
-        "full": "assets/img/ganapathi/other/IMG_6998.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_6998.jpg",
-        "explicitId": "img-6998",
-        "catalogueId": "GP-22",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-6998"
-      },
-      {
-        "title": "IMG_7005",
-        "full": "assets/img/ganapathi/other/IMG_7005.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7005.jpg",
-        "explicitId": "img-7005",
-        "catalogueId": "GP-23",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7005"
-      },
-      {
-        "title": "IMG_7089",
-        "full": "assets/img/ganapathi/other/IMG_7089.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7089.jpg",
-        "explicitId": "img-7089",
-        "catalogueId": "GP-24",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7089"
-      },
-      {
-        "title": "IMG_7198",
-        "full": "assets/img/ganapathi/other/IMG_7198.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7198.jpg",
-        "explicitId": "img-7198",
-        "catalogueId": "GP-25",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7198"
-      },
-      {
-        "title": "IMG_7226",
-        "full": "assets/img/ganapathi/other/IMG_7226.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7226.jpg",
-        "explicitId": "img-7226",
-        "catalogueId": "GP-26",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7226"
-      },
-      {
-        "title": "IMG_7228",
-        "full": "assets/img/ganapathi/other/IMG_7228.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7228.jpg",
-        "explicitId": "img-7228",
-        "catalogueId": "GP-27",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7228"
-      },
-      {
-        "title": "IMG_7501",
-        "full": "assets/img/ganapathi/other/IMG_7501.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7501.jpg",
-        "explicitId": "img-7501",
-        "catalogueId": "GP-28",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7501"
-      },
-      {
-        "title": "IMG_7541",
-        "full": "assets/img/ganapathi/other/IMG_7541.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7541.jpg",
-        "explicitId": "img-7541",
-        "catalogueId": "GP-30",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7541"
-      },
-      {
-        "title": "IMG_7549",
-        "full": "assets/img/ganapathi/other/IMG_7549.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7549.jpg",
-        "explicitId": "img-7549",
-        "catalogueId": "GP-32",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7549"
-      },
-      {
-        "title": "IMG_7575",
-        "full": "assets/img/ganapathi/other/IMG_7575.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7575.jpg",
-        "explicitId": "img-7575",
-        "catalogueId": "GP-33",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7575"
-      },
-      {
-        "title": "IMG_7590",
-        "full": "assets/img/ganapathi/other/IMG_7590.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7590.jpg",
-        "explicitId": "img-7590",
-        "catalogueId": "GP-35",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7590"
-      },
-      {
-        "title": "IMG_7668",
-        "full": "assets/img/ganapathi/other/IMG_7668.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7668.jpg",
-        "explicitId": "img-7668",
-        "catalogueId": "GP-36",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7668"
-      },
-      {
-        "title": "IMG_7685",
-        "full": "assets/img/ganapathi/other/IMG_7685.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7685.jpg",
-        "explicitId": "img-7685",
-        "catalogueId": "GP-37",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7685"
-      },
-      {
-        "title": "IMG_7740",
-        "full": "assets/img/ganapathi/other/IMG_7740.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7740.jpg",
-        "explicitId": "img-7740",
-        "catalogueId": "GP-38",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7740"
-      },
-      {
-        "title": "IMG_7747",
-        "full": "assets/img/ganapathi/other/IMG_7747.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7747.jpg",
-        "explicitId": "img-7747",
-        "catalogueId": "GP-39",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7747"
-      },
-      {
-        "title": "IMG_8759",
-        "full": "assets/img/ganapathi/other/IMG_8759.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_8759.jpg",
-        "explicitId": "img-8759",
-        "catalogueId": "GP-40",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-8759"
-      },
-      {
-        "title": "IMG_9620",
-        "full": "assets/img/ganapathi/other/IMG_9620.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_9620.jpg",
-        "explicitId": "img-9620",
-        "catalogueId": "GP-41",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-9620"
-      },
-      {
-        "title": "LakshmiGanapathi",
-        "full": "assets/img/ganapathi/other/LakshmiGanapathi.jpg",
-        "thumb": "assets/img/ganapathi/other/LakshmiGanapathi.jpg",
-        "explicitId": "lakshmiganapathi",
-        "catalogueId": "GP-44",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "lakshmiganapathi"
-      },
-      {
-        "title": "Nruthya Ganapathi",
-        "full": "assets/img/ganapathi/ganesha/Nathya_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/ganesha/Nathya_Ganapathi.jpg",
-        "explicitId": "nruthya-ganapathi",
-        "catalogueId": "35",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · Oil paints on canvas · 1992 · 4×2.5 ft. Availability to be confirmed by the studio.",
-        "id": "nruthya-ganapathi"
-      },
-      {
-        "title": "Tanu Nanu",
-        "full": "assets/img/ganapathi/other/Tanu_Nanu.jpg",
-        "thumb": "assets/img/ganapathi/other/Tanu_Nanu.jpg",
-        "explicitId": "tanu-nanu",
-        "catalogueId": "GP-48",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "tanu-nanu"
-      },
-      {
-        "title": "The doubt",
-        "full": "assets/img/ganapathi/other/The-doubt.jpg",
-        "thumb": "assets/img/ganapathi/other/The-doubt.jpg",
-        "explicitId": "the-doubt",
-        "catalogueId": "GP-49",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "the-doubt"
-      },
-      {
-        "title": "Ganapathi in Scarlet",
-        "full": "assets/img/ganapathi/other/Ganapathi-in-Scarlet.jpg",
-        "thumb": "assets/img/ganapathi/other/Ganapathi-in-Scarlet.jpg",
-        "explicitId": "ganapathi-in-scarlet-2",
-        "catalogueId": "GP-14",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "ganapathi-in-scarlet-2"
-      },
-      {
-        "title": "IMG_6895",
-        "full": "assets/img/ganapathi/other/IMG_6895.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_6895.jpg",
-        "explicitId": "img-6895",
-        "catalogueId": "GP-18",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-6895"
-      },
-      {
-        "title": "IMG_7505",
-        "full": "assets/img/ganapathi/other/IMG_7505.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7505.jpg",
-        "explicitId": "img-7505",
-        "catalogueId": "GP-29",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7505"
-      },
-      {
-        "title": "IMG_7546",
-        "full": "assets/img/ganapathi/other/IMG_7546.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7546.jpg",
-        "explicitId": "img-7546",
-        "catalogueId": "GP-31",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7546"
-      },
-      {
-        "title": "IMG_7587",
-        "full": "assets/img/ganapathi/other/IMG_7587.jpg",
-        "thumb": "assets/img/ganapathi/other/IMG_7587.jpg",
-        "explicitId": "img-7587",
-        "catalogueId": "GP-34",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "img-7587"
-      },
-      {
-        "title": "Varna Hela",
-        "full": "assets/img/ganapathi/other/Varna_Hela.jpg",
-        "thumb": "assets/img/ganapathi/other/Varna_Hela.jpg",
-        "explicitId": "varna-hela-2",
-        "catalogueId": "GP-52B",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "varna-hela-2"
-      },
-      {
-        "title": "Uchishita Ganapathi",
-        "full": "assets/img/ganapathi/other/Uchishita_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/other/Uchishita_Ganapathi.jpg",
-        "explicitId": "uchishita-ganapathi",
-        "catalogueId": "GP-51",
-        "recordStatus": "verified",
-        "notes": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records.",
-        "id": "uchishita-ganapathi"
-      },
-      {
-        "title": "Abhayam",
-        "full": "assets/img/ganapathi/Abhayam.jpg",
-        "thumb": "assets/img/ganapathi/Abhayam.jpg",
-        "id": "ganapathi-f3cdd2e69742ff46a874bf16",
-        "explicitId": "ganapathi-f3cdd2e69742ff46a874bf16"
-      },
-      {
-        "title": "Varna Hela",
-        "full": "assets/img/ganapathi/Abhayam-2.jpg",
-        "thumb": "assets/img/ganapathi/Abhayam-2.jpg",
-        "id": "ganapathi-52f626a947ade9343cdcf8bb",
-        "explicitId": "ganapathi-52f626a947ade9343cdcf8bb"
-      },
-      {
-        "title": "Abhaya Ganapthi",
-        "full": "assets/img/ganapathi/Abhya_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/Abhya_Ganapathi.jpg",
-        "id": "ganapathi-4833f3f667610d2569a91d20",
-        "explicitId": "ganapathi-4833f3f667610d2569a91d20"
-      },
-      {
-        "title": "Lakshmi Ganapathi",
-        "full": "assets/img/ganapathi/Lakshmi_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/Lakshmi_Ganapathi.jpg",
-        "id": "ganapathi-512414399c5e99e88688d61c",
-        "explicitId": "ganapathi-512414399c5e99e88688d61c"
-      },
-      {
-        "title": "Nathhya Hela",
-        "full": "assets/img/ganapathi/Nathhya_Hela.jpg",
-        "thumb": "assets/img/ganapathi/Nathhya_Hela.jpg",
-        "id": "ganapathi-fc3b5a7fda5347150542b3c8",
-        "explicitId": "ganapathi-fc3b5a7fda5347150542b3c8"
-      },
-      {
-        "title": "Natya Ganapati",
-        "full": "assets/img/ganapathi/Dancing-Force-1.jpg",
-        "thumb": "assets/img/ganapathi/Dancing-Force-1.jpg",
-        "id": "ganapathi-4bad054dd10ee5f777f3ff60",
-        "explicitId": "ganapathi-4bad054dd10ee5f777f3ff60"
-      },
-      {
-        "title": "Sindhuram Lambotaram",
-        "full": "assets/img/ganapathi/Sindhuram_Lambotaram.jpg",
-        "thumb": "assets/img/ganapathi/Sindhuram_Lambotaram.jpg",
-        "id": "ganapathi-a0eda26f1561f6a89c70c956",
-        "explicitId": "ganapathi-a0eda26f1561f6a89c70c956"
-      },
-      {
-        "title": "VILASA GANAPATHI",
-        "full": "assets/img/ganapathi/VILASA_GANAPATHI.jpg",
-        "thumb": "assets/img/ganapathi/VILASA_GANAPATHI.jpg",
-        "id": "ganapathi-cca8b2fbbd3467f22c8a7d19",
-        "explicitId": "ganapathi-cca8b2fbbd3467f22c8a7d19"
-      },
-      {
-        "title": "Yoga Ganapathi",
-        "full": "assets/img/ganapathi/Yoga_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/Yoga_Ganapathi.jpg",
-        "id": "ganapathi-0cd9d930d69917441a4e42c0",
-        "explicitId": "ganapathi-0cd9d930d69917441a4e42c0"
-      },
-      {
-        "title": "The Mystic Force",
-        "full": "assets/img/ganapathi/The-Mystic-Force.jpg",
-        "thumb": "assets/img/ganapathi/The-Mystic-Force.jpg",
-        "id": "ganapathi-e1216538b8119f21e9692e96",
-        "explicitId": "ganapathi-e1216538b8119f21e9692e96"
+        "id": "the-mystic-force",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "image": "assets/img/ganapathi/upload-bd940284c46202a2e271b7d69069aa4edf48c768c336fe0e7bf2a4b33ad33d00.jpg"
       },
       {
         "title": "Krishna Ganapathi",
         "full": "assets/img/ganapathi/Krishna_Ganapathi.jpg",
         "thumb": "assets/img/ganapathi/Krishna_Ganapathi.jpg",
         "id": "ganapathi-b0bb2bcdb2da1cac24034c88",
-        "explicitId": "ganapathi-b0bb2bcdb2da1cac24034c88"
-      },
-      {
-        "title": "Sasya Ganapathi",
-        "full": "assets/img/ganapathi/Sasya_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/Sasya_Ganapathi.jpg",
-        "id": "ganapathi-04188e1a3f1c0b91bb6dabbf",
-        "explicitId": "ganapathi-04188e1a3f1c0b91bb6dabbf"
-      },
-      {
-        "title": "Abhya Varna Ganapathi",
-        "full": "assets/img/ganapathi/Abhya_Varna_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/Abhya_Varna_Ganapathi.jpg",
-        "id": "ganapathi-d8d6bd441683efcc3bba24a2",
-        "explicitId": "ganapathi-d8d6bd441683efcc3bba24a2"
+        "explicitId": "ganapathi-b0bb2bcdb2da1cac24034c88",
+        "catalogueId": "GP-42",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Krishna_Ganapathi.jpg"
       },
       {
         "title": "ANALIZED GOLD",
         "full": "assets/img/ganapathi/ANALIZED_GOLD.jpg",
         "thumb": "assets/img/ganapathi/ANALIZED_GOLD.jpg",
         "id": "ganapathi-b381281b23cc9b206c36667d",
-        "explicitId": "ganapathi-b381281b23cc9b206c36667d"
-      },
-      {
-        "title": "Bala Ganapathi",
-        "full": "assets/img/ganapathi/Bala_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/Bala_Ganapathi.jpg",
-        "id": "ganapathi-cef041e69d8ff88accab3d86",
-        "explicitId": "ganapathi-cef041e69d8ff88accab3d86"
+        "explicitId": "ganapathi-b381281b23cc9b206c36667d",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/ANALIZED_GOLD.jpg"
       },
       {
         "title": "BALA SAREEA",
         "full": "assets/img/ganapathi/BALA_SAREEA.jpg",
         "thumb": "assets/img/ganapathi/BALA_SAREEA.jpg",
         "id": "ganapathi-b6a21578346d612fa60aaf85",
-        "explicitId": "ganapathi-b6a21578346d612fa60aaf85"
-      },
-      {
-        "title": "Divinity in greens",
-        "full": "assets/img/ganapathi/Divinity-in-greens.jpg",
-        "thumb": "assets/img/ganapathi/Divinity-in-greens.jpg",
-        "id": "ganapathi-1f6da9f9371035514e8c3826",
-        "explicitId": "ganapathi-1f6da9f9371035514e8c3826"
-      },
-      {
-        "title": "Ganesha",
-        "full": "assets/img/ganapathi/DSC03865-copy.jpg",
-        "thumb": "assets/img/ganapathi/DSC03865-copy.jpg",
-        "id": "ganapathi-e61889a024bd92cd40b728c8",
-        "explicitId": "ganapathi-e61889a024bd92cd40b728c8"
-      },
-      {
-        "title": "DUNDHI GANAPATHI",
-        "full": "assets/img/ganapathi/DUNDHI_GANAPATHI.jpg",
-        "thumb": "assets/img/ganapathi/DUNDHI_GANAPATHI.jpg",
-        "id": "ganapathi-a1bea62391f6946ad467564c",
-        "explicitId": "ganapathi-a1bea62391f6946ad467564c"
-      },
-      {
-        "title": "Ganapathi In Baboles",
-        "full": "assets/img/ganapathi/Ganapathi_In_Baboles.jpg",
-        "thumb": "assets/img/ganapathi/Ganapathi_In_Baboles.jpg",
-        "id": "ganapathi-6c2b6084ba95b9ed6777d1cb",
-        "explicitId": "ganapathi-6c2b6084ba95b9ed6777d1cb"
+        "explicitId": "ganapathi-b6a21578346d612fa60aaf85",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/BALA_SAREEA.jpg"
       },
       {
         "title": "Ganapathi in Scarlet",
         "full": "assets/img/ganapathi/Ganapathi_In_Scarlet.jpg",
         "thumb": "assets/img/ganapathi/Ganapathi_In_Scarlet.jpg",
         "id": "ganapathi-36c7d4f51e3c1d2d7ed6cdfd",
-        "explicitId": "ganapathi-36c7d4f51e3c1d2d7ed6cdfd"
-      },
-      {
-        "title": "Ganapathi In Yellows",
-        "full": "assets/img/ganapathi/Ganapathi_In_Yellows.jpg",
-        "thumb": "assets/img/ganapathi/Ganapathi_In_Yellows.jpg",
-        "id": "ganapathi-32123e53149e4dd4b43f94dc",
-        "explicitId": "ganapathi-32123e53149e4dd4b43f94dc"
-      },
-      {
-        "title": "IMG_6890",
-        "full": "assets/img/ganapathi/IMG_6890.jpg",
-        "thumb": "assets/img/ganapathi/IMG_6890.jpg",
-        "id": "ganapathi-890f895f652ae5d45c92c024",
-        "explicitId": "ganapathi-890f895f652ae5d45c92c024"
-      },
-      {
-        "title": "IMG_6918",
-        "full": "assets/img/ganapathi/IMG_6918.jpg",
-        "thumb": "assets/img/ganapathi/IMG_6918.jpg",
-        "id": "ganapathi-67a53b48ee581d16b342bdb8",
-        "explicitId": "ganapathi-67a53b48ee581d16b342bdb8"
-      },
-      {
-        "title": "IMG_6919",
-        "full": "assets/img/ganapathi/IMG_6919.jpg",
-        "thumb": "assets/img/ganapathi/IMG_6919.jpg",
-        "id": "ganapathi-9746bd07833477e0d88ca8c1",
-        "explicitId": "ganapathi-9746bd07833477e0d88ca8c1"
-      },
-      {
-        "title": "IMG_6923",
-        "full": "assets/img/ganapathi/IMG_6923.jpg",
-        "thumb": "assets/img/ganapathi/IMG_6923.jpg",
-        "id": "ganapathi-15c5ceb3f21795b5bc040227",
-        "explicitId": "ganapathi-15c5ceb3f21795b5bc040227"
-      },
-      {
-        "title": "IMG_6998",
-        "full": "assets/img/ganapathi/IMG_6998.jpg",
-        "thumb": "assets/img/ganapathi/IMG_6998.jpg",
-        "id": "ganapathi-ccc26306e2051b617f356737",
-        "explicitId": "ganapathi-ccc26306e2051b617f356737"
-      },
-      {
-        "title": "IMG_7005",
-        "full": "assets/img/ganapathi/IMG_7005.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7005.jpg",
-        "id": "ganapathi-35e4961e0743b47e068561ae",
-        "explicitId": "ganapathi-35e4961e0743b47e068561ae"
-      },
-      {
-        "title": "IMG_7089",
-        "full": "assets/img/ganapathi/IMG_7089.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7089.jpg",
-        "id": "ganapathi-30b53257d275be2f2eefa946",
-        "explicitId": "ganapathi-30b53257d275be2f2eefa946"
-      },
-      {
-        "title": "IMG_7198",
-        "full": "assets/img/ganapathi/IMG_7198.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7198.jpg",
-        "id": "ganapathi-e14cfc388e682bb76c686577",
-        "explicitId": "ganapathi-e14cfc388e682bb76c686577"
-      },
-      {
-        "title": "IMG_7226",
-        "full": "assets/img/ganapathi/IMG_7226.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7226.jpg",
-        "id": "ganapathi-4398a5d804aa2abf191634f3",
-        "explicitId": "ganapathi-4398a5d804aa2abf191634f3"
-      },
-      {
-        "title": "IMG_7228",
-        "full": "assets/img/ganapathi/IMG_7228.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7228.jpg",
-        "id": "ganapathi-26fcf9d43906b966e786503a",
-        "explicitId": "ganapathi-26fcf9d43906b966e786503a"
-      },
-      {
-        "title": "IMG_7501",
-        "full": "assets/img/ganapathi/IMG_7501.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7501.jpg",
-        "id": "ganapathi-12ce8c25935f1c12aac42cda",
-        "explicitId": "ganapathi-12ce8c25935f1c12aac42cda"
-      },
-      {
-        "title": "IMG_7541",
-        "full": "assets/img/ganapathi/IMG_7541.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7541.jpg",
-        "id": "ganapathi-781ff3f8a8dd035fae7d0154",
-        "explicitId": "ganapathi-781ff3f8a8dd035fae7d0154"
-      },
-      {
-        "title": "IMG_7549",
-        "full": "assets/img/ganapathi/IMG_7549.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7549.jpg",
-        "id": "ganapathi-7c190cf701191f27ca3b7cf8",
-        "explicitId": "ganapathi-7c190cf701191f27ca3b7cf8"
-      },
-      {
-        "title": "IMG_7575",
-        "full": "assets/img/ganapathi/IMG_7575.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7575.jpg",
-        "id": "ganapathi-1c3bde7d1edcf9f7902bae90",
-        "explicitId": "ganapathi-1c3bde7d1edcf9f7902bae90"
-      },
-      {
-        "title": "IMG_7590",
-        "full": "assets/img/ganapathi/IMG_7590.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7590.jpg",
-        "id": "ganapathi-b3f1e988e42168b93f7219cc",
-        "explicitId": "ganapathi-b3f1e988e42168b93f7219cc"
-      },
-      {
-        "title": "IMG_7668",
-        "full": "assets/img/ganapathi/IMG_7668.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7668.jpg",
-        "id": "ganapathi-97252fbb2028dd6f6bfd6c96",
-        "explicitId": "ganapathi-97252fbb2028dd6f6bfd6c96"
-      },
-      {
-        "title": "IMG_7685",
-        "full": "assets/img/ganapathi/IMG_7685.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7685.jpg",
-        "id": "ganapathi-cf405d24c7145c0f4d5db754",
-        "explicitId": "ganapathi-cf405d24c7145c0f4d5db754"
-      },
-      {
-        "title": "IMG_7740",
-        "full": "assets/img/ganapathi/IMG_7740.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7740.jpg",
-        "id": "ganapathi-3f30bf21d1fa5fb171902be2",
-        "explicitId": "ganapathi-3f30bf21d1fa5fb171902be2"
-      },
-      {
-        "title": "IMG_7747",
-        "full": "assets/img/ganapathi/IMG_7747.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7747.jpg",
-        "id": "ganapathi-6300638943ffb755ac56959b",
-        "explicitId": "ganapathi-6300638943ffb755ac56959b"
-      },
-      {
-        "title": "IMG_8759",
-        "full": "assets/img/ganapathi/IMG_8759.jpg",
-        "thumb": "assets/img/ganapathi/IMG_8759.jpg",
-        "id": "ganapathi-d44e1eebea7d58b917e9b309",
-        "explicitId": "ganapathi-d44e1eebea7d58b917e9b309"
-      },
-      {
-        "title": "IMG_9620",
-        "full": "assets/img/ganapathi/IMG_9620.jpg",
-        "thumb": "assets/img/ganapathi/IMG_9620.jpg",
-        "id": "ganapathi-d239cac3553bd4a417d4b88a",
-        "explicitId": "ganapathi-d239cac3553bd4a417d4b88a"
+        "explicitId": "ganapathi-36c7d4f51e3c1d2d7ed6cdfd",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Ganapathi_In_Scarlet.jpg"
       },
       {
         "title": "LakshmiGanapathi",
         "full": "assets/img/ganapathi/LakshmiGanapathi.jpg",
         "thumb": "assets/img/ganapathi/LakshmiGanapathi.jpg",
         "id": "ganapathi-ee3d251f5824c751f30b88e3",
-        "explicitId": "ganapathi-ee3d251f5824c751f30b88e3"
+        "explicitId": "ganapathi-ee3d251f5824c751f30b88e3",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "multimedia on canvas",
+        "dimensions": "30 * 28",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/LakshmiGanapathi.jpg"
       },
       {
-        "title": "Nruthya Ganapathi",
-        "full": "assets/img/ganapathi/Nathya_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/Nathya_Ganapathi.jpg",
-        "id": "ganapathi-e220736dc865701b0adbd7f8",
-        "explicitId": "ganapathi-e220736dc865701b0adbd7f8"
+        "title": "Ganapathi In Baboles",
+        "full": "assets/img/ganapathi/Ganapathi_In_Baboles.jpg",
+        "thumb": "assets/img/ganapathi/Ganapathi_In_Baboles.jpg",
+        "id": "ganapathi-6c2b6084ba95b9ed6777d1cb",
+        "explicitId": "ganapathi-6c2b6084ba95b9ed6777d1cb",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil on paper",
+        "dimensions": "28*22 inches",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Ganapathi_In_Baboles.jpg"
       },
       {
-        "title": "Tanu Nanu",
-        "full": "assets/img/ganapathi/Tanu_Nanu.jpg",
-        "thumb": "assets/img/ganapathi/Tanu_Nanu.jpg",
-        "id": "ganapathi-a1cf7af5eb0e0e7e4a190b84",
-        "explicitId": "ganapathi-a1cf7af5eb0e0e7e4a190b84"
+        "title": "IMG_6998",
+        "full": "assets/img/ganapathi/IMG_6998.jpg",
+        "thumb": "assets/img/ganapathi/IMG_6998.jpg",
+        "id": "ganapathi-ccc26306e2051b617f356737",
+        "explicitId": "ganapathi-ccc26306e2051b617f356737",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_6998.jpg"
       },
       {
-        "title": "The doubt",
-        "full": "assets/img/ganapathi/The-doubt.jpg",
-        "thumb": "assets/img/ganapathi/The-doubt.jpg",
-        "id": "ganapathi-ffcd1e3578b3f7774ef9b805",
-        "explicitId": "ganapathi-ffcd1e3578b3f7774ef9b805"
-      },
-      {
-        "title": "Uchishita Ganapathi",
+        "title": "Laxmi Ganapathi",
         "full": "assets/img/ganapathi/Uchishita_Ganapathi.jpg",
         "thumb": "assets/img/ganapathi/Uchishita_Ganapathi.jpg",
         "id": "ganapathi-13d87e3e2a1132894bc53c69",
-        "explicitId": "ganapathi-13d87e3e2a1132894bc53c69"
+        "explicitId": "ganapathi-13d87e3e2a1132894bc53c69",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "mixed media on canvas",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Uchishita_Ganapathi.jpg"
       },
       {
         "title": "Ganapathi in Scarlet",
         "full": "assets/img/ganapathi/Ganapathi-in-Scarlet.jpg",
         "thumb": "assets/img/ganapathi/Ganapathi-in-Scarlet.jpg",
         "id": "ganapathi-cb605df7252b6b73fa8984b6",
-        "explicitId": "ganapathi-cb605df7252b6b73fa8984b6"
+        "explicitId": "ganapathi-cb605df7252b6b73fa8984b6",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil on paper",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Ganapathi-in-Scarlet.jpg"
       },
       {
         "title": "IMG_6895",
         "full": "assets/img/ganapathi/IMG_6895.jpg",
         "thumb": "assets/img/ganapathi/IMG_6895.jpg",
         "id": "ganapathi-8217b47018a8ed2e6167765c",
-        "explicitId": "ganapathi-8217b47018a8ed2e6167765c"
+        "explicitId": "ganapathi-8217b47018a8ed2e6167765c",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_6895.jpg"
       },
       {
-        "title": "IMG_7505",
-        "full": "assets/img/ganapathi/IMG_7505.jpg",
-        "thumb": "assets/img/ganapathi/IMG_7505.jpg",
-        "id": "ganapathi-1e9497233a3596e363913fd1",
-        "explicitId": "ganapathi-1e9497233a3596e363913fd1"
+        "title": "IMG_7685",
+        "full": "assets/img/ganapathi/IMG_7685.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7685.jpg",
+        "id": "ganapathi-cf405d24c7145c0f4d5db754",
+        "explicitId": "ganapathi-cf405d24c7145c0f4d5db754",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7685.jpg"
+      },
+      {
+        "title": "Abhya Varna Ganapathi",
+        "full": "assets/img/ganapathi/Abhya_Varna_Ganapathi.jpg",
+        "thumb": "assets/img/ganapathi/Abhya_Varna_Ganapathi.jpg",
+        "id": "ganapathi-d8d6bd441683efcc3bba24a2",
+        "explicitId": "ganapathi-d8d6bd441683efcc3bba24a2",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil on canvas",
+        "dimensions": "30 *24",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Abhya_Varna_Ganapathi.jpg"
+      },
+      {
+        "title": "Divinity in greens",
+        "full": "assets/img/ganapathi/Divinity-in-greens.jpg",
+        "thumb": "assets/img/ganapathi/Divinity-in-greens.jpg",
+        "id": "ganapathi-1f6da9f9371035514e8c3826",
+        "explicitId": "ganapathi-1f6da9f9371035514e8c3826",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil on canvas",
+        "dimensions": "30 *24",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Divinity-in-greens.jpg"
+      },
+      {
+        "explicitId": "melakarta-DSC03865",
+        "title": "DSC03865",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "full": "assets/img/ganapathi/upload-1c7b9fc74bd5a78828da353fd18f98efa847d2cd8d3415cf7d0bebc1e6de076c.jpg",
+        "thumb": "assets/img/ganapathi/upload-1c7b9fc74bd5a78828da353fd18f98efa847d2cd8d3415cf7d0bebc1e6de076c.jpg",
+        "image": "assets/img/ganapathi/upload-1c7b9fc74bd5a78828da353fd18f98efa847d2cd8d3415cf7d0bebc1e6de076c.jpg",
+        "id": "melakarta-DSC03865"
+      },
+      {
+        "explicitId": "ganapathi-Dundhi_Ganapathi",
+        "title": "Dundhi_Ganapathi",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "full": "assets/img/ganapathi/upload-e7e1df54b8b0bca3a3e7767032e91eba7b6ae4ec21ee0b5f86c260cbe0883bcc.jpg",
+        "thumb": "assets/img/ganapathi/upload-e7e1df54b8b0bca3a3e7767032e91eba7b6ae4ec21ee0b5f86c260cbe0883bcc.jpg",
+        "image": "assets/img/ganapathi/upload-e7e1df54b8b0bca3a3e7767032e91eba7b6ae4ec21ee0b5f86c260cbe0883bcc.jpg",
+        "id": "ganapathi-Dundhi_Ganapathi"
+      },
+      {
+        "title": "Ganapathi In Yellows",
+        "full": "assets/img/ganapathi/Ganapathi_In_Yellows.jpg",
+        "thumb": "assets/img/ganapathi/Ganapathi_In_Yellows.jpg",
+        "id": "ganapathi-32123e53149e4dd4b43f94dc",
+        "explicitId": "ganapathi-32123e53149e4dd4b43f94dc",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil on paper",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Ganapathi_In_Yellows.jpg"
+      },
+      {
+        "title": "Abhayam",
+        "full": "assets/img/ganapathi/Abhayam.jpg",
+        "thumb": "assets/img/ganapathi/Abhayam.jpg",
+        "id": "ganapathi-f3cdd2e69742ff46a874bf16",
+        "explicitId": "ganapathi-f3cdd2e69742ff46a874bf16",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil on paper",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Abhayam.jpg"
+      },
+      {
+        "title": "IMG_7005",
+        "full": "assets/img/ganapathi/IMG_7005.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7005.jpg",
+        "id": "ganapathi-35e4961e0743b47e068561ae",
+        "explicitId": "ganapathi-35e4961e0743b47e068561ae",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7005.jpg"
+      },
+      {
+        "title": "ucchista Ganapati",
+        "full": "assets/img/ganapathi/IMG_7089.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7089.jpg",
+        "id": "ganapathi-30b53257d275be2f2eefa946",
+        "explicitId": "ganapathi-30b53257d275be2f2eefa946",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7089.jpg"
+      },
+      {
+        "title": "IMG_7198",
+        "full": "assets/img/ganapathi/IMG_7198.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7198.jpg",
+        "id": "ganapathi-e14cfc388e682bb76c686577",
+        "explicitId": "ganapathi-e14cfc388e682bb76c686577",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7198.jpg"
+      },
+      {
+        "title": "IMG_7226",
+        "full": "assets/img/ganapathi/IMG_7226.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7226.jpg",
+        "id": "ganapathi-4398a5d804aa2abf191634f3",
+        "explicitId": "ganapathi-4398a5d804aa2abf191634f3",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7226.jpg"
+      },
+      {
+        "title": "IMG_7228",
+        "full": "assets/img/ganapathi/IMG_7228.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7228.jpg",
+        "id": "ganapathi-26fcf9d43906b966e786503a",
+        "explicitId": "ganapathi-26fcf9d43906b966e786503a",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7228.jpg"
+      },
+      {
+        "title": "IMG_7501",
+        "full": "assets/img/ganapathi/IMG_7501.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7501.jpg",
+        "id": "ganapathi-12ce8c25935f1c12aac42cda",
+        "explicitId": "ganapathi-12ce8c25935f1c12aac42cda",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7501.jpg"
+      },
+      {
+        "title": "IMG_7541",
+        "full": "assets/img/ganapathi/IMG_7541.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7541.jpg",
+        "id": "ganapathi-781ff3f8a8dd035fae7d0154",
+        "explicitId": "ganapathi-781ff3f8a8dd035fae7d0154",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7541.jpg"
+      },
+      {
+        "title": "IMG_7549",
+        "full": "assets/img/ganapathi/IMG_7549.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7549.jpg",
+        "id": "ganapathi-7c190cf701191f27ca3b7cf8",
+        "explicitId": "ganapathi-7c190cf701191f27ca3b7cf8",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7549.jpg"
+      },
+      {
+        "title": "IMG_7575",
+        "full": "assets/img/ganapathi/IMG_7575.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7575.jpg",
+        "id": "ganapathi-1c3bde7d1edcf9f7902bae90",
+        "explicitId": "ganapathi-1c3bde7d1edcf9f7902bae90",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7575.jpg"
+      },
+      {
+        "title": "IMG_7590",
+        "full": "assets/img/ganapathi/IMG_7590.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7590.jpg",
+        "id": "ganapathi-b3f1e988e42168b93f7219cc",
+        "explicitId": "ganapathi-b3f1e988e42168b93f7219cc",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7590.jpg"
+      },
+      {
+        "title": "IMG_7740",
+        "full": "assets/img/ganapathi/IMG_7740.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7740.jpg",
+        "id": "ganapathi-3f30bf21d1fa5fb171902be2",
+        "explicitId": "ganapathi-3f30bf21d1fa5fb171902be2",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7740.jpg"
+      },
+      {
+        "title": "IMG_7747",
+        "full": "assets/img/ganapathi/IMG_7747.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7747.jpg",
+        "id": "ganapathi-6300638943ffb755ac56959b",
+        "explicitId": "ganapathi-6300638943ffb755ac56959b",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7747.jpg"
+      },
+      {
+        "title": "IMG_8759",
+        "full": "assets/img/ganapathi/IMG_8759.jpg",
+        "thumb": "assets/img/ganapathi/IMG_8759.jpg",
+        "id": "ganapathi-d44e1eebea7d58b917e9b309",
+        "explicitId": "ganapathi-d44e1eebea7d58b917e9b309",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_8759.jpg"
+      },
+      {
+        "title": "Ganapathi In green",
+        "full": "assets/img/ganapathi/IMG_6919.jpg",
+        "thumb": "assets/img/ganapathi/IMG_6919.jpg",
+        "id": "ganapathi-9746bd07833477e0d88ca8c1",
+        "explicitId": "ganapathi-9746bd07833477e0d88ca8c1",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil on paper",
+        "dimensions": "28*22 inches",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_6919.jpg"
+      },
+      {
+        "title": "Varna Hela",
+        "full": "assets/img/ganapathi/upload-99ee9701f1e745562acb38af32852d1f22af0a1fcddb60f55cabbfd54737c6ba.jpg",
+        "thumb": "assets/img/ganapathi/upload-99ee9701f1e745562acb38af32852d1f22af0a1fcddb60f55cabbfd54737c6ba.jpg",
+        "id": "ganapathi-52f626a947ade9343cdcf8bb",
+        "explicitId": "ganapathi-52f626a947ade9343cdcf8bb",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "mixed media on canvas",
+        "dimensions": "12*14 inches",
+        "year": "1987",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/upload-99ee9701f1e745562acb38af32852d1f22af0a1fcddb60f55cabbfd54737c6ba.jpg"
+      },
+      {
+        "title": "Bala Ganapathi",
+        "full": "assets/img/ganapathi/Bala_Ganapathi.jpg",
+        "thumb": "assets/img/ganapathi/Bala_Ganapathi.jpg",
+        "id": "ganapathi-cef041e69d8ff88accab3d86",
+        "explicitId": "ganapathi-cef041e69d8ff88accab3d86",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "oil work on art paper",
+        "dimensions": "22*27 inches",
+        "year": "2017",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Bala_Ganapathi.jpg"
+      },
+      {
+        "title": "Natya Ganapati",
+        "full": "assets/img/ganapathi/Dancing-Force-1.jpg",
+        "thumb": "assets/img/ganapathi/Dancing-Force-1.jpg",
+        "id": "ganapathi-4bad054dd10ee5f777f3ff60",
+        "explicitId": "ganapathi-4bad054dd10ee5f777f3ff60",
+        "catalogueId": "8",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil on art paper",
+        "dimensions": "22*27 inches",
+        "year": "1987",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Dancing-Force-1.jpg"
+      },
+      {
+        "title": "Natya Ganapati",
+        "full": "assets/img/ganapathi/Dancing-Force-1.jpg",
+        "thumb": "assets/img/ganapathi/Dancing-Force-1.jpg",
+        "id": "ganapathi-6a1cae2043ad60034bb19595",
+        "explicitId": "ganapathi-6a1cae2043ad60034bb19595",
+        "catalogueId": "8",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil on art paper",
+        "dimensions": "22*27 inches",
+        "year": "1987",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Dancing-Force-1.jpg"
+      },
+      {
+        "title": "Abhaya Ganapthi",
+        "full": "assets/img/ganapathi/Abhya_Ganapathi.jpg",
+        "thumb": "assets/img/ganapathi/Abhya_Ganapathi.jpg",
+        "id": "ganapathi-4833f3f667610d2569a91d20",
+        "explicitId": "ganapathi-4833f3f667610d2569a91d20",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "multimedia on paper",
+        "dimensions": "11 *15 inches",
+        "year": "1998",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Abhya_Ganapathi.jpg"
+      },
+      {
+        "explicitId": "ganapathi-IMG7505",
+        "title": "IMG7505",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil on art paper",
+        "dimensions": "12.5 *19 inches",
+        "year": "2003",
+        "availability": "",
+        "notes": "",
+        "full": "assets/img/ganapathi/upload-6d6bd2e66279ff1cea1d85ad3fdc16fbca00459a1a0dbec00097feef324ffcf0.jpg",
+        "thumb": "assets/img/ganapathi/upload-6d6bd2e66279ff1cea1d85ad3fdc16fbca00459a1a0dbec00097feef324ffcf0.jpg",
+        "image": "assets/img/ganapathi/upload-6d6bd2e66279ff1cea1d85ad3fdc16fbca00459a1a0dbec00097feef324ffcf0.jpg",
+        "id": "ganapathi-IMG7505"
       },
       {
         "title": "IMG_7546",
         "full": "assets/img/ganapathi/IMG_7546.jpg",
         "thumb": "assets/img/ganapathi/IMG_7546.jpg",
         "id": "ganapathi-ed7a64ad49889ce95a3e3ef3",
-        "explicitId": "ganapathi-ed7a64ad49889ce95a3e3ef3"
+        "explicitId": "ganapathi-ed7a64ad49889ce95a3e3ef3",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "pastels and mixed media",
+        "dimensions": "12 *8.5 inches",
+        "year": "2021",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7546.jpg"
       },
       {
         "title": "IMG_7587",
         "full": "assets/img/ganapathi/IMG_7587.jpg",
         "thumb": "assets/img/ganapathi/IMG_7587.jpg",
         "id": "ganapathi-2a67a802d2cb6d78e2dc15f3",
-        "explicitId": "ganapathi-2a67a802d2cb6d78e2dc15f3"
+        "explicitId": "ganapathi-2a67a802d2cb6d78e2dc15f3",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Pastels on Art Paper",
+        "dimensions": "12 * 14 inches",
+        "year": "1989",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7587.jpg"
       },
       {
-        "title": "Varna Hela",
-        "full": "assets/img/ganapathi/Varna_Hela.jpg",
-        "thumb": "assets/img/ganapathi/Varna_Hela.jpg",
-        "id": "ganapathi-022e824af606a928d376f4b7",
-        "explicitId": "ganapathi-022e824af606a928d376f4b7"
+        "title": "Nurtya Ganapathi",
+        "full": "assets/img/ganapathi/IMG_7668.jpg",
+        "thumb": "assets/img/ganapathi/IMG_7668.jpg",
+        "id": "ganapathi-97252fbb2028dd6f6bfd6c96",
+        "explicitId": "ganapathi-97252fbb2028dd6f6bfd6c96",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil paints on canvas",
+        "dimensions": "4 *2.5 Feet",
+        "year": "1992",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/IMG_7668.jpg"
       }
     ],
     "soundarya-lahari": [
@@ -18977,5 +18651,5 @@
     }
   },
   "canonicalVersion": 1,
-  "revision": "b8d78b1aa325504e32f8a44a4faa7eca45d11a8f88ac0d53c6daf259e5230b8e"
+  "revision": "8016fd82072b5a3a035468f3f8a786f13db5527855a0805d35583f37da3fb112"
 }

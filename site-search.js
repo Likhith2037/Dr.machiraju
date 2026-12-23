@@ -145,14 +145,15 @@
       });
   }
 
+  var pendingIndex;
   function loadIndex() {
     if (ready) return Promise.resolve();
-    ready = true;
-    return Promise.all([loadPaintings(), loadRecognition()])
-      .catch(function (error) {
-        ready = false;
-        console.error(error);
-      });
+    if (pendingIndex) return pendingIndex;
+    pendingIndex = Promise.all([loadPaintings(), loadRecognition()])
+      .then(function () { ready = true; })
+      .catch(function (error) { console.error(error); })
+      .finally(function () { pendingIndex = null; });
+    return pendingIndex;
   }
 
   function matchesFor(query) {
@@ -331,8 +332,6 @@
       closeMobileSearch();
     }
   });
-
-  /* defer collection search indexing */
-  var galleryCollection = new URLSearchParams(location.search).get("collection");
-  if (!(location.pathname.endsWith("/gallery.html") && galleryCollection && galleryCollection !== "all")) loadIndex();
+  /* defer home and gallery search */
+  if (!["", "home.html", "index.html", "gallery.html"].includes(location.pathname.split("/").pop())) loadIndex();
 })();

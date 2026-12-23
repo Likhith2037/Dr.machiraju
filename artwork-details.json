@@ -349,20 +349,6 @@
     "dimensions": "24 × 30 in",
     "description": ""
   },
-  "melakarta/melakarta-nama-narayana": {
-    "title": "Nama-Narayana",
-    "year": "",
-    "medium": "Oil on canvas",
-    "dimensions": "24 × 30 in",
-    "description": ""
-  },
-  "melakarta/melakarta-natabhiravi": {
-    "title": "Natabhiravi",
-    "year": "",
-    "medium": "Oil on canvas",
-    "dimensions": "24 × 30 in",
-    "description": ""
-  },
   "melakarta/melakarta-navaneetam": {
     "title": "Navaneetam",
     "year": "",
@@ -492,6 +478,20 @@
   "melakarta/melakarta-yaagapriya": {
     "title": "Yaagapriya",
     "year": "2024",
+    "medium": "Oil on canvas",
+    "dimensions": "24 × 30 in",
+    "description": ""
+  },
+  "melakarta/melakarta-nama-narayana": {
+    "title": "Nama",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "24 × 30 in",
+    "description": ""
+  },
+  "melakarta/melakarta-c69eff87e5288c1b0f54c7fd": {
+    "title": "Nama",
+    "year": "",
     "medium": "Oil on canvas",
     "dimensions": "24 × 30 in",
     "description": ""
@@ -811,400 +811,8 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/abhayam": {
-    "title": "Abhayam",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/varna-hela": {
-    "title": "Varna Hela",
-    "year": "1987",
-    "medium": "Pastels on Art Paper",
-    "dimensions": "12*14 inches",
-    "description": "Ganapathi Paintings · Pastels on Art Paper · 12×14 in · 1987 (per live caption). Availability to be confirmed by the studio."
-  },
-  "ganapathi/abhya-ganapathi": {
-    "title": "Abhaya Ganapthi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · Oil paint on cardboard · 11×15 in · 1998. Availability to be confirmed by the studio."
-  },
-  "ganapathi/lakshmi-ganapathi": {
-    "title": "Lakshmi Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/nathhya-hela": {
-    "title": "Nathhya Hela",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/natya-ganapati": {
-    "title": "Natya Ganapati",
-    "year": "1987",
-    "medium": "Oil on art paper",
-    "dimensions": "22*27 inches",
-    "description": "Ganapathi Paintings · Oil on art paper · 22×27 in · 1987 (per live caption). Availability to be confirmed by the studio."
-  },
-  "ganapathi/sindhuram-lambotaram": {
-    "title": "Sindhuram Lambotaram",
-    "year": "1986",
-    "medium": "Oil on Art Paper",
-    "dimensions": "12*14 inches",
-    "description": "Ganapathi Paintings · Oil on Art Paper · 12×14 in · 1986 (per live caption). Availability to be confirmed by the studio."
-  },
-  "ganapathi/vilasa-ganapathi": {
-    "title": "VILASA GANAPATHI",
-    "year": "1988",
-    "medium": "Oil on Art Paper",
-    "dimensions": "22*28 inches",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/yoga-ganapathi": {
-    "title": "Yoga Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/the-mystic-force": {
-    "title": "The Mystic Force",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/krishna-ganapathi": {
-    "title": "Krishna Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/sasya-ganapathi": {
-    "title": "Sasya Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/abhya-varna-ganapathi": {
-    "title": "Abhya Varna Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/analized-gold": {
-    "title": "ANALIZED GOLD",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/bala-ganapathi": {
-    "title": "Bala Ganapathi",
-    "year": "",
-    "medium": "Oil on art paper",
-    "dimensions": "22 × 27 in",
-    "description": "Ganapathi Paintings · details provided by the owner. Availability to be confirmed by the studio."
-  },
-  "ganapathi/bala-sareea": {
-    "title": "BALA SAREEA",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/divinity-in-greens": {
-    "title": "Divinity in greens",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/ganesha-dsc03865-copy": {
-    "title": "Ganesha",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · 6×4 ft · 2020 · Pastels on Canvas. Availability to be confirmed by the studio."
-  },
-  "ganapathi/dundhi-ganapathi": {
-    "title": "DUNDHI GANAPATHI",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/ganapathi-in-baboles": {
-    "title": "Ganapathi In Baboles",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/ganapathi-in-scarlet": {
-    "title": "Ganapathi in Scarlet",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/ganapathi-in-yellows": {
-    "title": "Ganapathi In Yellows",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-6890": {
-    "title": "IMG_6890",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-6918": {
-    "title": "IMG_6918",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-6919": {
-    "title": "IMG_6919",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-6923": {
-    "title": "IMG_6923",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-6998": {
-    "title": "IMG_6998",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7005": {
-    "title": "IMG_7005",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7089": {
-    "title": "IMG_7089",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7198": {
-    "title": "IMG_7198",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7226": {
-    "title": "IMG_7226",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7228": {
-    "title": "IMG_7228",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7501": {
-    "title": "IMG_7501",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7541": {
-    "title": "IMG_7541",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7549": {
-    "title": "IMG_7549",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7575": {
-    "title": "IMG_7575",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7590": {
-    "title": "IMG_7590",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7668": {
-    "title": "IMG_7668",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7685": {
-    "title": "IMG_7685",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7740": {
-    "title": "IMG_7740",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7747": {
-    "title": "IMG_7747",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-8759": {
-    "title": "IMG_8759",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-9620": {
-    "title": "IMG_9620",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/lakshmiganapathi": {
-    "title": "LakshmiGanapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/nruthya-ganapathi": {
-    "title": "Nruthya Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · Oil paints on canvas · 1992 · 4×2.5 ft. Availability to be confirmed by the studio."
-  },
-  "ganapathi/tanu-nanu": {
+  "ganapathi/ganapathi-a1cf7af5eb0e0e7e4a190b84": {
     "title": "Tanu Nanu",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/the-doubt": {
-    "title": "The doubt",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/ganapathi-in-scarlet-2": {
-    "title": "Ganapathi in Scarlet",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-6895": {
-    "title": "IMG_6895",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7505": {
-    "title": "IMG_7505",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7546": {
-    "title": "IMG_7546",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/img-7587": {
-    "title": "IMG_7587",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/varna-hela-2": {
-    "title": "Varna Hela",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/uchishita-ganapathi": {
-    "title": "Uchishita Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
-  },
-  "ganapathi/ganapathi-f3cdd2e69742ff46a874bf16": {
-    "title": "Abhayam",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-52f626a947ade9343cdcf8bb": {
-    "title": "Varna Hela",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-4833f3f667610d2569a91d20": {
-    "title": "Abhaya Ganapthi",
     "year": "",
     "medium": "",
     "dimensions": "",
@@ -1224,25 +832,11 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/ganapathi-4bad054dd10ee5f777f3ff60": {
-    "title": "Natya Ganapati",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-a0eda26f1561f6a89c70c956": {
-    "title": "Sindhuram Lambotaram",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
   "ganapathi/ganapathi-cca8b2fbbd3467f22c8a7d19": {
     "title": "VILASA GANAPATHI",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "year": "1988",
+    "medium": "Oil on Art Paper",
+    "dimensions": "22*28 inches",
     "description": ""
   },
   "ganapathi/ganapathi-0cd9d930d69917441a4e42c0": {
@@ -1252,29 +846,15 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/ganapathi-e1216538b8119f21e9692e96": {
+  "ganapathi/the-mystic-force": {
     "title": "The Mystic Force",
     "year": "",
     "medium": "",
     "dimensions": "",
-    "description": ""
+    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
   },
   "ganapathi/ganapathi-b0bb2bcdb2da1cac24034c88": {
     "title": "Krishna Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-04188e1a3f1c0b91bb6dabbf": {
-    "title": "Sasya Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-d8d6bd441683efcc3bba24a2": {
-    "title": "Abhya Varna Ganapathi",
     "year": "",
     "medium": "",
     "dimensions": "",
@@ -1287,43 +867,8 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/ganapathi-cef041e69d8ff88accab3d86": {
-    "title": "Bala Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
   "ganapathi/ganapathi-b6a21578346d612fa60aaf85": {
     "title": "BALA SAREEA",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-1f6da9f9371035514e8c3826": {
-    "title": "Divinity in greens",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-e61889a024bd92cd40b728c8": {
-    "title": "Ganesha",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-a1bea62391f6946ad467564c": {
-    "title": "DUNDHI GANAPATHI",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-6c2b6084ba95b9ed6777d1cb": {
-    "title": "Ganapathi In Baboles",
     "year": "",
     "medium": "",
     "dimensions": "",
@@ -1336,45 +881,94 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/ganapathi-32123e53149e4dd4b43f94dc": {
-    "title": "Ganapathi In Yellows",
+  "ganapathi/ganapathi-ee3d251f5824c751f30b88e3": {
+    "title": "LakshmiGanapathi",
     "year": "",
-    "medium": "",
-    "dimensions": "",
+    "medium": "multimedia on canvas",
+    "dimensions": "30 * 28",
     "description": ""
   },
-  "ganapathi/ganapathi-890f895f652ae5d45c92c024": {
-    "title": "IMG_6890",
+  "ganapathi/ganapathi-6c2b6084ba95b9ed6777d1cb": {
+    "title": "Ganapathi In Baboles",
     "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-67a53b48ee581d16b342bdb8": {
-    "title": "IMG_6918",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-9746bd07833477e0d88ca8c1": {
-    "title": "IMG_6919",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-15c5ceb3f21795b5bc040227": {
-    "title": "IMG_6923",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "medium": "Oil on paper",
+    "dimensions": "28*22 inches",
     "description": ""
   },
   "ganapathi/ganapathi-ccc26306e2051b617f356737": {
     "title": "IMG_6998",
     "year": "",
     "medium": "",
+    "dimensions": "",
+    "description": ""
+  },
+  "ganapathi/ganapathi-13d87e3e2a1132894bc53c69": {
+    "title": "Laxmi Ganapathi",
+    "year": "",
+    "medium": "mixed media on canvas",
+    "dimensions": "",
+    "description": ""
+  },
+  "ganapathi/ganapathi-cb605df7252b6b73fa8984b6": {
+    "title": "Ganapathi in Scarlet",
+    "year": "",
+    "medium": "Oil on paper",
+    "dimensions": "",
+    "description": ""
+  },
+  "ganapathi/ganapathi-8217b47018a8ed2e6167765c": {
+    "title": "IMG_6895",
+    "year": "",
+    "medium": "",
+    "dimensions": "",
+    "description": ""
+  },
+  "ganapathi/ganapathi-cf405d24c7145c0f4d5db754": {
+    "title": "IMG_7685",
+    "year": "",
+    "medium": "",
+    "dimensions": "",
+    "description": ""
+  },
+  "ganapathi/ganapathi-d8d6bd441683efcc3bba24a2": {
+    "title": "Abhya Varna Ganapathi",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "30 *24",
+    "description": ""
+  },
+  "ganapathi/ganapathi-1f6da9f9371035514e8c3826": {
+    "title": "Divinity in greens",
+    "year": "",
+    "medium": "Oil on canvas",
+    "dimensions": "30 *24",
+    "description": ""
+  },
+  "ganapathi/melakarta-DSC03865": {
+    "title": "DSC03865",
+    "year": "",
+    "medium": "",
+    "dimensions": "",
+    "description": ""
+  },
+  "ganapathi/ganapathi-Dundhi_Ganapathi": {
+    "title": "Dundhi_Ganapathi",
+    "year": "",
+    "medium": "",
+    "dimensions": "",
+    "description": ""
+  },
+  "ganapathi/ganapathi-32123e53149e4dd4b43f94dc": {
+    "title": "Ganapathi In Yellows",
+    "year": "",
+    "medium": "Oil on paper",
+    "dimensions": "",
+    "description": ""
+  },
+  "ganapathi/ganapathi-f3cdd2e69742ff46a874bf16": {
+    "title": "Abhayam",
+    "year": "",
+    "medium": "Oil on paper",
     "dimensions": "",
     "description": ""
   },
@@ -1386,7 +980,7 @@
     "description": ""
   },
   "ganapathi/ganapathi-30b53257d275be2f2eefa946": {
-    "title": "IMG_7089",
+    "title": "ucchista Ganapati",
     "year": "",
     "medium": "",
     "dimensions": "",
@@ -1448,20 +1042,6 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/ganapathi-97252fbb2028dd6f6bfd6c96": {
-    "title": "IMG_7668",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-cf405d24c7145c0f4d5db754": {
-    "title": "IMG_7685",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
   "ganapathi/ganapathi-3f30bf21d1fa5fb171902be2": {
     "title": "IMG_7740",
     "year": "",
@@ -1483,88 +1063,74 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/ganapathi-d239cac3553bd4a417d4b88a": {
-    "title": "IMG_9620",
+  "ganapathi/ganapathi-9746bd07833477e0d88ca8c1": {
+    "title": "Ganapathi In green",
     "year": "",
-    "medium": "",
-    "dimensions": "",
+    "medium": "Oil on paper",
+    "dimensions": "28*22 inches",
     "description": ""
   },
-  "ganapathi/ganapathi-ee3d251f5824c751f30b88e3": {
-    "title": "LakshmiGanapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+  "ganapathi/ganapathi-52f626a947ade9343cdcf8bb": {
+    "title": "Varna Hela",
+    "year": "1987",
+    "medium": "mixed media on canvas",
+    "dimensions": "12*14 inches",
     "description": ""
   },
-  "ganapathi/ganapathi-e220736dc865701b0adbd7f8": {
-    "title": "Nruthya Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+  "ganapathi/ganapathi-cef041e69d8ff88accab3d86": {
+    "title": "Bala Ganapathi",
+    "year": "2017",
+    "medium": "oil work on art paper",
+    "dimensions": "22*27 inches",
     "description": ""
   },
-  "ganapathi/ganapathi-a1cf7af5eb0e0e7e4a190b84": {
-    "title": "Tanu Nanu",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+  "ganapathi/ganapathi-4bad054dd10ee5f777f3ff60": {
+    "title": "Natya Ganapati",
+    "year": "1987",
+    "medium": "Oil on art paper",
+    "dimensions": "22*27 inches",
     "description": ""
   },
-  "ganapathi/ganapathi-ffcd1e3578b3f7774ef9b805": {
-    "title": "The doubt",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+  "ganapathi/ganapathi-6a1cae2043ad60034bb19595": {
+    "title": "Natya Ganapati",
+    "year": "1987",
+    "medium": "Oil on art paper",
+    "dimensions": "22*27 inches",
     "description": ""
   },
-  "ganapathi/ganapathi-13d87e3e2a1132894bc53c69": {
-    "title": "Uchishita Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+  "ganapathi/ganapathi-4833f3f667610d2569a91d20": {
+    "title": "Abhaya Ganapthi",
+    "year": "1998",
+    "medium": "multimedia on paper",
+    "dimensions": "11 *15 inches",
     "description": ""
   },
-  "ganapathi/ganapathi-cb605df7252b6b73fa8984b6": {
-    "title": "Ganapathi in Scarlet",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-8217b47018a8ed2e6167765c": {
-    "title": "IMG_6895",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-1e9497233a3596e363913fd1": {
-    "title": "IMG_7505",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+  "ganapathi/ganapathi-IMG7505": {
+    "title": "IMG7505",
+    "year": "2003",
+    "medium": "Oil on art paper",
+    "dimensions": "12.5 *19 inches",
     "description": ""
   },
   "ganapathi/ganapathi-ed7a64ad49889ce95a3e3ef3": {
     "title": "IMG_7546",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "year": "2021",
+    "medium": "pastels and mixed media",
+    "dimensions": "12 *8.5 inches",
     "description": ""
   },
   "ganapathi/ganapathi-2a67a802d2cb6d78e2dc15f3": {
     "title": "IMG_7587",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "year": "1989",
+    "medium": "Pastels on Art Paper",
+    "dimensions": "12 * 14 inches",
     "description": ""
   },
-  "ganapathi/ganapathi-022e824af606a928d376f4b7": {
-    "title": "Varna Hela",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+  "ganapathi/ganapathi-97252fbb2028dd6f6bfd6c96": {
+    "title": "Nurtya Ganapathi",
+    "year": "1992",
+    "medium": "Oil paints on canvas",
+    "dimensions": "4 *2.5 Feet",
     "description": ""
   },
   "soundarya-lahari/soundarya-lahari-01": {
@@ -8309,14 +7875,7 @@
     "description": ""
   },
   "melakarta/55": {
-    "title": "Nama-Narayana",
-    "year": "",
-    "medium": "Oil on canvas",
-    "dimensions": "24 × 30 in",
-    "description": ""
-  },
-  "melakarta/56": {
-    "title": "Natabhiravi",
+    "title": "Nama",
     "year": "",
     "medium": "Oil on canvas",
     "dimensions": "24 × 30 in",
@@ -8682,22 +8241,22 @@
   "ganapathi/0": {
     "title": "Abhayam",
     "year": "",
-    "medium": "",
+    "medium": "Oil on paper",
     "dimensions": "",
     "description": ""
   },
   "ganapathi/1": {
     "title": "Varna Hela",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "year": "1987",
+    "medium": "mixed media on canvas",
+    "dimensions": "12*14 inches",
     "description": ""
   },
   "ganapathi/2": {
     "title": "Abhaya Ganapthi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "year": "1998",
+    "medium": "multimedia on paper",
+    "dimensions": "11 *15 inches",
     "description": ""
   },
   "ganapathi/3": {
@@ -8716,34 +8275,20 @@
   },
   "ganapathi/5": {
     "title": "Natya Ganapati",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/6": {
-    "title": "Sindhuram Lambotaram",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "year": "1987",
+    "medium": "Oil on art paper",
+    "dimensions": "22*27 inches",
     "description": ""
   },
   "ganapathi/7": {
     "title": "VILASA GANAPATHI",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "year": "1988",
+    "medium": "Oil on Art Paper",
+    "dimensions": "22*28 inches",
     "description": ""
   },
   "ganapathi/8": {
     "title": "Yoga Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/9": {
-    "title": "The Mystic Force",
     "year": "",
     "medium": "",
     "dimensions": "",
@@ -8756,18 +8301,11 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/11": {
-    "title": "Sasya Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
   "ganapathi/12": {
     "title": "Abhya Varna Ganapathi",
     "year": "",
-    "medium": "",
-    "dimensions": "",
+    "medium": "Oil on canvas",
+    "dimensions": "30 *24",
     "description": ""
   },
   "ganapathi/13": {
@@ -8779,9 +8317,9 @@
   },
   "ganapathi/14": {
     "title": "Bala Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "year": "2017",
+    "medium": "oil work on art paper",
+    "dimensions": "22*27 inches",
     "description": ""
   },
   "ganapathi/15": {
@@ -8794,29 +8332,15 @@
   "ganapathi/16": {
     "title": "Divinity in greens",
     "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/17": {
-    "title": "Ganesha",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/18": {
-    "title": "DUNDHI GANAPATHI",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "medium": "Oil on canvas",
+    "dimensions": "30 *24",
     "description": ""
   },
   "ganapathi/19": {
     "title": "Ganapathi In Baboles",
     "year": "",
-    "medium": "",
-    "dimensions": "",
+    "medium": "Oil on paper",
+    "dimensions": "28*22 inches",
     "description": ""
   },
   "ganapathi/20": {
@@ -8829,36 +8353,15 @@
   "ganapathi/21": {
     "title": "Ganapathi In Yellows",
     "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/22": {
-    "title": "IMG_6890",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/23": {
-    "title": "IMG_6918",
-    "year": "",
-    "medium": "",
+    "medium": "Oil on paper",
     "dimensions": "",
     "description": ""
   },
   "ganapathi/24": {
-    "title": "IMG_6919",
+    "title": "Ganapathi In green",
     "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/25": {
-    "title": "IMG_6923",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "medium": "Oil on paper",
+    "dimensions": "28*22 inches",
     "description": ""
   },
   "ganapathi/26": {
@@ -8876,7 +8379,7 @@
     "description": ""
   },
   "ganapathi/28": {
-    "title": "IMG_7089",
+    "title": "ucchista Ganapati",
     "year": "",
     "medium": "",
     "dimensions": "",
@@ -8939,10 +8442,10 @@
     "description": ""
   },
   "ganapathi/37": {
-    "title": "IMG_7668",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "title": "Nurtya Ganapathi",
+    "year": "1992",
+    "medium": "Oil paints on canvas",
+    "dimensions": "4 *2.5 Feet",
     "description": ""
   },
   "ganapathi/38": {
@@ -8973,25 +8476,11 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/42": {
-    "title": "IMG_9620",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
   "ganapathi/43": {
     "title": "LakshmiGanapathi",
     "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/44": {
-    "title": "Nruthya Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "medium": "multimedia on canvas",
+    "dimensions": "30 * 28",
     "description": ""
   },
   "ganapathi/45": {
@@ -9001,17 +8490,10 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/46": {
-    "title": "The doubt",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
   "ganapathi/47": {
     "title": "Ganapathi in Scarlet",
     "year": "",
-    "medium": "",
+    "medium": "Oil on paper",
     "dimensions": "",
     "description": ""
   },
@@ -9022,40 +8504,19 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/49": {
-    "title": "IMG_7505",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
   "ganapathi/50": {
     "title": "IMG_7546",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "year": "2021",
+    "medium": "pastels and mixed media",
+    "dimensions": "12 *8.5 inches",
     "description": ""
   },
   "ganapathi/51": {
     "title": "IMG_7587",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
+    "year": "1989",
+    "medium": "Pastels on Art Paper",
+    "dimensions": "12 * 14 inches",
     "description": ""
-  },
-  "ganapathi/52": {
-    "title": "Varna Hela",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/53": {
-    "title": "Uchishita Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": "Ganapathi Paintings · published title from live gallery. Year, medium and dimensions to be documented from studio records."
   },
   "soundarya-lahari/0": {
     "title": "Soundarya Lahari 84",
