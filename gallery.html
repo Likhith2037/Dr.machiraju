@@ -454,6 +454,7 @@
 <link rel="stylesheet" href="spiritual-layout.css">
 <link rel="stylesheet" href="collection-layout-pencil-sketch.css">
 <link rel="stylesheet" href="collection-layout-color-sketch.css">
+<script src="data.js"></script>
 </head>
 
 <body>
@@ -565,9 +566,7 @@
         const catalogue = new DOMParser().parseFromString(html, "text/html");
         const paintings = Array.from(catalogue.querySelectorAll(".art-card"));
 
-        if (paintings.length === 0) {
-          throw new Error("The catalogue contains no artwork cards.");
-        }
+        /* Empty catalogues are valid. */
 
         const categoryNames = {
           melakarta: "Melakarta Raagalu",
@@ -590,10 +589,12 @@
           "color-sketch": "Color Sketch"
         };
 
+        Object.assign(categoryNames, Object.fromEntries((window.SITE_DATA?.COLLECTIONS || []).map(c => [c.id, c.name]))); /* canonical collection names */
         const visibleArtworkNumbers = window.MachirajuArtworkNumbers.byFilename;
 
-        const categories = new Map();
+        const categories = new Map((window.SITE_DATA?.COLLECTIONS || []).map(c => [c.id, []]));
         const getArtworkNumber = (painting) => {
+          if (!painting) return Number.POSITIVE_INFINITY; /* canonical empty collection */
           const image = painting.querySelector("img");
           const source = image ? image.getAttribute("src") : "";
           const filename = source.split("/").pop();
@@ -1139,6 +1140,7 @@
 <script src="endaro-folder-gallery.js"></script>
 <script src="gallery-deduplicate.js"></script>
   <script type="module" src="ai-search.js"></script>
+<script src="canonical-live.js"></script>
 </body>
 </html>
 

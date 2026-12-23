@@ -89,7 +89,7 @@
   function run() {
     applyPages();
     applyContact();
-    applyArtworkDetail();
+    // Artwork details come exclusively from the main catalogue.
   }
 
   if (document.readyState === 'loading') {

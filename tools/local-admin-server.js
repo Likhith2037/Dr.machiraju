@@ -1,193 +1,59 @@
-const http = require("http");
-const fs = require("fs");
-const path = require("path");
-const { spawn } = require("child_process");
-
-const root = path.resolve(__dirname, "..");
-const localDir = path.join(root, "_local");
-const host = "127.0.0.1";
-const port = Number(process.env.ADMIN_PORT || 4177);
-
-const allowedFiles = {
-  site: "content/site.json",
-  artist: "content/artist.json",
-  recognition: "content/recognition.json",
-  artworks: "content/artworks.json"
-};
-
-function sendJson(response, status, value) {
-  response.writeHead(status, {
-    "Content-Type": "application/json",
-    "Cache-Control": "no-store"
-  });
-  response.end(JSON.stringify(value));
-}
-
-function readJson(relativePath) {
-  return JSON.parse(fs.readFileSync(path.join(root, relativePath), "utf8"));
-}
-
-function writeJson(relativePath, value) {
-  fs.writeFileSync(path.join(root, relativePath), JSON.stringify(value, null, 2) + "\n", "utf8");
-}
-
-function readBody(request) {
-  return new Promise((resolve, reject) => {
-    let body = "";
-    request.on("data", chunk => {
-      body += chunk;
-      if (body.length > 10 * 1024 * 1024) {
-        reject(new Error("Request is too large"));
-        request.destroy();
-      }
-    });
-    request.on("end", () => {
-      try {
-        resolve(body ? JSON.parse(body) : {});
-      } catch (error) {
-        reject(error);
-      }
-    });
-  });
-}
-
-function safeBackupName() {
-  return new Date().toISOString().replace(/[:.]/g, "-");
-}
-
-function copyProjectBackup(destination) {
-  fs.mkdirSync(destination, { recursive: true });
-  const entries = fs.readdirSync(root);
-  for (const entry of entries) {
-    if ([".git", "_site", "node_modules", "_local"].includes(entry)) continue;
-    const source = path.join(root, entry);
-    fs.cpSync(source, path.join(destination, entry), { recursive: true });
-  }
-}
-
-function runCommand(command, args) {
-  return new Promise((resolve, reject) => {
-    const child = spawn(command, args, { cwd: root, shell: process.platform === "win32" });
-    let output = "";
-    child.stdout.on("data", chunk => output += chunk.toString());
-    child.stderr.on("data", chunk => output += chunk.toString());
-    child.on("close", code => {
-      if (code === 0) resolve(output);
-      else reject(new Error(output || `Command exited with code ${code}`));
-    });
-  });
-}
-
-function serveFile(response, relativePath) {
-  const filePath = path.join(localDir, relativePath);
-  if (!filePath.startsWith(localDir + path.sep)) {
-    sendJson(response, 403, { error: "Forbidden" });
+'use strict';
+// Local-only admin API. Artwork saves run in-process: no Windows shell invocation.
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {spawn}=require('node:child_process');
+const engine=require('./catalogue-engine.cjs');
+const root=path.resolve(__dirname,'..'),localDir=path.join(root,'_local'),host='127.0.0.1',port=Number(process.env.ADMIN_PORT||4177);
+const files={site:'content/site.json',artist:'content/artist.json',recognition:'content/recognition.json',artworks:'content/artworks.json'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.cjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.gif':'image/gif','.svg':'image/svg+xml','.avif':'image/avif','.ico':'image/x-icon','.woff2':'font/woff2'};
+function send(res,status,value){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(value));}
+function body(req){return new Promise((resolve,reject)=>{let size=0,chunks=[];req.on('data',b=>{size+=b.length;if(size>12*1024*1024){reject(new Error('Upload/request exceeds 12 MB'));req.destroy();}else chunks.push(b);});req.on('error',reject);req.on('end',()=>{try{resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')||'{}'));}catch(e){reject(new Error('Request is not valid JSON'));}});});}
+function serve(req,res,base,relative){let decoded;try{decoded=decodeURIComponent(relative);}catch(_){send(res,400,{error:'Invalid URL'});return;}const file=path.resolve(base,decoded);if(!file.startsWith(path.resolve(base)+path.sep)){send(res,403,{error:'Forbidden'});return;}fs.readFile(file,(error,bytes)=>{if(error){send(res,404,{error:'File not found',path:relative});return;}res.writeHead(200,{'Content-Type':mime[path.extname(file).toLowerCase()]||'application/octet-stream','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:bytes);});}
+function backup(){const dest=path.join(localDir,'backups',new Date().toISOString().replace(/[:.]/g,'-'));fs.mkdirSync(dest,{recursive:true});for(const name of fs.readdirSync(root)){if(['.git','_site','node_modules','_local'].includes(name))continue;fs.cpSync(path.join(root,name),path.join(dest,name),{recursive:true});}return dest;}
+function build(){return new Promise((resolve,reject)=>{
+ // Invoke Eleventy's JS entry point using Node directly. Spaces in C:\Program Files are safe.
+ const pkg=path.join(root,'node_modules','@11ty','eleventy','package.json');const meta=JSON.parse(fs.readFileSync(pkg,'utf8'));const bin=typeof meta.bin==='string'?meta.bin:meta.bin.eleventy;
+ const child=spawn(process.execPath,[path.resolve(path.dirname(pkg),bin)],{cwd:root,shell:false});let output='';child.stdout.on('data',x=>output+=x);child.stderr.on('data',x=>output+=x);child.on('error',reject);child.on('close',code=>code===0?resolve(output):reject(new Error(output||'Build failed')));
+});}
+const server=http.createServer(async(req,res)=>{
+ let url;try{url=new URL(req.url,'http://'+host+':'+port);}catch(_){send(res,400,{error:'Invalid URL'});return;}
+ if(url.pathname==='/health'){send(res,200,{ok:true,canonicalCatalogue:true});return;}
+ if(url.pathname.startsWith('/api/')){
+  try{
+   if(!['GET','HEAD'].includes(req.method)&&req.headers.origin){const origin=new URL(req.headers.origin);if(!['127.0.0.1','localhost'].includes(origin.hostname)||origin.port!==String(port))throw new Error('Use this admin server origin to save content.');}
+   if(req.method==='GET'&&url.pathname==='/api/content'){const result={};for(const [key,file] of Object.entries(files))result[key]=engine.readJson(path.join(root,file));send(res,200,result);return;}
+   if(req.method==='PUT'&&url.pathname.startsWith('/api/content/')){
+    const key=url.pathname.slice('/api/content/'.length);if(!files[key]){send(res,404,{error:'Unknown content file'});return;}
+    const value=await body(req);
+    if(key==='artworks'){const result=engine.save(root,value);send(res,200,{saved:key,visitorUpdated:true,count:result.count,missingImages:result.missing});}
+    else{fs.writeFileSync(path.join(root,files[key]),JSON.stringify(value,null,2)+'\n');send(res,200,{saved:key});}
     return;
-  }
-  fs.readFile(filePath, (error, data) => {
-    if (error) {
-      sendJson(response, 404, { error: "Not found" });
-      return;
-    }
-    const extension = path.extname(filePath).toLowerCase();
-    const type = extension === ".html" ? "text/html" : extension === ".js" ? "text/javascript" : "application/octet-stream";
-    response.writeHead(200, { "Content-Type": type, "Cache-Control": "no-store" });
-    response.end(data);
-  });
-}
-
-const server = http.createServer(async (request, response) => {
-  const url = new URL(request.url, `http://${host}:${port}`);
-
-  if (url.pathname === "/" || url.pathname === "/admin.html") {
-    serveFile(response, "admin.html");
-    return;
-  }
-
-  if (url.pathname.startsWith("/preview/")) {
-    const previewPath = path.join(root, "_site", url.pathname.slice("/preview/".length));
-    if (!previewPath.startsWith(path.join(root, "_site") + path.sep)) {
-      sendJson(response, 403, { error: "Forbidden" });
-      return;
-    }
-    fs.readFile(previewPath, (error, data) => {
-      if (error) {
-        sendJson(response, 404, { error: "Preview not found. Run Build first." });
-        return;
-      }
-      const previewExtension = path.extname(previewPath).toLowerCase();
-      const type = previewExtension === ".html" ? "text/html" : previewExtension === ".css" ? "text/css" : previewExtension === ".js" ? "text/javascript" : "application/octet-stream";
-      response.writeHead(200, { "Content-Type": type, "Cache-Control": "no-store" });
-      response.end(data);
-    });
-    return;
-  }
-
-  if (url.pathname.startsWith("/api/")) {
-    try {
-      if (request.method === "GET" && url.pathname === "/api/content") {
-        const result = {};
-        for (const [key, relativePath] of Object.entries(allowedFiles)) {
-          result[key] = readJson(relativePath);
-        }
-        sendJson(response, 200, result);
-        return;
-      }
-
-      if (request.method === "PUT" && url.pathname.startsWith("/api/content/")) {
-        const key = url.pathname.slice("/api/content/".length);
-        if (!allowedFiles[key]) {
-          sendJson(response, 404, { error: "Unknown content file" });
-          return;
-        }
-        const value = await readBody(request);
-        writeJson(allowedFiles[key], value);
-        if (key === "artworks") {
-          await runCommand(process.execPath, ["tools/sync-artworks.js"]);
-        }
-        sendJson(response, 200, { saved: key });
-        return;
-      }
-
-      if (request.method === "POST" && url.pathname === "/api/backup") {
-        const destination = path.join(localDir, "backups", safeBackupName());
-        copyProjectBackup(destination);
-        sendJson(response, 200, { backup: path.relative(root, destination) });
-        return;
-      }
-
-      if (request.method === "POST" && url.pathname === "/api/build") {
-        await runCommand("npm", ["run", "build"]);
-        sendJson(response, 200, { built: true, output: "_site" });
-        return;
-      }
-
-      if (request.method === "POST" && url.pathname === "/api/upload") {
-        const body = await readBody(request);
-        if (!body.dataUrl || !body.filename || !body.collection) throw new Error("Missing upload details");
-        const match = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(body.dataUrl);
-        if (!match) throw new Error("Only JPEG, PNG or WebP images are supported");
-        const collection = body.collection.replace(/[^a-z0-9_-]/gi, "-");
-        const filename = path.basename(body.filename).replace(/[^a-z0-9_.-]/gi, "-");
-        const destinationDir = path.join(root, "assets", "img", collection);
-        fs.mkdirSync(destinationDir, { recursive: true });
-        const destination = path.join(destinationDir, filename);
-        fs.writeFileSync(destination, Buffer.from(match[2], "base64"));
-        sendJson(response, 200, { path: `assets/img/${collection}/${filename}` });
-        return;
-      }
-
-      sendJson(response, 404, { error: "Not found" });
-    } catch (error) {
-      sendJson(response, 400, { error: error.message });
-    }
-    return;
-  }
-
-  serveFile(response, url.pathname.slice(1));
+   }
+   if(req.method==='POST'&&url.pathname==='/api/upload'){
+    const value=await body(req),match=/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=\r\n]+)$/.exec(value.dataUrl||'');
+    if(!match||!value.collection||!value.filename)throw new Error('Provide a JPEG, PNG or WebP image and its collection.');
+    const catalog=engine.readJson(path.join(root,files.artworks));if(!catalog.collections.some(c=>c.id===value.collection))throw new Error('Unknown collection.');
+    const bytes=Buffer.from(match[2],'base64');let ext;
+    if(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)ext='jpg';
+    else if(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))ext='png';
+    else if(bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP')ext='webp';
+    else throw new Error('Image bytes do not match a supported image format.');
+    const filename='upload-'+crypto.createHash('sha256').update(bytes).digest('hex')+'.'+ext;
+    const relative='assets/img/'+value.collection+'/'+filename,p=path.join(root,relative);fs.mkdirSync(path.dirname(p),{recursive:true});if(!fs.existsSync(p))fs.writeFileSync(p,bytes,{flag:'wx'});
+    send(res,200,{path:relative});return;
+   }
+   if(req.method==='POST'&&url.pathname==='/api/build'){engine.save(root,engine.readJson(path.join(root,files.artworks)));const output=await build();send(res,200,{built:true,output:'_site',log:output});return;}
+   if(req.method==='POST'&&url.pathname==='/api/backup'){send(res,200,{backup:path.relative(root,backup())});return;}
+   send(res,404,{error:'API endpoint not found'});
+  }catch(error){if(!res.headersSent)send(res,400,{error:error.message});}
+  return;
+ }
+ if(!['GET','HEAD'].includes(req.method)){send(res,405,{error:'Method not allowed'});return;}
+ if(url.pathname==='/'||url.pathname==='/admin.html'){serve(req,res,localDir,'admin.html');return;}
+ if(url.pathname.startsWith('/preview/')){serve(req,res,path.join(root,'_site'),url.pathname.slice('/preview/'.length)||'home.html');return;}
+ if(url.pathname.startsWith('/assets/')){serve(req,res,path.join(root,'assets'),url.pathname.slice('/assets/'.length));return;}
+ if(url.pathname.startsWith('/machiraju-website-archive/assets/artworks/')){serve(req,res,path.join(root,'machiraju-website-archive/assets/artworks'),url.pathname.slice('/machiraju-website-archive/assets/artworks/'.length));return;}
+ serve(req,res,localDir,url.pathname.slice(1));
 });
-
-server.listen(port, host, () => {
-  console.log(`Local admin: http://${host}:${port}/`);
-  console.log("The admin is only available on this computer.");
-});
+server.on('error',error=>{console.error(error.code==='EADDRINUSE'?'Admin port '+port+' is already in use. Stop the earlier server or set ADMIN_PORT.':error.message);process.exitCode=1;});
+server.listen(port,host,()=>console.log('Local admin: http://'+host+':'+server.address().port+'/'));

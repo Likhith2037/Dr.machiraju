@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="curator-studio.css">
 <link rel="stylesheet" href="luxury-layout.css">
 <script src="artwork-numbers.js"></script>
+<script src="data.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -139,17 +140,8 @@
           </div>
         </div>
         <div class="featured-grid">
-        <a class="featured-work" href="work.html?collection=melakarta&work=1" aria-label="Open Viswambhari details">
-          <div class="featured-work-media">
-            <img src="assets/img/melakarta/Viswambhari.png" alt="Viswambhari — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
-          </div>
-          <div class="featured-work-meta">
-            <p class="featured-work-id">ID #002 · Melakarta Raagalu</p>
-            <h3>Viswambhari</h3>
-            <p>Oil on canvas · 24 × 30 in</p>
-          </div>
-        </a>
-        <a class="featured-work" href="work.html?collection=melakarta&work=15" aria-label="Open Mechakalyani details">
+        
+        <a class="featured-work" href="work.html?collection=melakarta&amp;work=melakarta-mechakalyani" aria-label="Open Mechakalyani details">
           <div class="featured-work-media">
             <img src="assets/img/melakarta/Mechakalyani.png" alt="Mechakalyani — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
           </div>
@@ -159,7 +151,7 @@
             <p>Oil on canvas · 24 × 30 in</p>
           </div>
         </a>
-        <a class="featured-work" href="work.html?collection=melakarta&work=31" aria-label="Open Gamanasrama details">
+        <a class="featured-work" href="work.html?collection=melakarta&amp;work=melakarta-gamanasrama" aria-label="Open Gamanasrama details">
           <div class="featured-work-media">
             <img src="assets/img/melakarta/Gamanasrama.png" alt="Gamanasrama — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
           </div>
@@ -169,7 +161,7 @@
             <p>Oil on canvas · 24 × 30 in</p>
           </div>
         </a>
-        <a class="featured-work" href="work.html?collection=melakarta&work=49" aria-label="Open Maanavathi details">
+        <a class="featured-work" href="work.html?collection=melakarta&amp;work=melakarta-maanavathi" aria-label="Open Maanavathi details">
           <div class="featured-work-media">
             <img src="assets/img/melakarta/Maanavathi.png" alt="Maanavathi — Melakarta Raagalu by Dr. Machiraju" loading="lazy" decoding="async">
           </div>
@@ -354,36 +346,11 @@
 </script>
   <script>
     (() => {
-      const paintings = [
-        {
-          title: "Viswambhari",
-          image: "assets/img/melakarta/Viswambhari.png",
-          link: "work.html?collection=melakarta&work=1",
-          collection: "Melakarta Raagalu",
-          details: "Oil on canvas · 24 × 30 in"
-        },
-        {
-          title: "Mechakalyani",
-          image: "assets/img/melakarta/Mechakalyani.png",
-          link: "work.html?collection=melakarta&work=15",
-          collection: "Melakarta Raagalu",
-          details: "Oil on canvas · 24 × 30 in"
-        },
-        {
-          title: "Gamanasrama",
-          image: "assets/img/melakarta/Gamanasrama.png",
-          link: "work.html?collection=melakarta&work=31",
-          collection: "Melakarta Raagalu",
-          details: "Oil on canvas · 24 × 30 in"
-        },
-        {
-          title: "Maanavathi",
-          image: "assets/img/melakarta/Maanavathi.png",
-          link: "work.html?collection=melakarta&work=49",
-          collection: "Melakarta Raagalu",
-          details: "Oil on canvas · 24 × 30 in"
-        }
-      ];
+      /* CANONICAL_CAROUSEL_START */
+const paintings = (function(){const D=window.SITE_DATA;const refs=[{"collection":"melakarta","id":"melakarta-54-viswambhari"},{"collection":"melakarta","id":"melakarta-mechakalyani"},{"collection":"melakarta","id":"melakarta-gamanasrama"},{"collection":"melakarta","id":"melakarta-maanavathi"}];if(!D)return [];return refs.map(function(ref){const result=D.workById(ref.collection,ref.id),w=result.work;if(!w)return null;const col=D.collectionById(w.collectionId);return {title:w.title,image:w.full||w.thumb,link:D.workUrl(w.collectionId,w.id),collection:col?col.name:w.collection,details:[w.medium,w.dimensions,w.year].filter(Boolean).join(" · ")};}).filter(Boolean);})();
+/* CANONICAL_CAROUSEL_END */
+if(!paintings.length){const carousel=document.getElementById("hero-carousel");if(carousel)carousel.hidden=true;return;}
+
 
       const carousel = document.getElementById("hero-carousel");
       const image = document.getElementById("hero-carousel-image");
@@ -450,6 +417,7 @@
       carousel.addEventListener("focusout", restartTimer);
       reducedMotion.addEventListener("change", restartTimer);
 
+      showPainting(0, false); /* canonical carousel initial state */
       restartTimer();
     })();
   </script>
@@ -461,6 +429,7 @@
 <script src="navigation-repair.js"></script>
   <script src="curator-studio.js"></script>
   <script src="cms-loader.js"></script>
+<script src="canonical-live.js"></script>
 </body>
 </html>
 

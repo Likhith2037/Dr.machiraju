@@ -34,7 +34,7 @@
   }
   window.MachirajuGalleryTiles={isLanding,notify:selectedReady};
   async function start() {
-    started=true;
+    started=true; Object.assign(names,Object.fromEntries((window.SITE_DATA?.COLLECTIONS||[]).map(c=>[c.id,c.name]))); /* canonical collection names */
     const main=document.querySelector('main');if(!main)return;
     if(!isLanding) {
       const back=make('a','gallery-collection-back','← All collections');back.href='gallery.html';main.prepend(back);
@@ -51,20 +51,20 @@
     try {
       const response=await fetch('artworks.html');if(!response.ok)throw new Error('HTTP '+response.status);
       const catalog=new DOMParser().parseFromString(await response.text(),'text/html');
-      const groups=new Map();
+      const groups=new Map((window.SITE_DATA?.COLLECTIONS||[]).map(c=>[c.id,[]]));
       catalog.querySelectorAll('.art-card').forEach(card=>{
         const id=card.dataset.collection||card.dataset.category;if(!id)return;
         if(!groups.has(id))groups.set(id,[]);groups.get(id).push(card);
       });
       if(!groups.size)throw new Error('No collections found in the catalogue.');
       groups.forEach((cards,id)=>{
-        const tag=cards[0].querySelector('.art-card-tag')?.textContent.split('·')[0].trim();
+        const tag=cards[0]?.querySelector('.art-card-tag')?.textContent.split('·')[0].trim();
         const name=names[id]||tag||id;
         const anchor=make('a','gallery-collection-tile');
         anchor.href='gallery.html?collection='+encodeURIComponent(id);
         anchor.setAttribute('aria-label','Open '+name+' collection');
         const cover=make('span','gallery-collection-cover');
-        const source=cards[0].querySelector('img')?.getAttribute('src');
+        const source=cards[0]?.querySelector('img')?.getAttribute('src') || window.SITE_DATA?.collectionById(id)?.cover;
         if(source) {
           const image=make('img');image.src=source;image.alt=name+' collection cover';image.loading='lazy';image.decoding='async';
           image.addEventListener('error',()=>{image.hidden=true;cover.append(make('span','','Preview unavailable'));},{once:true});cover.append(image);
