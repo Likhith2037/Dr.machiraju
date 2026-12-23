@@ -332,5 +332,7 @@
     }
   });
 
-  loadIndex();
+  /* defer collection search indexing */
+  var galleryCollection = new URLSearchParams(location.search).get("collection");
+  if (!(location.pathname.endsWith("/gallery.html") && galleryCollection && galleryCollection !== "all")) loadIndex();
 })();

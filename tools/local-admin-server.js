@@ -26,20 +26,46 @@ const server=http.createServer(async(req,res)=>{
     const key=url.pathname.slice('/api/content/'.length);if(!files[key]){send(res,404,{error:'Unknown content file'});return;}
     const value=await body(req);
     if(key==='artworks'){const result=engine.save(root,value);send(res,200,{saved:key,visitorUpdated:true,count:result.count,missingImages:result.missing});}
+    else if (key === 'recognition') {
+     if (!Array.isArray(value?.records)) throw new Error('Expected a Recognition records list.');
+     const source = path.join(root, files.recognition);
+     const preview = path.join(root, '_site', files.recognition);
+     const previouslySaved = fs.readFileSync(source);
+     const bytes = JSON.stringify(value, null, 2) + '\n';
+     fs.mkdirSync(path.dirname(preview), {recursive: true});
+     const temporary = preview + '.' + crypto.randomUUID() + '.tmp';
+     fs.writeFileSync(temporary, bytes);
+     try {
+      fs.writeFileSync(source, bytes);
+      fs.renameSync(temporary, preview);
+     } catch (error) {
+      fs.writeFileSync(source, previouslySaved);
+      fs.rmSync(temporary, {force: true});
+      throw error;
+     }
+     send(res, 200, {saved: key, visitorUpdated: true});
+    }
     else{fs.writeFileSync(path.join(root,files[key]),JSON.stringify(value,null,2)+'\n');send(res,200,{saved:key});}
     return;
    }
-   if(req.method==='POST'&&url.pathname==='/api/upload'){
+   /* Recognition uploads */
+   if (req.method === 'POST' && ['/api/upload', '/api/recognition/upload'].includes(url.pathname)) {
+    const recognitionUpload = url.pathname === '/api/recognition/upload';
     const value=await body(req),match=/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=\r\n]+)$/.exec(value.dataUrl||'');
-    if(!match||!value.collection||!value.filename)throw new Error('Provide a JPEG, PNG or WebP image and its collection.');
-    const catalog=engine.readJson(path.join(root,files.artworks));if(!catalog.collections.some(c=>c.id===value.collection))throw new Error('Unknown collection.');
+    if(!match||(!recognitionUpload&&!value.collection)||!value.filename)throw new Error('Provide a JPEG, PNG or WebP image and its collection.');
+    const catalog=engine.readJson(path.join(root,files.artworks));if(!recognitionUpload && !catalog.collections.some(c=>c.id===value.collection))throw new Error('Unknown collection.');
     const bytes=Buffer.from(match[2],'base64');let ext;
     if(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)ext='jpg';
     else if(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))ext='png';
     else if(bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP')ext='webp';
     else throw new Error('Image bytes do not match a supported image format.');
     const filename='upload-'+crypto.createHash('sha256').update(bytes).digest('hex')+'.'+ext;
-    const relative='assets/img/'+value.collection+'/'+filename,p=path.join(root,relative);fs.mkdirSync(path.dirname(p),{recursive:true});if(!fs.existsSync(p))fs.writeFileSync(p,bytes,{flag:'wx'});
+    const relative='assets/img/'+(recognitionUpload?'recognition/uploads':value.collection)+'/'+filename,p=path.join(root,relative);fs.mkdirSync(path.dirname(p),{recursive:true});if(!fs.existsSync(p))fs.writeFileSync(p,bytes,{flag:'wx'});
+    if (recognitionUpload) {
+     const previewImage = path.join(root, '_site', relative);
+     fs.mkdirSync(path.dirname(previewImage), {recursive: true});
+     if (!fs.existsSync(previewImage)) fs.copyFileSync(p, previewImage, fs.constants.COPYFILE_EXCL);
+    }
     send(res,200,{path:relative});return;
    }
    if(req.method==='POST'&&url.pathname==='/api/build'){engine.save(root,engine.readJson(path.join(root,files.artworks)));const output=await build();send(res,200,{built:true,output:'_site',log:output});return;}

@@ -4948,6 +4948,20 @@
         "thumb": "assets/img/abstract/upload-1fc4dbe3f116a88c7decefcd7b4404537bc30a1b9eecdc25cc510e3865d52921.jpg",
         "image": "assets/img/abstract/upload-1fc4dbe3f116a88c7decefcd7b4404537bc30a1b9eecdc25cc510e3865d52921.jpg",
         "id": "Abstract-Abstract_1"
+      },
+      {
+        "explicitId": "Abstract-img-2",
+        "title": "Abstract_2",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "Oil on canvas",
+        "dimensions": "24 × 30 in",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "full": "assets/img/abstract/upload-ff19861b4a7e24d497da0a23556e0760daee86636f5be5d75ab3b6d990ab3baf.jpg",
+        "thumb": "assets/img/abstract/upload-ff19861b4a7e24d497da0a23556e0760daee86636f5be5d75ab3b6d990ab3baf.jpg",
+        "image": "assets/img/abstract/upload-ff19861b4a7e24d497da0a23556e0760daee86636f5be5d75ab3b6d990ab3baf.jpg",
+        "id": "Abstract-img-2"
       }
     ],
     "colors": [
@@ -18963,5 +18977,5 @@
     }
   },
   "canonicalVersion": 1,
-  "revision": "3714c0e82e9c87551a0f51e257ce5b4e6c9cffb80b11138c0dc801442fe1a63b"
+  "revision": "b8d78b1aa325504e32f8a44a4faa7eca45d11a8f88ac0d53c6daf259e5230b8e"
 }

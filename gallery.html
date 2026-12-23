@@ -865,7 +865,72 @@
       }
     }
 
-    if (!window.MachirajuGalleryTiles.isLanding) loadPaintings(); /* gallery-tiles-routing */
+    /* collection-gallery-fast-path */
+    function canonicalCollectionGallery() {
+  const collectionId = new URLSearchParams(location.search).get('collection');
+  if (!collectionId || collectionId === 'all') return false;
+  const catalogue = window.SITE_DATA;
+  const tiles = window.MachirajuGalleryTiles;
+  if (!catalogue?.CATALOGUE || !tiles || tiles.isLanding ||
+      !document.documentElement.classList.contains('gallery-tiles-detail')) return false;
+  const target = document.getElementById('painting-grid');
+  const status = document.getElementById('gallery-status');
+  const collection = catalogue.collectionById(collectionId);
+  if (!target || !status || !collection) return false;
+
+  function add(parent, tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text) element.textContent = text;
+    parent.append(element);
+    return element;
+  }
+
+  // Keep the same ordering rule as the shared gallery for this collection.
+  const numbers = window.MachirajuArtworkNumbers?.byFilename || {};
+  const order = work => {
+    const number = numbers[String(work.thumb || work.full || '').split('/').pop()];
+    return Number.isInteger(number) ? number : Infinity;
+  };
+  const works = [...catalogue.getWorks(collectionId)].sort((a, b) => order(a) - order(b));
+  const fragment = document.createDocumentFragment();
+  const section = add(fragment, 'section', 'gallery-category is-selected-view');
+  section.dataset.collection = collectionId;
+  section.setAttribute('aria-labelledby', 'category-' + collectionId);
+  const header = add(section, 'div', 'gallery-category-head');
+  add(header, 'h2', '', collection.name).id = 'category-' + collectionId;
+  add(header, 'p', 'gallery-category-count', works.length + (works.length === 1 ? ' painting' : ' paintings'));
+  const grid = add(section, 'div', 'painting-grid');
+
+  for (const [index, work] of works.entries()) {
+    const card = add(grid, 'a', 'art-card');
+    card.href = catalogue.workUrl(collectionId, work.id);
+    card.dataset.category = card.dataset.collection = collectionId;
+    card.dataset.id = work.id;
+    card.dataset.title = work.title;
+    card.setAttribute('aria-label', 'Open ' + work.title + ' details');
+    const media = add(card, 'div', 'art-card-media');
+    const image = add(media, 'img');
+    image.alt = work.title + ' — ' + collection.name + ' by Dr. Machiraju';
+    image.loading = index === 0 ? 'eager' : 'lazy';
+    if (index === 0) image.setAttribute('fetchpriority', 'high');
+    image.decoding = 'async';
+    image.src = work.thumb || work.full;
+    const meta = add(card, 'div', 'art-card-meta');
+    const printed = numbers[String(work.thumb || work.full || '').split('/').pop()];
+    const tag = collectionId === 'melakarta'
+      ? collection.name + (Number.isInteger(printed) ? ' · Artwork no. ' + printed : ' · Number not visible')
+      : collection.name + (work.displayArtworkId ? ' · ' + work.displayArtworkId : '');
+    add(meta, 'p', 'art-card-tag', tag);
+    add(meta, 'h2', '', work.title);
+    add(meta, 'p', 'art-card-sub', [work.medium, work.year].filter(Boolean).join(' · '));
+  }
+  target.replaceChildren(fragment);
+  status.textContent = collection.name + ' collection selected';
+  tiles.notify({valid: true, name: collection.name, count: works.length});
+  return true;
+}
+    if (!window.MachirajuGalleryTiles.isLanding && !canonicalCollectionGallery()) loadPaintings(); /* gallery-tiles-routing */
   </script>
 <footer class="site-footer">
   <div class="container footer-grid">
