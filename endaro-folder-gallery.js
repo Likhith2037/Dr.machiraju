@@ -1,7 +1,7 @@
 (() => {
   if (new URLSearchParams(location.search).get("collection") !== "endaro") return;
 
-  const pictures = [{"src":"assets/img/endaro-mahanubhavulu/GEETHANJALI.jpg","title":"GEETHANJALI"},{"src":"assets/img/endaro-mahanubhavulu/IMG_7224.jpg","title":"IMG_7224"},{"src":"assets/img/endaro-mahanubhavulu/IMG_7629.jpg","title":"IMG_7629"},{"src":"assets/img/endaro-mahanubhavulu/IMG_7765.jpg","title":"IMG_7765"},{"src":"assets/img/endaro-mahanubhavulu/IMG_7846.jpg","title":"IMG_7846"},{"src":"assets/img/endaro-mahanubhavulu/IMG_7853.jpg","title":"IMG_7853"},{"src":"assets/img/endaro-mahanubhavulu/IMG_7855.jpg","title":"IMG_7855"},{"src":"assets/img/endaro-mahanubhavulu/KHALIL_ZIBRAN.jpg","title":"KHALIL_ZIBRAN"},{"src":"assets/img/endaro-mahanubhavulu/NEHRU_IN_VARIOUS_MOODS.jpg","title":"NEHRU_IN_VARIOUS_MOODS"}];
+  const pictures = /* CANONICAL_ENDARO */ (window.SITE_DATA ? window.SITE_DATA.getWorks('endaro').map(function(w){return {src:w.full||w.thumb,title:w.title};}) : []);
 
   function render() {
     let main = document.querySelector("main, [role='main']");

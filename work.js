@@ -149,6 +149,7 @@
   }
 
   function buildDescription(col, work) {
+    const catalogueStory = work.description !== undefined ? work.description : work.notes; if (catalogueStory) return String(catalogueStory); /* canonical-description-v1 */
     var parts = [];
     parts.push('From the ' + col.name + ' collection by Dr. Machiraju Rama Chandra Rao.');
     if (work.medium) parts.push('Medium: ' + work.medium + '.');
