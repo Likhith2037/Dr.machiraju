@@ -8758,6 +8758,31 @@
   });
 })();
 /* END IMPORTED_ARTWORKS_36_44 */
+/* BEGIN MACHIRAJU_FOLDER_UPLOADS */
+var folderUploadWorks =
+/* UPLOAD_RECORDS_START */
+{
+  "abstract": [
+    {
+      "id": "upload-86a9946d913191a6d944c740",
+      "explicitId": "upload-86a9946d913191a6d944c740",
+      "title": "abstract 2022",
+      "full": "assets/img/abstract/upload-86a9946d913191a6d944c7401eb9bf6b754aea91264bf7038f74a7857500fb27.jpg",
+      "thumb": "assets/img/abstract/upload-86a9946d913191a6d944c7401eb9bf6b754aea91264bf7038f74a7857500fb27.jpg",
+      "medium": "",
+      "year": "",
+      "dimensions": ""
+    }
+  ]
+}
+/* UPLOAD_RECORDS_END */;
+Object.keys(folderUploadWorks).forEach(function(collectionId) {
+  var list = WORKS[collectionId] || (WORKS[collectionId] = []);
+  folderUploadWorks[collectionId].forEach(function(entry) {
+    if (!list.some(function(w) { return String(w.id) === entry.id; })) list.push(entry);
+  });
+});
+/* END MACHIRAJU_FOLDER_UPLOADS */
 /* BEGIN SOUNDARYA_CATALOGUE_SYNC */
   var soundaryaLegacyOrder = {};
   COLLECTIONS.forEach(function (collection) { soundaryaLegacyOrder[collection.id] = getWorks(collection.id); });
