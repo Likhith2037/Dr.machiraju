@@ -15,6 +15,42 @@
       "source": "Andhra Bhoomi",
       "image": "assets/img/recognition/05-92.jpg",
       "verified": true
+    },
+    {
+      "year": "2021",
+      "type": "Press",
+      "title": "Artist salutes Mumbai railway pointman’s bravery",
+      "source": "The Hindu",
+      "image": "assets/img/recognition/uploads/upload-f79727f3887d4a05bb048a820f5c57aa79dc12c5946a04a1a81bd86f6dcf1ab5.png",
+      "url": "https://www.thehindu.com/news/national/andhra-pradesh/artist-salutes-mumbai-railway-pointmans-bravery/article34426111.ece",
+      "verified": true
+    },
+    {
+      "year": "2018",
+      "type": "Press",
+      "title": "Dr. Machiraju and his Muse",
+      "source": "The Hindu",
+      "image": "assets/img/recognition/uploads/upload-0f09291622eb77f4d1ddf5cae2d3e6e0af99d51a533f5c4b27cbfefa31e4b349.png",
+      "url": "https://www.thehindu.com/entertainment/art/dr-machiraju-on-his-passion-for-art/article22528713.ece",
+      "verified": true
+    },
+    {
+      "year": "2020",
+      "type": "Press",
+      "title": "Dr Machiraju Ramachandra Rao paints Nritya Ganapati",
+      "source": "The Hindu",
+      "image": "assets/img/recognition/uploads/upload-eae566956bfe0f96215dd4156c6315301b9a6b80e2d0e546550601944ffc5b96.png",
+      "url": "https://www.thehansindia.com/andhra-pradesh/ongole-dr-machiraju-ramachandra-rao-paints-nritya-ganapati-640998",
+      "verified": true
+    },
+    {
+      "year": "2026",
+      "type": "Award",
+      "title": "ANNOUNCING THE RUNNER-UP OF MAZDA ART CALENDAR 2027!",
+      "source": "Mazdaart",
+      "image": "assets/img/recognition/uploads/upload-4fc21f502cebc03cf230384d751eb61c43f6c630938cfc52f76702a6394d1a7d.png",
+      "url": "https://www.instagram.com/p/DgpqdlSiHvC/",
+      "verified": false
     }
   ]
 }

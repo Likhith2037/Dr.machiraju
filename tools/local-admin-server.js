@@ -42,6 +42,10 @@ const server=http.createServer(async(req,res)=>{
     if(key==='artworks'){const result=engine.save(root,value);send(res,200,{saved:key,visitorUpdated:true,count:result.count,missingImages:result.missing});}
     else if (key === 'recognition') {
      if (!Array.isArray(value?.records)) throw new Error('Expected a Recognition records list.');
+     for (const record of value.records) {
+      if (!record || typeof record !== 'object' || Array.isArray(record)) throw new Error('Invalid Recognition record.');
+      if (record.url !== undefined && (typeof record.url !== 'string' || record.url.length > 2048 || (record.url.trim() && !/^https?:\/\/[^\s]+$/i.test(record.url.trim())))) throw new Error('Recognition article URLs must start with https:// or http://.');
+     }
      const source = path.join(root, files.recognition);
      const preview = path.join(root, '_site', files.recognition);
      const previouslySaved = fs.readFileSync(source);

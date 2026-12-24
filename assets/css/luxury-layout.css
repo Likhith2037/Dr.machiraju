@@ -280,3 +280,6 @@ html body main .article-image-panel {padding:clamp(12px,2vw,24px);background:whi
 html body main .article-image {display:block;width:100%;max-height:72svh;object-fit:contain;background:#f6f2eb}
 html body main .article-summary {max-width:75ch;padding-top:32px}
 html body main #artist-paintings {padding-block:56px}
+html body .site-header .nav-link--cta:is(:hover, .is-active, [aria-current="page"], :focus-visible) {
+  color: #fff;
+}
