@@ -1,0 +1,11 @@
+{
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Machiraju Admin",
+        "supportEmail": "support@drmachiraju-d06c6.firebaseapp.com"
+      }
+    }
+  }
+}
