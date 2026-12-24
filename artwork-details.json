@@ -811,20 +811,6 @@
     "dimensions": "",
     "description": ""
   },
-  "ganapathi/ganapathi-a1cf7af5eb0e0e7e4a190b84": {
-    "title": "Tanu Nanu",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
-  "ganapathi/ganapathi-512414399c5e99e88688d61c": {
-    "title": "Lakshmi Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
   "ganapathi/ganapathi-fc3b5a7fda5347150542b3c8": {
     "title": "Nathhya Hela",
     "year": "",
@@ -3760,6 +3746,20 @@
   },
   "culture/culture-481b20938217476079c32f60": {
     "title": "IMG 7830",
+    "year": "",
+    "medium": "",
+    "dimensions": "",
+    "description": ""
+  },
+  "culture/ganapathi-a1cf7af5eb0e0e7e4a190b84": {
+    "title": "Tanu Nanu",
+    "year": "",
+    "medium": "",
+    "dimensions": "",
+    "description": ""
+  },
+  "culture/culture-f987d392425a0cfeda364300": {
+    "title": "Tanu Nanu",
     "year": "",
     "medium": "",
     "dimensions": "",
@@ -8259,13 +8259,6 @@
     "dimensions": "11 *15 inches",
     "description": ""
   },
-  "ganapathi/3": {
-    "title": "Lakshmi Ganapathi",
-    "year": "",
-    "medium": "",
-    "dimensions": "",
-    "description": ""
-  },
   "ganapathi/4": {
     "title": "Nathhya Hela",
     "year": "",
@@ -8516,6 +8509,13 @@
     "year": "1989",
     "medium": "Pastels on Art Paper",
     "dimensions": "12 * 14 inches",
+    "description": ""
+  },
+  "ganapathi/ganapathi-a1cf7af5eb0e0e7e4a190b84": {
+    "title": "Tanu Nanu",
+    "year": "",
+    "medium": "",
+    "dimensions": "",
     "description": ""
   },
   "soundarya-lahari/0": {

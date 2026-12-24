@@ -1168,27 +1168,6 @@
     ],
     "ganapathi": [
       {
-        "title": "Tanu Nanu",
-        "full": "assets/img/ganapathi/Tanu_Nanu.jpg",
-        "thumb": "assets/img/ganapathi/Tanu_Nanu.jpg",
-        "id": "ganapathi-a1cf7af5eb0e0e7e4a190b84",
-        "explicitId": "ganapathi-a1cf7af5eb0e0e7e4a190b84"
-      },
-      {
-        "title": "Lakshmi Ganapathi",
-        "full": "assets/img/ganapathi/Lakshmi_Ganapathi.jpg",
-        "thumb": "assets/img/ganapathi/Lakshmi_Ganapathi.jpg",
-        "id": "ganapathi-512414399c5e99e88688d61c",
-        "explicitId": "ganapathi-512414399c5e99e88688d61c",
-        "artist": "Dr. Machiraju Rama Chandra Rao",
-        "medium": "",
-        "dimensions": "",
-        "year": "",
-        "availability": "",
-        "notes": "",
-        "image": "assets/img/ganapathi/Lakshmi_Ganapathi.jpg"
-      },
-      {
         "title": "Nathhya Hela",
         "full": "assets/img/ganapathi/Nathhya_Hela.jpg",
         "thumb": "assets/img/ganapathi/Nathhya_Hela.jpg",
@@ -6053,6 +6032,34 @@
         "thumb": "assets/img/culture/IMG_7830.jpg",
         "id": "culture-481b20938217476079c32f60",
         "explicitId": "culture-481b20938217476079c32f60"
+      },
+      {
+        "title": "Tanu Nanu",
+        "full": "assets/img/ganapathi/Tanu_Nanu.jpg",
+        "thumb": "assets/img/ganapathi/Tanu_Nanu.jpg",
+        "id": "ganapathi-a1cf7af5eb0e0e7e4a190b84",
+        "explicitId": "ganapathi-a1cf7af5eb0e0e7e4a190b84",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Tanu_Nanu.jpg"
+      },
+      {
+        "title": "Tanu Nanu",
+        "full": "assets/img/ganapathi/Tanu_Nanu.jpg",
+        "thumb": "assets/img/ganapathi/Tanu_Nanu.jpg",
+        "id": "culture-f987d392425a0cfeda364300",
+        "explicitId": "culture-f987d392425a0cfeda364300",
+        "artist": "Dr. Machiraju Rama Chandra Rao",
+        "medium": "",
+        "dimensions": "",
+        "year": "",
+        "availability": "",
+        "notes": "",
+        "image": "assets/img/ganapathi/Tanu_Nanu.jpg"
       }
     ],
     "nature": [
@@ -12505,6 +12512,10 @@
       "uchishita-ganapathi": {
         "collection": "ganapathi",
         "id": "uchishita-ganapathi"
+      },
+      "ganapathi-a1cf7af5eb0e0e7e4a190b84": {
+        "collection": "culture",
+        "id": "ganapathi-a1cf7af5eb0e0e7e4a190b84"
       }
     },
     "soundarya-lahari": {
@@ -18651,5 +18662,5 @@
     }
   },
   "canonicalVersion": 1,
-  "revision": "8016fd82072b5a3a035468f3f8a786f13db5527855a0805d35583f37da3fb112"
+  "revision": "652f1a17b854d223aec44ae663b957ad9b42f4a7729cb3582f4e2582da843fa6"
 }
